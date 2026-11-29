@@ -5,6 +5,12 @@ class FlightComputer {
     constructor(ship) {
         this.ship = ship;
         this.busy = false;
+        this.manoeuvreInstructions = null;
+        this.axes = {
+            yaw: new Vector3(0, 1, 0),
+            pitch: new Vector3(1, 0, 0),
+            roll: new Vector3(0, 0, 1)
+        };
     }
     get isBusy() {
         return true === this.busy;
@@ -15,9 +21,9 @@ class FlightComputer {
         this.elapsed = 0;
         this.busy = true;
     }
-    getYaw(instructions, progress, previousProgress) {
-        const yaw = instructions.yaw ?? 0;
-        return MathUtils.degToRad(yaw) * (progress - previousProgress);
+    getMovement(type, progress, previous) {
+        const movement = this.manoeuvreInstructions[type] ?? 0;
+        return MathUtils.degToRad(movement) * (progress - previous);
     }
     getEasing(dt, duration) {
         const progress = Math.min(this.elapsed / duration, 1);
@@ -32,27 +38,34 @@ class FlightComputer {
         );
         return { progress: easedProgress, previous: previousEasedProgress };
     }
+    applyMovement(type, easing, vector) {
+        const movement = this.getMovement(
+            type,
+            easing.progress,
+            easing.previous
+        );
+        this.ship.orientation.multiply(
+            new Quaternion().setFromAxisAngle(
+                vector,
+                movement
+            )
+        );
+    }
     update(dt) {
         if (!this.busy) return;
 
         const manoeuvre = this.sequence[this.index];
+        
+        if ( null === this.manoeuvreInstructions )
+            this.manoeuvreInstructions = manoeuvre.instructions;
 
         this.elapsed += dt;
 
         const easing = this.getEasing(dt, manoeuvre.duration);
 
-        const deltaYaw = this.getYaw(
-            manoeuvre.instructions,
-            easing.progress,
-            easing.previous
-        );
-
-        this.ship.orientation.multiply(
-            new Quaternion().setFromAxisAngle(
-                new Vector3(0, 1, 0),
-                deltaYaw
-            )
-        );
+        this.applyMovement("yaw", easing, this.axes.yaw);
+        this.applyMovement("pitch", easing, this.axes.pitch);
+        this.applyMovement("roll", easing, this.axes.roll);
 
         if (this.elapsed >= manoeuvre.duration) {
             this.index++;
