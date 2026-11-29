@@ -11,7 +11,6 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import World from "./World.js";
 import PerformanceMonitor from "./perf-monitor.js";
 import Ship from "./Ship.js";
-import Navigator from "./Navigator.js";
 
 const canvas = byId("universe");
 const renderer = makeRenderer(THREE, canvas);
@@ -22,7 +21,7 @@ const paletteManager = new PaletteManager();
 /*const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;*/
 
-const ship = new Ship(camera, new Navigator());
+const ship = new Ship(camera);
 
 const core = new Core(scene, paletteManager);
 const particles = new ParticleEngine(
@@ -46,6 +45,9 @@ const clock = new THREE.Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
 monitor.setActive(false);
+
+ship.yaw(12, 6);
+//ship.pitch(12, 6);
 
 function animate(timestamp) {
     requestAnimationFrame(animate);
