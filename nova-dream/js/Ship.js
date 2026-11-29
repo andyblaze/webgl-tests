@@ -4,10 +4,46 @@ import Navigator from "./Navigator.js";
 class FlightComputer {
     constructor(ship) {
         this.ship = ship;
+        this.busy = false;
     }
-    execute(orders) {
+    get isBusy() {
+        return true === this.busy;
+    }
+    execute(sequence) {
+        this.sequence = sequence;
+        this.index = 0;
+        this.elapsed = 0;
+        this.busy = true;
+    }
+update(dt) {
+    if (!this.busy) return;
 
+    const manoeuvre = this.sequence[this.index];
+
+    this.elapsed += dt;
+
+const progress = Math.min(this.elapsed / manoeuvre.duration, 1);
+const previousProgress = Math.max(0, progress - dt / manoeuvre.duration);
+
+const yaw = manoeuvre.instructions.yaw ?? 0;
+const deltaYaw = MathUtils.degToRad(yaw) * (progress - previousProgress);
+
+this.ship.orientation.multiply(
+    new Quaternion().setFromAxisAngle(
+        new Vector3(0, 1, 0),
+        deltaYaw
+    )
+);
+
+    if (this.elapsed >= manoeuvre.duration) {
+        this.index++;
+        this.elapsed = 0;
+
+        if (this.index >= this.sequence.length) {
+            this.busy = false;
+        }
     }
+}
 }
 
 class Rotation {
@@ -60,6 +96,10 @@ export default class Ship {
         this.initialOrientation.copy(this.orientation);
     }
     update(dt) {
+        this.navigator.update(dt);
+        this.flightComputer.update(dt);
 
+        this.camera.position.copy(this.position);
+        this.camera.quaternion.copy(this.orientation);
     }
 }
