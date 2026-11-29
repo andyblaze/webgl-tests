@@ -46,9 +46,6 @@ const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
 monitor.setActive(false);
 
-ship.yaw(12, 6);
-//ship.pitch(12, 6);
-
 function animate(timestamp) {
     requestAnimationFrame(animate);
 

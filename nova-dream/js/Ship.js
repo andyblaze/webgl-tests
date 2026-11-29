@@ -79,28 +79,6 @@ class FlightComputer {
     }
 }
 
-class Rotation {
-    constructor(degrees, duration) {
-        this.angle = MathUtils.degToRad(degrees);
-        this.duration = duration;
-        this.elapsed = 0;
-        this.active = true;
-    }
-    update(dt) {
-        if (!this.active) return 0;
-
-        this.elapsed += dt;
-
-        const progress = Math.min(this.elapsed / this.duration, 1);
-
-        if (progress >= 1) {
-            this.active = false;
-        }
-
-        return this.angle * progress;
-    }
-}
-
 export default class Ship {
     constructor(camera) {
         this.camera = camera;
@@ -119,14 +97,6 @@ export default class Ship {
 
         this.rotation = null;
         this.initialOrientation = this.orientation.clone();
-    }
-    yaw(degrees, duration) {
-        this.rotation = new Rotation(degrees, duration);
-        this.initialOrientation.copy(this.orientation);
-    }
-    pitch(degrees, duration) {
-        this.rotation = new Rotation(degrees, duration);
-        this.initialOrientation.copy(this.orientation);
     }
     update(dt) {
         this.navigator.update(dt);
