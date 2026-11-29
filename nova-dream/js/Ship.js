@@ -17,7 +17,6 @@ class FlightComputer {
     }
     getYaw(instructions, progress, previousProgress) {
         const yaw = instructions.yaw ?? 0;
-
         return MathUtils.degToRad(yaw) * (progress - previousProgress);
     }
     getEasing(dt, duration) {
