@@ -15,35 +15,55 @@ class FlightComputer {
         this.elapsed = 0;
         this.busy = true;
     }
-update(dt) {
-    if (!this.busy) return;
+    getYaw(instructions, progress, previousProgress) {
+        const yaw = instructions.yaw ?? 0;
 
-    const manoeuvre = this.sequence[this.index];
+        return MathUtils.degToRad(yaw) * (progress - previousProgress);
+    }
+    getEasing(dt, duration) {
+        const progress = Math.min(this.elapsed / duration, 1);
+        const easedProgress = MathUtils.smoothstep(progress, 0, 1);
+        const previousProgress = Math.max(
+            0,
+            (this.elapsed - dt) / duration
+        );
 
-    this.elapsed += dt;
+        const previousEasedProgress = MathUtils.smoothstep(
+            previousProgress, 0, 1
+        );
+        return { progress: easedProgress, previous: previousEasedProgress };
+    }
+    update(dt) {
+        if (!this.busy) return;
 
-const progress = Math.min(this.elapsed / manoeuvre.duration, 1);
-const previousProgress = Math.max(0, progress - dt / manoeuvre.duration);
+        const manoeuvre = this.sequence[this.index];
 
-const yaw = manoeuvre.instructions.yaw ?? 0;
-const deltaYaw = MathUtils.degToRad(yaw) * (progress - previousProgress);
+        this.elapsed += dt;
 
-this.ship.orientation.multiply(
-    new Quaternion().setFromAxisAngle(
-        new Vector3(0, 1, 0),
-        deltaYaw
-    )
-);
+        const easing = this.getEasing(dt, manoeuvre.duration);
 
-    if (this.elapsed >= manoeuvre.duration) {
-        this.index++;
-        this.elapsed = 0;
+        const deltaYaw = this.getYaw(
+            manoeuvre.instructions,
+            easing.progress,
+            easing.previous
+        );
 
-        if (this.index >= this.sequence.length) {
-            this.busy = false;
+        this.ship.orientation.multiply(
+            new Quaternion().setFromAxisAngle(
+                new Vector3(0, 1, 0),
+                deltaYaw
+            )
+        );
+
+        if (this.elapsed >= manoeuvre.duration) {
+            this.index++;
+            this.elapsed = 0;
+
+            if (this.index >= this.sequence.length) {
+                this.busy = false;
+            }
         }
     }
-}
 }
 
 class Rotation {

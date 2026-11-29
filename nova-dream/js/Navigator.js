@@ -14,8 +14,8 @@ export default class Navigator {
         if (this.hasIssuedCommand) return;
         if (this.ship.flightComputer.isBusy) return;
         const sequence = [
-            new Manoeuvre(3, {
-                yaw: 6
+            new Manoeuvre(6, {
+                yaw: 24
             })
         ];
 
