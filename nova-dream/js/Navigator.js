@@ -18,6 +18,11 @@ export default class Navigator {
                 yaw: 24,
                 pitch: -8,
                 roll: 40
+            }),
+            new Manoeuvre(6, {
+                roll: -40,
+                pitch: 8,
+                yaw: -24
             })
         ];
 

@@ -55,7 +55,7 @@ class FlightComputer {
         if (!this.busy) return;
 
         const manoeuvre = this.sequence[this.index];
-        
+
         if ( null === this.manoeuvreInstructions )
             this.manoeuvreInstructions = manoeuvre.instructions;
 
@@ -70,6 +70,7 @@ class FlightComputer {
         if (this.elapsed >= manoeuvre.duration) {
             this.index++;
             this.elapsed = 0;
+            this.manoeuvreInstructions = null;
 
             if (this.index >= this.sequence.length) {
                 this.busy = false;
