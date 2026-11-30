@@ -16,7 +16,55 @@ export default class Navigator {
         if (this.hasIssuedCommand) return;
         if (this.ship.flightComputer.isBusy) return;
         const sequence = [
-            /*new Manoeuvre(16, { forward: 12, gaze: new Vector3(0.4, 0, -1) })
+            // Orient itself, almost nervously
+            new Manoeuvre(2, { yaw: 2 }),
+            new Manoeuvre(2, { hold: true }),
+
+            // First tentative approach
+            new Manoeuvre(1, { forward: 2 }),
+            new Manoeuvre(2, { hold: true }),
+
+            // A little retreat, as if reconsidering
+            new Manoeuvre(1, { back: 0.8 }),
+            new Manoeuvre(2, { hold: true }),
+
+            // Try again, slightly more confidently
+            new Manoeuvre(1, { forward: 3 }),
+            new Manoeuvre(3, { hold: true }),
+
+            // Nervous sideways adjustment
+            new Manoeuvre(1, { right: 1 }),
+            new Manoeuvre(1, { left: 0.5 }),
+            new Manoeuvre(2, { hold: true }),
+
+            // Another cautious advance
+            new Manoeuvre(1, { forward: 3 }),
+            new Manoeuvre(3, { hold: true }),
+
+            // Sudden little panic
+            new Manoeuvre(1, { back: 1 }),
+            new Manoeuvre(2, { hold: true }),
+
+            // One last tentative approach
+            new Manoeuvre(1, { forward: 6 }),
+            new Manoeuvre(4, { hold: true }),
+        ];
+        /*const sequence = [
+            new Manoeuvre(3, { up: 6  }),
+            new Manoeuvre(3, { down: 6  }),
+            new Manoeuvre(3, { left: 12  }),
+            new Manoeuvre(3, { right: 12  }),
+            new Manoeuvre(3, { yaw: 12 }),
+            new Manoeuvre(1, { forward: 3 }),
+            new Manoeuvre(1, { hold: true }),
+            new Manoeuvre(1, { forward: 3 }),
+            new Manoeuvre(1, { hold: true }),
+            new Manoeuvre(1, { forward: 3 }),
+            new Manoeuvre(3, { hold: true }),
+            new Manoeuvre(3, { right: 12  }),
+            new Manoeuvre(3, { hold: true }),
+            new Manoeuvre(3, { forward: 3 })
+            new Manoeuvre(16, { forward: 12, gaze: new Vector3(0.4, 0, -1) })
             new Manoeuvre(6, { up: 12  }),
             new Manoeuvre(2, { hold: true }),
             new Manoeuvre(6, { down: 12  })
@@ -31,11 +79,11 @@ export default class Navigator {
             new Manoeuvre(2, { forward: 9 }),
             new Manoeuvre(2, { hold: true }),
             new Manoeuvre(2, { back: 9 }),
-            new Manoeuvre(2, { hold: true }),*/
+            new Manoeuvre(2, { hold: true }),
             new Manoeuvre(6, { forward: 12, roll: 180 }),
             new Manoeuvre(6, { left: 12 }),
             new Manoeuvre(6, { yaw: -48 })
-        ];
+        ];*/
 
         this.ship.flightComputer.execute(sequence);
         this.hasIssuedCommand = true;
