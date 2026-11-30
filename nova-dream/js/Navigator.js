@@ -32,7 +32,9 @@ export default class Navigator {
             new Manoeuvre(2, { hold: true }),
             new Manoeuvre(2, { back: 9 }),
             new Manoeuvre(2, { hold: true }),*/
-            new Manoeuvre(20, { forward: 12, roll: 360 })
+            new Manoeuvre(6, { forward: 12, roll: 180 }),
+            new Manoeuvre(6, { left: 12 }),
+            new Manoeuvre(6, { yaw: -48 })
         ];
 
         this.ship.flightComputer.execute(sequence);

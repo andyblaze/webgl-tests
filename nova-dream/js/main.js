@@ -16,6 +16,7 @@ const canvas = byId("universe");
 const renderer = makeRenderer(THREE, canvas);
 const scene = makeScene(THREE);
 const camera = makeCamera(THREE);
+scene.add(camera);
 const paletteManager = new PaletteManager();
 
 /*const controls = new OrbitControls(camera, canvas);

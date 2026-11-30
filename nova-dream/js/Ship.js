@@ -1,11 +1,13 @@
 import { Vector3 } from "three";
 import Navigator from "./Navigator.js";
 import FlightComputer from "./FlightComputer.js";
+import HUD from "./hud.js";
 
 
 export default class Ship {
     constructor(camera) {
         this.camera = camera;
+        this.hud = new HUD(camera);
         this.flightComputer = new FlightComputer(this);
         this.navigator = new Navigator(this);
 
