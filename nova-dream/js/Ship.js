@@ -28,9 +28,7 @@ export default class Ship {
         this.flightComputer.update(dt);
 
         this.camera.position.copy(this.position);
-        //this.camera.quaternion.copy(this.orientation);
-        this.camera.lookAt(
-    this.position.clone().add(this.gaze)
-);
+        this.camera.quaternion.copy(this.orientation);
+        //this.camera.lookAt(this.position.clone().add(this.gaze));
     }
 }

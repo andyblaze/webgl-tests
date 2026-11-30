@@ -119,7 +119,7 @@ export default class FlightComputer {
             this.applyThrust("right", easing, this.axes.strafe);
             this.applyThrust("up", easing, this.axes.vertical);
             this.applyThrust("down", easing, this.axes.vertical);
-            this.applyGaze(easing);
+            //this.applyGaze(easing);
         }
 
         if (this.elapsed >= manoeuvre.duration) {
