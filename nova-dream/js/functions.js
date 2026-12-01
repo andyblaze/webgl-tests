@@ -1,9 +1,14 @@
+import { 
+    WebGLRenderer, SRGBColorSpace, ACESFilmicToneMapping,
+    PerspectiveCamera, Scene, Color
+} from "three";
+
 export function byId(id) {
     return document.getElementById(id);
 }
 
-export function makeRenderer(three, canvas) {
-    const rdr = new three.WebGLRenderer({
+export function makeRenderer(canvas) {
+    const rdr = new WebGLRenderer({
         canvas,
         antialias: true,
         alpha: false,
@@ -15,9 +20,9 @@ export function makeRenderer(three, canvas) {
     rdr.setSize(window.innerWidth, window.innerHeight);
 
     // Colour management
-    rdr.outputColorSpace = three.SRGBColorSpace;
+    rdr.outputColorSpace = SRGBColorSpace;
 
-    rdr.toneMapping = three.ACESFilmicToneMapping;
+    rdr.toneMapping = ACESFilmicToneMapping;
     rdr.toneMappingExposure = 1.0;
 
     // Black background
@@ -25,8 +30,8 @@ export function makeRenderer(three, canvas) {
     return rdr;
 }
 
-export function makeCamera(three) {
-    const cam = new three.PerspectiveCamera(
+export function makeCamera() {
+    const cam = new PerspectiveCamera(
         55,                                     // FOV
         window.innerWidth / window.innerHeight,
         0.1,                                    // Near clipping
@@ -39,8 +44,8 @@ export function makeCamera(three) {
     return cam;  
 }
 
-export function makeScene(three) {
-    const s = new three.Scene();
-    s.background = new three.Color(0x000000);
+export function makeScene() {
+    const s = new Scene();
+    s.background = new Color(0x000000);
     return s;
 }

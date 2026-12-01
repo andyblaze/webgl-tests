@@ -1,11 +1,10 @@
-import * as THREE from "three";
+import { Timer } from "three";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
 import Core from './Core.js';
 import LissajouMotion from "./helpers/LissajousMotion.js";
 import ParticleEngine from './ParticleEngine.js';
 import FilamentEngine from "./FilamentEngine.js";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import World from "./World.js";
 import PerformanceMonitor from "./perf-monitor.js";
 import Ship from "./Ship.js";
@@ -16,17 +15,14 @@ import SkyDome from "./sky.js";
 import StarsDecor from "./stars.js";
 
 const canvas = byId("universe");
-const renderer = makeRenderer(THREE, canvas);
-const scene = makeScene(THREE);
-const camera = makeCamera(THREE);
+const renderer = makeRenderer(canvas);
+const scene = makeScene();
+const camera = makeCamera();
 scene.add(camera);
 const paletteManager = new PaletteManager();
 
 const sky = new SkyDome(new StarsDecor(2000));
 sky.addToScene(scene);
-
-const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;
 
 const ship = new Ship(camera, new HUD(camera));
 ship.addNavigation(new FlightComputer(), new Navigator());
@@ -48,7 +44,7 @@ world.add([
     filaments
 ]);
 
-const clock = new THREE.Timer();
+const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
 monitor.setActive(false);
@@ -63,9 +59,7 @@ function animate(timestamp) {
 
     paletteManager.update(time.dt);
     world.update(time);
-    //controls.update();
     sky.update(time.dt);
-
     ship.update(time.dt);
 
     renderer.render(scene, camera);
