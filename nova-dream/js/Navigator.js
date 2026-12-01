@@ -23,7 +23,13 @@ export default class Navigator {
             new Manoeuvre(4, { down: 12, forward: 12 }),
             new Manoeuvre(4, { yaw: 180 }),
             new Manoeuvre(6, { roll: 360, back: 12 }),
-            new Manoeuvre(4, { forward: 12 })
+            new Manoeuvre(4, { forward: 12 }),
+            new Manoeuvre(4, { up: 2.5, forward: 12 }),
+            new Manoeuvre(4, { hold: true }),
+            new Manoeuvre(4, { down: 2.5, back: 12 }),
+            new Manoeuvre(4, { left: 4, forward: 12 }),
+            new Manoeuvre(4, { hold: true }),
+            new Manoeuvre(4, { right: 4, back: 12 })
             /*
             // Orient itself, almost nervously
             new Manoeuvre(2, { yaw: 2 }),
