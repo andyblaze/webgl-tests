@@ -7,9 +7,16 @@ class Manoeuvre {
 
 export const commands = [
     [
+        new Manoeuvre(4, { left: 18, yaw: -18}),
+        new Manoeuvre(4, { right: 18, yaw: 18}),
+        new Manoeuvre(4, { up: 8, pitch: -8}),
+        new Manoeuvre(4, { down: 8, pitch: 8}),
+        new Manoeuvre(4, { hold: true })
+    ],
+    [
         new Manoeuvre(4, { up: 12, forward: 24 }),
         new Manoeuvre(4, { down: 12, forward: 12 }),
-        new Manoeuvre(4, { yaw: 180 }),
+        new Manoeuvre(8, { yaw: 180 }),
         new Manoeuvre(16, { roll: 360, back: 12 }),
         new Manoeuvre(4, { forward: 12 }),
         new Manoeuvre(4, { up: 2.5, forward: 12 }),
@@ -31,6 +38,9 @@ export const commands = [
         new Manoeuvre(2, { hold: true }),
         new Manoeuvre(4, { down: 2.5 })
         // ends at 24 units in front of atom, centred on it ( starting pos )
+    ],
+    [
+
     ]
 ];
 

@@ -1,6 +1,5 @@
 import { Vector3, Quaternion, MathUtils } from "three";
 
-
 export default class FlightComputer {
     constructor() {
         this.ship = null;
@@ -17,12 +16,14 @@ export default class FlightComputer {
         this.gazeStart = new Vector3();
         this.gazeTarget = new Vector3();
         this.gazeRotation = null;
+        this.index = 0;
+        this.elapsed = 0;
     }
     bindTo(ship) {
         this.ship = ship;
     }
     get isBusy() {
-        return true === this.busy;
+        return (true === this.busy);
     }
     execute(sequence) {
         this.sequence = sequence;
@@ -127,6 +128,7 @@ export default class FlightComputer {
 
         if (this.elapsed >= manoeuvre.duration) {
             this.index++;
+            console.log(this.index, manoeuvre.instructions);
             this.elapsed = 0;
             this.manoeuvreInstructions = null;
 
