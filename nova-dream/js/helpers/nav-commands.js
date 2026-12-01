@@ -6,18 +6,32 @@ class Manoeuvre {
 }
 
 export const commands = [
-    // gets me to 12 units behind atom, centred on it
-    new Manoeuvre(4, { up: 12, forward: 24 }),
-    new Manoeuvre(4, { down: 12, forward: 12 }),
-    new Manoeuvre(4, { yaw: 180 }),
-    new Manoeuvre(6, { roll: 360, back: 12 }),
-    new Manoeuvre(4, { forward: 12 }),
-    new Manoeuvre(4, { up: 2.5, forward: 12 }),
-    new Manoeuvre(4, { hold: true }),
-    new Manoeuvre(4, { down: 2.5, back: 12 }),
-    new Manoeuvre(4, { left: 4, forward: 12 }),
-    new Manoeuvre(4, { hold: true }),
-    new Manoeuvre(4, { right: 4, back: 12 })
+    [
+        new Manoeuvre(4, { up: 12, forward: 24 }),
+        new Manoeuvre(4, { down: 12, forward: 12 }),
+        new Manoeuvre(4, { yaw: 180 }),
+        new Manoeuvre(16, { roll: 360, back: 12 }),
+        new Manoeuvre(4, { forward: 12 }),
+        new Manoeuvre(4, { up: 2.5, forward: 12 }),
+        new Manoeuvre(4, { hold: true }),
+        new Manoeuvre(4, { down: 2.5, back: 12 }),
+        new Manoeuvre(2, { hold: true }),
+        new Manoeuvre(4, { left: 4, forward: 12 }),
+        new Manoeuvre(4, { hold: true }),
+        new Manoeuvre(4, { right: 4, back: 12 }),
+        new Manoeuvre(4, { hold: true })
+        // ends at 12 units behind atom, centred on it
+    ],
+    [
+        new Manoeuvre(8, { right: 4, back: 12 }),
+        new Manoeuvre(16, { left: 4, forward: 24, roll: 180 }),
+        new Manoeuvre(4, { right: 4, back: 12 }),
+        new Manoeuvre(4, { hold: true }),
+        new Manoeuvre(4, { roll: 180, back: 12 }),
+        new Manoeuvre(2, { hold: true }),
+        new Manoeuvre(4, { down: 2.5 })
+        // ends at 24 units in front of atom, centred on it ( starting pos )
+    ]
 ];
 
             /*
