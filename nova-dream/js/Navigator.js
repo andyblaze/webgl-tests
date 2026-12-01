@@ -16,6 +16,12 @@ export default class Navigator {
         if (this.hasIssuedCommand) return;
         if (this.ship.flightComputer.isBusy) return;
         const sequence = [
+            new Manoeuvre(8, { up: 12, forward: 24 }),
+            new Manoeuvre(8, { down: 12, forward: 12 }),
+            new Manoeuvre(8, { yaw: 180 }),
+            new Manoeuvre(16, { roll: 360, back: 12 }),
+            new Manoeuvre(8, { forward: 12 })
+            /*
             // Orient itself, almost nervously
             new Manoeuvre(2, { yaw: 2 }),
             new Manoeuvre(2, { hold: true }),
@@ -47,7 +53,7 @@ export default class Navigator {
 
             // One last tentative approach
             new Manoeuvre(1, { forward: 6 }),
-            new Manoeuvre(4, { hold: true }),
+            new Manoeuvre(4, { hold: true }),*/
         ];
         /*const sequence = [
             new Manoeuvre(3, { up: 6  }),

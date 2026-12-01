@@ -11,6 +11,8 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import World from "./World.js";
 import PerformanceMonitor from "./perf-monitor.js";
 import Ship from "./Ship.js";
+import SkyDome from "./sky.js";
+import StarsDecor from "./stars.js";
 
 const canvas = byId("universe");
 const renderer = makeRenderer(THREE, canvas);
@@ -18,6 +20,9 @@ const scene = makeScene(THREE);
 const camera = makeCamera(THREE);
 scene.add(camera);
 const paletteManager = new PaletteManager();
+
+const sky = new SkyDome(THREE, new StarsDecor(THREE, 2000));
+sky.addToScene(scene);
 
 /*const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;*/
@@ -58,6 +63,7 @@ function animate(timestamp) {
     paletteManager.update(time.dt);
     world.update(time);
     //controls.update();
+    sky.update();
 
     ship.update(time.dt);
 
