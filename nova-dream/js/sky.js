@@ -33,8 +33,9 @@ export default class SkyDome {
         });
         this.group.add(new three.Mesh(geometry, material));
     }
-    update() {
-        this.stars.rotation.y += 0.0001;     
+    update(dt) {
+        this.stars.rotation.y += dt * 0.005;  
+        this.stars.rotation.x += dt * 0.003;   
     }
     setPosition(x, y, z) {
         this.group.position.x = x;

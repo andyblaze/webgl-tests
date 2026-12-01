@@ -63,7 +63,7 @@ function animate(timestamp) {
     paletteManager.update(time.dt);
     world.update(time);
     //controls.update();
-    sky.update();
+    sky.update(time.dt);
 
     ship.update(time.dt);
 
