@@ -1,5 +1,7 @@
+import { BufferGeometry, Float32BufferAttribute, PointsMaterial, Points } from "three";
+
 export default class StarsDecor {
-    constructor(three, numStars) {
+    constructor(numStars) {
         this.STAR_COUNT = numStars;
         this.positions = [];
         this.colours = [];
@@ -23,17 +25,17 @@ export default class StarsDecor {
 
         }
 
-        const geometry = new three.BufferGeometry();
-        geometry.setAttribute("position", new three.Float32BufferAttribute(this.positions, 3));
-        geometry.setAttribute("color", new three.Float32BufferAttribute(this.colours, 3));
+        const geometry = new BufferGeometry();
+        geometry.setAttribute("position", new Float32BufferAttribute(this.positions, 3));
+        geometry.setAttribute("color", new Float32BufferAttribute(this.colours, 3));
 
-        const material = new three.PointsMaterial({
+        const material = new PointsMaterial({
             size:2,
             sizeAttenuation:false,
             vertexColors:true
         });
 
-        this.stars = new three.Points(geometry, material);
+        this.stars = new Points(geometry, material);
     }
     get actual() {
         return this.stars;

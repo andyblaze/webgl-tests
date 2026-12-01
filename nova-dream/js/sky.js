@@ -1,15 +1,17 @@
+import { Group, SphereGeometry, ShaderMaterial, BackSide, Color, Mesh } from "three";
+
 export default class SkyDome {
-    constructor(three, decor) {
-        this.group = new three.Group();
+    constructor(decor) {
+        this.group = new Group();
         this.stars = decor.actual;
         this.group.add(this.stars);
 
-        const geometry = new three.SphereGeometry(100, 64, 32);
-        const material = new three.ShaderMaterial({
-            side: three.BackSide,
+        const geometry = new SphereGeometry(100, 64, 32);
+        const material = new ShaderMaterial({
+            side: BackSide,
             uniforms:{
-                topColor :{ value: new three.Color(0x020206) },
-                bottomColor :{ value: new three.Color(0x051d90) }
+                topColor :{ value: new Color(0x020206) },
+                bottomColor :{ value: new Color(0x051d90) }
             },
             vertexShader :`
                 varying vec3 vPosition;
@@ -31,7 +33,7 @@ export default class SkyDome {
                 }`
 
         });
-        this.group.add(new three.Mesh(geometry, material));
+        this.group.add(new Mesh(geometry, material));
     }
     update(dt) {
         this.stars.rotation.y += dt * 0.005;  

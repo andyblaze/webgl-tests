@@ -21,7 +21,7 @@ const camera = makeCamera(THREE);
 scene.add(camera);
 const paletteManager = new PaletteManager();
 
-const sky = new SkyDome(THREE, new StarsDecor(THREE, 2000));
+const sky = new SkyDome(new StarsDecor(2000));
 sky.addToScene(scene);
 
 /*const controls = new OrbitControls(camera, canvas);
