@@ -13,6 +13,7 @@ import FlightComputer from "./FlightComputer.js";
 import HUD from "./hud.js";
 import SkyDome from "./sky.js";
 import StarsDecor from "./stars.js";
+import { commands } from "./helpers/nav-commands.js";
 
 const canvas = byId("universe");
 const renderer = makeRenderer(canvas);
@@ -25,7 +26,7 @@ const sky = new SkyDome(new StarsDecor(2000));
 sky.addToScene(scene);
 
 const ship = new Ship(camera, new HUD(camera));
-ship.addNavigation(new FlightComputer(), new Navigator());
+ship.addNavigation(new FlightComputer(), new Navigator(commands));
 
 const core = new Core(scene, paletteManager);
 const particles = new ParticleEngine(
