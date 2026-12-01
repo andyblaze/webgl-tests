@@ -19,7 +19,7 @@ export default class Navigator {
             this.playNextSequence();
         }
     }
-    playNextSequence() {
+    playNextSequence() {  // indexing problems ?
         const sequence = this.sequences[this.index];
         this.ship.flightComputer.execute(sequence);
         this.index = (this.index + 1) % this.sequences.length;
