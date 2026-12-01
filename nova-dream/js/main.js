@@ -2,11 +2,9 @@ import * as THREE from "three";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
 import Core from './Core.js';
-//import OrbitMotion from "./helpers/OrbitMotion.js";
 import LissajouMotion from "./helpers/LissajousMotion.js";
 import ParticleEngine from './ParticleEngine.js';
 import FilamentEngine from "./FilamentEngine.js";
-//import FlashEngine from './FlashEngine.js';
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import World from "./World.js";
 import PerformanceMonitor from "./perf-monitor.js";
@@ -38,12 +36,11 @@ const particles = new ParticleEngine(
 );
 
 const filaments = new FilamentEngine(scene, paletteManager);
-//const flashes = new FlashEngine(scene, paletteManager, { count: 20 });
 
 const world = new World();
 world.add([
-    core, particles, 
-    // flashes,
+    core,
+    particles, 
     filaments
 ]);
 

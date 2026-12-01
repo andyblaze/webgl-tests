@@ -1,4 +1,5 @@
 import { Group, SphereGeometry, ShaderMaterial, BackSide, Color, Mesh } from "three";
+import { shader } from "./shaders/sky.js";
 
 export default class SkyDome {
     constructor(decor) {
@@ -13,25 +14,8 @@ export default class SkyDome {
                 topColor :{ value: new Color(0x020206) },
                 bottomColor :{ value: new Color(0x051d90) }
             },
-            vertexShader :`
-                varying vec3 vPosition;
-                void main() {
-                    vPosition = position;
-                    gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0);
-                }`,
-
-            fragmentShader :`
-                varying vec3 vPosition;
-
-                uniform vec3 topColor;
-                uniform vec3 bottomColor;
-
-                void main() {
-                    float h = normalize(vPosition).y * 0.5 + 0.5;
-                    vec3 colour = mix(bottomColor, topColor, smoothstep(0.0,1.0,h));
-                    gl_FragColor = vec4(colour,1.0);
-                }`
-
+            vertexShader : shader.vertex,
+            fragmentShader : shader.fragment
         });
         this.group.add(new Mesh(geometry, material));
     }
