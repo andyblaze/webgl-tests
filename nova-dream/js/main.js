@@ -9,6 +9,9 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import World from "./World.js";
 import PerformanceMonitor from "./perf-monitor.js";
 import Ship from "./Ship.js";
+import Navigator from "./Navigator.js";
+import FlightComputer from "./FlightComputer.js";
+import HUD from "./hud.js";
 import SkyDome from "./sky.js";
 import StarsDecor from "./stars.js";
 
@@ -22,10 +25,11 @@ const paletteManager = new PaletteManager();
 const sky = new SkyDome(new StarsDecor(2000));
 sky.addToScene(scene);
 
-/*const controls = new OrbitControls(camera, canvas);
-controls.enableDamping = true;*/
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true;
 
-const ship = new Ship(camera);
+const ship = new Ship(camera, new HUD(camera));
+ship.addNavigation(new FlightComputer(), new Navigator());
 
 const core = new Core(scene, paletteManager);
 const particles = new ParticleEngine(

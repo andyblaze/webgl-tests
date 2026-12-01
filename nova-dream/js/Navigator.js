@@ -8,9 +8,12 @@ class Manoeuvre {
 }
 
 export default class Navigator {
-    constructor(ship) {
-        this.ship = ship;
+    constructor() {
+        this.ship = null;
         this.hasIssuedCommand = false;
+    }
+    bindTo(ship) {
+        this.ship = ship;
     }
     update(dt) {
         if (this.hasIssuedCommand) return;

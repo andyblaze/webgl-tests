@@ -2,8 +2,8 @@ import { Vector3, Quaternion, MathUtils } from "three";
 
 
 export default class FlightComputer {
-    constructor(ship) {
-        this.ship = ship;
+    constructor() {
+        this.ship = null;
         this.busy = false;
         this.manoeuvreInstructions = null;
         this.axes = {
@@ -17,6 +17,9 @@ export default class FlightComputer {
         this.gazeStart = new Vector3();
         this.gazeTarget = new Vector3();
         this.gazeRotation = null;
+    }
+    bindTo(ship) {
+        this.ship = ship;
     }
     get isBusy() {
         return true === this.busy;

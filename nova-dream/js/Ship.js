@@ -1,15 +1,11 @@
 import { Vector3 } from "three";
-import Navigator from "./Navigator.js";
-import FlightComputer from "./FlightComputer.js";
-import HUD from "./hud.js";
-
 
 export default class Ship {
-    constructor(camera) {
+    constructor(camera, hud) {
         this.camera = camera;
-        this.hud = new HUD(camera);
-        this.flightComputer = new FlightComputer(this);
-        this.navigator = new Navigator(this);
+        this.hud = hud;
+        this.flightComputer = null;
+        this.navigator = null;
 
         this.position = camera.position.clone();
         this.orientation = camera.quaternion.clone();
@@ -24,6 +20,12 @@ export default class Ship {
 
         this.rotation = null;
         this.initialOrientation = this.orientation.clone();
+    }
+    addNavigation(computer, nav) {
+        this.flightComputer = computer;
+        this.navigator = nav;
+        this.flightComputer.bindTo(this);
+        this.navigator.bindTo(this);
     }
     update(dt) {
         this.navigator.update(dt);
