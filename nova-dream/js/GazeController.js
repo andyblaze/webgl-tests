@@ -1,0 +1,48 @@
+
+import { Vector3, Quaternion } from "three";
+
+export default class GazeController {
+    constructor() {
+        this.current = new Quaternion();
+        this.start = new Quaternion();
+        this.target = new Quaternion();
+
+        this.elapsed = 0;
+        this.duration = 0;
+        this.active = false;
+    }
+
+    setTarget(duration, direction) {
+        //console.log("GAZE TARGET:", direction, duration);
+        const forward = new Vector3(0, 0, -1);
+
+        this.start.copy(this.current);
+
+        this.target.setFromUnitVectors(
+            forward,
+            direction.clone().normalize()
+        );
+
+        this.elapsed = 0;
+        this.duration = duration;
+        this.active = true;
+    }
+
+    update(dt) {
+        if (!this.active) return;
+
+        this.elapsed += dt;
+
+        const t = Math.min(this.elapsed / this.duration, 1);
+
+        // Smoothstep easing
+        const eased = t * t * (3 - 2 * t);
+
+        this.current.copy(this.start).slerp(this.target, eased);
+
+        if (t >= 1) {
+            this.current.copy(this.target);
+            this.active = false;
+        }
+    }
+}

@@ -1,3 +1,5 @@
+import { Vector3 } from "three";
+
 class Manoeuvre {
     constructor(duration, instructions = {}) {
         this.duration = duration;
@@ -7,10 +9,21 @@ class Manoeuvre {
 
 export const commands = [
     [
-        new Manoeuvre(4, { left: 18, yaw: -18}),
-        new Manoeuvre(4, { right: 18, yaw: 18}),
-        new Manoeuvre(4, { up: 8, pitch: -8}),
-        new Manoeuvre(4, { down: 8, pitch: 8}),
+        new Manoeuvre(1, { gaze: new Vector3(0, 0, -1) }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(4, { gaze: new Vector3(11111111, 0, -1) }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(4, { gaze: new Vector3(0, 0, -1) })
+    ],
+    [
+        new Manoeuvre(4, { left: 12, yaw: -12, forward: 6 }),
+        new Manoeuvre(4, { right: 12, yaw: 12, back: 6 }),
+        new Manoeuvre(4, { right: 8, yaw: -8, forward: 6 }),
+        new Manoeuvre(4, { left: 8, yaw: 8, back: 6 }),
+        new Manoeuvre(4, { up: 6, pitch: -6, forward: 4 }),
+        new Manoeuvre(4, { down: 6, pitch: 6, back: 4 }),
+        new Manoeuvre(4, { down: 6, pitch: 6, forward: 4 }),
+        new Manoeuvre(4, { up: 6, pitch: -6, back: 4 }),
         new Manoeuvre(4, { hold: true })
     ],
     [
@@ -38,9 +51,6 @@ export const commands = [
         new Manoeuvre(2, { hold: true }),
         new Manoeuvre(4, { down: 2.5 })
         // ends at 24 units in front of atom, centred on it ( starting pos )
-    ],
-    [
-
     ]
 ];
 

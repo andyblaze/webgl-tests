@@ -17,6 +17,7 @@ export default class Ship {
         this.gaze = this.heading.clone();
         this.gazeTarget = this.gaze.clone();
         this.gazeStart = new Vector3();
+        this.gazeController = null;
 
         this.rotation = null;
         this.initialOrientation = this.orientation.clone();
@@ -27,12 +28,16 @@ export default class Ship {
         this.flightComputer.bindTo(this);
         this.navigator.bindTo(this);
     }
+    addGaze(gc) {
+        this.gazeController = gc;
+    }
     update(dt) {
         this.navigator.update(dt);
         this.flightComputer.update(dt);
+        this.gazeController.update(dt);
 
         this.camera.position.copy(this.position);
-        this.camera.quaternion.copy(this.orientation);
-        //this.camera.lookAt(this.position.clone().add(this.gaze));
+        //this.camera.quaternion.copy(this.orientation);
+        this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
     }
 }

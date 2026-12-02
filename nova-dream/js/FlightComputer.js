@@ -78,15 +78,13 @@ export default class FlightComputer {
 
         this.ship.position.addScaledVector(direction, distance * sign);
     }
-    applyGaze(easing) {
-        if (!this.manoeuvreInstructions.gaze) return;
+    applyGaze(manoeuvre) { //console.log(manoeuvre.gaze);
+        if (!manoeuvre.instructions.gaze) return;
 
-        const rotation = new Quaternion().identity().slerp(
-            this.gazeRotation,
-            easing.progress
+        this.ship.gazeController.setTarget(
+            manoeuvre.duration,
+            manoeuvre.instructions.gaze
         );
-
-        this.ship.gaze.copy(this.gazeStart).applyQuaternion(rotation);
     }
     hold() {
 
@@ -98,12 +96,6 @@ export default class FlightComputer {
 
         if ( null === this.manoeuvreInstructions ) {
             this.manoeuvreInstructions = manoeuvre.instructions;
-
-            if ( this.manoeuvreInstructions.gaze ) {
-                this.gazeStart.copy(this.ship.gaze).normalize();
-                this.gazeTarget.copy(this.manoeuvreInstructions.gaze).normalize();
-                this.gazeRotation = new Quaternion().setFromUnitVectors(this.gazeStart, this.gazeTarget);
-            }
         }
 
         this.elapsed += dt;
@@ -123,12 +115,12 @@ export default class FlightComputer {
             this.applyThrust("right", easing, this.axes.strafe);
             this.applyThrust("up", easing, this.axes.vertical);
             this.applyThrust("down", easing, this.axes.vertical);
-            //this.applyGaze(easing);
+            this.applyGaze(manoeuvre);
         }
 
         if (this.elapsed >= manoeuvre.duration) {
             this.index++;
-            console.log(this.index, manoeuvre.instructions);
+            //console.log("Comp", this.index, manoeuvre.instructions);
             this.elapsed = 0;
             this.manoeuvreInstructions = null;
 

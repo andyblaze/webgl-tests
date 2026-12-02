@@ -10,6 +10,7 @@ import PerformanceMonitor from "./perf-monitor.js";
 import Ship from "./Ship.js";
 import Navigator from "./Navigator.js";
 import FlightComputer from "./FlightComputer.js";
+import GazeController from "./GazeController.js";
 import HUD from "./hud.js";
 import SkyDome from "./sky.js";
 import StarsDecor from "./stars.js";
@@ -27,6 +28,7 @@ sky.addToScene(scene);
 
 const ship = new Ship(camera, new HUD(camera));
 ship.addNavigation(new FlightComputer(), new Navigator(commands));
+ship.addGaze(new GazeController());
 
 const core = new Core(scene, paletteManager);
 const particles = new ParticleEngine(

@@ -5,7 +5,7 @@ export default class Navigator {
         this.ship = null;
         this.sequences = sequences;
         this.elapsed = 0;
-        this.nextSequenceTime = 4; // seconds
+        this.nextSequenceTime = 2; // seconds
         this.index = 0;
     }
     bindTo(ship) {
@@ -19,8 +19,9 @@ export default class Navigator {
             this.playNextSequence();
         }
     }
-    playNextSequence() {  // indexing problems ?
+    playNextSequence() { 
         const sequence = this.sequences[this.index];
+        //console.log("Nav: ", this.index, sequence);
         this.ship.flightComputer.execute(sequence);
         this.index = (this.index + 1) % this.sequences.length;
         this.elapsed = 0;
