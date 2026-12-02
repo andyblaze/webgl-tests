@@ -11,7 +11,7 @@ export const commands = [
     [
         new Manoeuvre(1, { gaze: new Vector3(0, 0, -1) }),
         new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(4, { gaze: new Vector3(11111111, 0, -1) }),
+        new Manoeuvre(4, { gaze: new Vector3(1, 0, -1) }),
         new Manoeuvre(1, { hold: true }),
         new Manoeuvre(4, { gaze: new Vector3(0, 0, -1) })
     ],

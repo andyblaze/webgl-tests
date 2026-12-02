@@ -11,7 +11,6 @@ export default class GazeController {
         this.duration = 0;
         this.active = false;
     }
-
     setTarget(duration, direction) {
         //console.log("GAZE TARGET:", direction, duration);
         const forward = new Vector3(0, 0, -1);
@@ -27,7 +26,6 @@ export default class GazeController {
         this.duration = duration;
         this.active = true;
     }
-
     update(dt) {
         if (!this.active) return;
 
@@ -36,7 +34,8 @@ export default class GazeController {
         const t = Math.min(this.elapsed / this.duration, 1);
 
         // Smoothstep easing
-        const eased = t * t * (3 - 2 * t);
+        const eased = 1 - Math.pow(1 - t, 3);
+        //const eased = t * t * (3 - 2 * t);
 
         this.current.copy(this.start).slerp(this.target, eased);
 
