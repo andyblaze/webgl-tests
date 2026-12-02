@@ -34,6 +34,8 @@ export default class GazeController {
         const t = Math.min(this.elapsed / this.duration, 1);
 
         // Smoothstep easing
+        //const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        //const eased = 6 * Math.pow(t, 5) - 15 * Math.pow(t, 4) + 10 * Math.pow(t, 3);
         const eased = 1 - Math.pow(1 - t, 3);
         //const eased = t * t * (3 - 2 * t);
 
