@@ -12,7 +12,6 @@ export default class GazeController {
         this.active = false;
     }
     setTarget(duration, direction) {
-        //console.log("GAZE TARGET:", direction, duration);
         const forward = new Vector3(0, 0, -1);
 
         this.start.copy(this.current);

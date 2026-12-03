@@ -41,7 +41,9 @@ export default class OrbitController {
         // Look towards the atom's centre.
         this.target.subVectors(this.atom.position, this.ship.position).normalize();
 
-        this.ship.gazeController.setTarget(this.target, 2.0);
+        
+
+        this.ship.gazeController.setTarget(2, this.target);
     }
     leaveOrbit() {
         this.active = false;

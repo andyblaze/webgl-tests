@@ -42,11 +42,9 @@ export default class Core {
 
         this.scene.add(this.group);
     }
-
     // ======================================
     // MAIN CORE
     // ======================================
-
     createCore() {
         const geometry = new IcosahedronGeometry(1.0, 96);
 
@@ -61,11 +59,9 @@ export default class Core {
 
         this.group.add(this.mesh);
     }
-
     // ======================================
     // OUTER SHELL
     // ======================================
-
     createOuterShell() {
         const geometry = new IcosahedronGeometry(2.4, 64);
 
@@ -84,11 +80,12 @@ export default class Core {
 
         this.group.add(this.shell);
     }
-
+    get native() {
+        return this.group;
+    }
     // ======================================
     // UPDATE
     // ======================================
-
     update(dt) {
         this.time += dt;
         this.uniforms.uTime.value = this.time;
@@ -107,29 +104,25 @@ export default class Core {
 
         this.updatePalette();
     }
-
     // ======================================
     // PALETTE CONTROL
     // ======================================
+    updatePalette() {
 
-updatePalette() {
+        const core = this.paletteManager.getSystemColors('core');
+        const shell = this.paletteManager.getSystemColors('shell');
 
-    const core = this.paletteManager.getSystemColors('core');
-    const shell = this.paletteManager.getSystemColors('shell');
+        this.uniforms.uCoreColorA.value.copy(core[0]);
+        this.uniforms.uCoreColorB.value.copy(core[1]);
+        this.uniforms.uCoreColorC.value.copy(core[2]);
 
-    this.uniforms.uCoreColorA.value.copy(core[0]);
-    this.uniforms.uCoreColorB.value.copy(core[1]);
-    this.uniforms.uCoreColorC.value.copy(core[2]);
-
-    this.uniforms.uShellColorA.value.copy(shell[0]);
-    this.uniforms.uShellColorB.value.copy(shell[1]);
-    this.uniforms.uShellColorC.value.copy(shell[2]);
-}
-
+        this.uniforms.uShellColorA.value.copy(shell[0]);
+        this.uniforms.uShellColorB.value.copy(shell[1]);
+        this.uniforms.uShellColorC.value.copy(shell[2]);
+    }
     // ======================================
     // PUBLIC PARAMETERS
     // ======================================
-
     setEnergy(value) {
         this.uniforms.uEnergy.value = value;
     }
@@ -145,11 +138,9 @@ updatePalette() {
     setBrightness(value) {
         this.uniforms.uBrightness.value = value;
     }
-
     // ======================================
     // CLEANUP
     // ======================================
-
     dispose() {
         this.mesh.geometry.dispose();
         this.mesh.material.dispose();

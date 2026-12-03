@@ -41,6 +41,9 @@ const particles = new ParticleEngine(
 
 const filaments = new FilamentEngine(scene, paletteManager);
 
+ship.addOrbiter(new OrbitController(ship, core.native));
+ship.orbitController.enterOrbit();
+
 const world = new World();
 world.add([
     core,
