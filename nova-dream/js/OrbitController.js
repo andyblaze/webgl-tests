@@ -21,6 +21,8 @@ export default class OrbitController {
         if (this.active) return;
 
         // Establish the current orbital position.
+        console.log(this.ship.position, typeof this.ship.position);
+        console.log(this.atom.position, typeof this.atom.position);
         this.radial.subVectors(this.ship.position, this.atom.position);
 
         this.radius = Math.sqrt(

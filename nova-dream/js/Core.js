@@ -81,6 +81,7 @@ export default class Core {
         this.group.add(this.shell);
     }
     get native() {
+        //console.log(this.group);
         return this.group;
     }
     // ======================================

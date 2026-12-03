@@ -16,10 +16,7 @@ export default class GazeController {
 
         this.start.copy(this.current);
 
-        this.target.setFromUnitVectors(
-            forward,
-            direction.clone().normalize()
-        );
+        this.target.setFromUnitVectors(forward, direction.clone().normalize());
 
         this.elapsed = 0;
         this.duration = duration;
