@@ -11,6 +11,7 @@ import Ship from "./Ship.js";
 import Navigator from "./Navigator.js";
 import FlightComputer from "./FlightComputer.js";
 import GazeController from "./GazeController.js";
+import OrbitController from "./OrbitController.js";
 import HUD from "./hud.js";
 import SkyDome from "./sky.js";
 import StarsDecor from "./stars.js";
@@ -46,6 +47,8 @@ world.add([
     particles, 
     filaments
 ]);
+
+ship.addOrbiter(new OrbitController(ship, core));
 
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };

@@ -28,16 +28,30 @@ export default class Ship {
         this.flightComputer.bindTo(this);
         this.navigator.bindTo(this);
     }
+    addOrbiter(oc) {
+        this.orbitController = oc;
+    }
     addGaze(gc) {
         this.gazeController = gc;
     }
-    update(dt) {
+    /*update(dt) {
         this.navigator.update(dt);
         this.flightComputer.update(dt);
         this.gazeController.update(dt);
 
         this.camera.position.copy(this.position);
-        //this.camera.quaternion.copy(this.orientation);
+        this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
+    }*/
+    update(dt) {
+        this.navigator.update(dt);
+        this.orbitController.update(dt);
+
+        if ( !this.orbitController.active ) {
+            this.flightComputer.update(dt);
+        }
+
+        this.gazeController.update(dt);
+        this.camera.position.copy(this.position);
         this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
     }
 }

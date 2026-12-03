@@ -1,0 +1,69 @@
+import { Vector3 } from "three";
+
+export default class OrbitController {
+    constructor(ship, atom, speed = 0.25) {
+        this.ship = ship;
+        this.atom = atom;
+        this.speed = speed;
+
+        this.active = false;
+
+        this.radius = 0;
+        this.angle = 0;
+        this.height = 0;
+
+        this.axis = new Vector3(0, 1, 0);
+        this.radial = new Vector3();
+        this.tangent = new Vector3();
+        this.target = new Vector3();
+    }
+    enterOrbit() {
+        if (this.active) return;
+
+        // Establish the current orbital position.
+        this.radial.subVectors(this.ship.position, this.atom.position);
+
+        this.radius = Math.sqrt(
+            (this.radial.x * this.radial.x) +
+            (this.radial.z * this.radial.z)
+        );
+
+        if (this.radius < 0.001) return;
+
+        // Preserve current height.
+        this.height = this.radial.y;
+
+        // Remember the starting orbital angle.
+        this.angle = Math.atan2(this.radial.z, this.radial.x);
+
+        this.active = true;
+
+        // Look towards the atom's centre.
+        this.target.subVectors(this.atom.position, this.ship.position).normalize();
+
+        this.ship.gazeController.setTarget(this.target, 2.0);
+    }
+    leaveOrbit() {
+        this.active = false;
+    }
+    update(dt) {
+        if (!this.active) return;
+
+        // Advance orbital angle.
+        this.angle += this.speed * dt;
+
+        // Calculate new orbital position.
+        this.ship.position.set(
+            this.atom.position.x + Math.cos(this.angle) * this.radius,
+
+            this.atom.position.y + this.height,
+
+            this.atom.position.z + Math.sin(this.angle) * this.radius
+        );
+
+        // Keep gaze directed at the atom's centre.
+        this.target.subVectors(this.atom.position, this.ship.position).normalize();
+
+        this.ship.gazeController.setTarget(this.target, 0.001);
+    }
+}
