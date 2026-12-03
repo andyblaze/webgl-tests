@@ -41,9 +41,6 @@ const particles = new ParticleEngine(
 
 const filaments = new FilamentEngine(scene, paletteManager);
 
-ship.addOrbiter(new OrbitController(ship, core.native));
-
-
 const world = new World();
 world.add([
     core,
@@ -51,14 +48,14 @@ world.add([
     filaments
 ]);
 
-ship.addOrbiter(new OrbitController(ship, core));
+ship.addOrbiter(new OrbitController(ship, core.group));
 
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
 monitor.setActive(false);
 
-ship.orbitController.enterOrbit();
+
 
 function animate(timestamp) {
     requestAnimationFrame(animate);

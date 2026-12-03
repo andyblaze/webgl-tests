@@ -86,6 +86,17 @@ export default class FlightComputer {
             manoeuvre.instructions.gaze
         );
     }
+    applyOrbit(manoeuvre) {
+        const instructions = manoeuvre.instructions;
+
+        if (instructions.enterOrbit) {
+            this.ship.orbitController.enterOrbit();
+        }
+
+        if (instructions.leaveOrbit) {
+            this.ship.orbitController.leaveOrbit();
+        }
+    }
     hold() {
 
     }
@@ -101,6 +112,8 @@ export default class FlightComputer {
         this.elapsed += dt;
 
         const easing = this.getEasing(dt, manoeuvre.duration);
+
+        if ( this.ship.orbitController.active === false ) this.applyOrbit(manoeuvre);
 
         if ( manoeuvre.instructions.hold ) {
             this.hold();

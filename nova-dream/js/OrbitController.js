@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 
 export default class OrbitController {
-    constructor(ship, atom, speed = 0.25) {
+    constructor(ship, atom, speed = 0.1) {
         this.ship = ship;
         this.atom = atom;
         this.speed = speed;
@@ -21,8 +21,6 @@ export default class OrbitController {
         if (this.active) return;
 
         // Establish the current orbital position.
-        console.log(this.ship.position, typeof this.ship.position);
-        console.log(this.atom.position, typeof this.atom.position);
         this.radial.subVectors(this.ship.position, this.atom.position);
 
         this.radius = Math.sqrt(
@@ -68,6 +66,6 @@ export default class OrbitController {
         // Keep gaze directed at the atom's centre.
         this.target.subVectors(this.atom.position, this.ship.position).normalize();
 
-        this.ship.gazeController.setTarget(this.target, 0.001);
+        this.ship.gazeController.setTarget(0.001, this.target);
     }
 }

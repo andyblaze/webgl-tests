@@ -12,7 +12,7 @@ import { shellShader } from './shaders/shell.js';
 
 export default class Core {
     constructor(scene, pm) {
-        this.scene = scene;
+        //this.scene = scene;
         this.paletteManager = pm;
         this.time = 0;
 
@@ -40,7 +40,7 @@ export default class Core {
         this.createCore();
         this.createOuterShell();
 
-        this.scene.add(this.group);
+        scene.add(this.group);
     }
     // ======================================
     // MAIN CORE
@@ -81,7 +81,6 @@ export default class Core {
         this.group.add(this.shell);
     }
     get native() {
-        //console.log(this.group);
         return this.group;
     }
     // ======================================
