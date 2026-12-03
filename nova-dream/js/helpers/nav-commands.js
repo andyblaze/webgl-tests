@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { Vector3, MathUtils } from "three";
 
 class Manoeuvre {
     constructor(duration, instructions = {}) {
@@ -7,13 +7,57 @@ class Manoeuvre {
     }
 }
 
+class GazeDirection {
+    static angles(horizontal = 0, vertical = 0) {
+        const h = MathUtils.degToRad(horizontal);
+        const v = MathUtils.degToRad(vertical);
+
+        return new Vector3(
+            Math.sin(h) * Math.cos(v),
+            Math.sin(v),
+            -Math.cos(h) * Math.cos(v)
+        ).normalize();
+    }
+
+    static get FORWARD() {
+        return this.angles(0, 0);
+    }
+
+    static get LEFT() {
+        return this.angles(-90, 0);
+    }
+
+    static get RIGHT() {
+        return this.angles(90, 0);
+    }
+
+    static get UP() {
+        return this.angles(0, 90);
+    }
+
+    static get DOWN() {
+        return this.angles(0, -90);
+    }
+}
+
+
 export const commands = [
     [
-        new Manoeuvre(1, { gaze: new Vector3(0, 0, -1) }),
+        new Manoeuvre(6, { gaze: GazeDirection.angles(-45) }),
         new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(4, { gaze: new Vector3(1, 0, -1) }),
+        new Manoeuvre(6, { forward: 12, yaw: -31 }),
         new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(4, { gaze: new Vector3(0, 0, -1) })
+        new Manoeuvre(6, { back: 12, yaw: 31 }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(6, { gaze: GazeDirection.angles(45) }),
+        new Manoeuvre(1, { hold: true })
+    ],
+    [
+        new Manoeuvre(1, { gaze: GazeDirection.FORWARD }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(8, { gaze: GazeDirection.angles(20, 0) }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(8, { gaze: GazeDirection.FORWARD })
     ],
     [
         new Manoeuvre(4, { left: 12, yaw: -12, forward: 6 }),
