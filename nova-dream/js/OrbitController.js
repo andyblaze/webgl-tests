@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { Vector3, Quaternion } from "three";
 
 export default class OrbitController {
     constructor(ship, atom, speed = 0.3) {
@@ -21,7 +21,7 @@ export default class OrbitController {
         if (this.active) return;
 
         // Establish the current orbital position.
-        this.radial.subVectors(this.ship.position, this.atom.position);
+        /*this.radial.subVectors(this.ship.position, this.atom.position);
 
         this.radius = Math.sqrt(
             (this.radial.x * this.radial.x) +
@@ -34,15 +34,31 @@ export default class OrbitController {
         this.height = this.radial.y;
 
         // Remember the starting orbital angle.
-        this.angle = Math.atan2(this.radial.z, this.radial.x);
+        this.angle = Math.atan2(this.radial.z, this.radial.x);*/
+
+        //polar
+this.radial.subVectors(
+    this.ship.position,
+    this.atom.position
+);
+
+this.radius = this.radial.length();
+
+if (this.radius < 0.001) return;
+
+// Starting polar angle in the YZ plane.
+this.angle = Math.atan2(
+    this.radial.z,
+    this.radial.y
+);
 
         this.active = true;
 
         // Manual gaze adjustment
-        this.ship.gazeController.current.setFromUnitVectors(
+        /*this.ship.gazeController.current.setFromUnitVectors(
     new Vector3(0, 0, -1),
     new Vector3(2.5, 0, -1).normalize()
-);
+);*/
 
 /*const manualGaze = new Vector3(-14.94, 0, -1).normalize();
 
@@ -67,7 +83,7 @@ this.ship.gazeController.setTarget(2, manualGaze);*/
         if (!this.active) return;
 
         // Advance orbital angle.
-        this.angle += this.speed * dt;
+        /*this.angle += this.speed * dt;
 
         // Calculate new orbital position.
         this.ship.position.set(
@@ -76,7 +92,30 @@ this.ship.gazeController.setTarget(2, manualGaze);*/
             this.atom.position.y + this.height,
 
             this.atom.position.z + Math.sin(this.angle) * this.radius
-        );
+        );*/
+        //polar 
+        this.angle += this.speed * dt;
+
+// Polar orbit through North and South poles.
+this.ship.position.set(
+    this.atom.position.x,
+
+    this.atom.position.y + Math.cos(this.angle) * this.radius,
+
+    this.atom.position.z + Math.sin(this.angle) * this.radius
+);
+
+        /*const direction = new Vector3()
+    .subVectors(this.atom.position, this.ship.position)
+    .normalize();
+
+    const targetOrientation = new Quaternion()
+    .setFromUnitVectors(
+        new Vector3(0, 0, -1),
+        direction
+    );
+
+    this.ship.orientation.slerp(targetOrientation, 0.002);*/
 
         // Keep gaze directed at the atom's centre.
         this.target.subVectors(this.atom.position, this.ship.position).normalize();
