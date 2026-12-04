@@ -38,17 +38,27 @@ export default class OrbitController {
 
         this.active = true;
 
+        // Manual gaze adjustment
+        this.ship.gazeController.current.setFromUnitVectors(
+    new Vector3(0, 0, -1),
+    new Vector3(2.5, 0, -1).normalize()
+);
+
+/*const manualGaze = new Vector3(-14.94, 0, -1).normalize();
+
+this.ship.gazeController.setTarget(2, manualGaze);*/
+
         // Look towards the atom's centre.
-        this.target.subVectors(this.atom.position, this.ship.position).normalize();
+        /*this.target.subVectors(this.atom.position, this.ship.position).normalize();
         const worldGaze = this.ship.orientation.clone()
     .multiply(this.ship.gazeController.current);
         this.target.set(0, 0, -1)
     .applyQuaternion(worldGaze)
-    .normalize();
+    .normalize();*/
 
         
 
-        this.ship.gazeController.setTarget(2, this.target);
+        //this.ship.gazeController.setTarget(2, this.target);
     }
     leaveOrbit() {
         this.active = false;
