@@ -21,6 +21,7 @@ export default class OrbitController {
         if (this.active) return;
 
         // Establish the current orbital position.
+        // equatorial
         /*this.radial.subVectors(this.ship.position, this.atom.position);
 
         this.radius = Math.sqrt(
@@ -83,6 +84,7 @@ this.ship.gazeController.setTarget(2, manualGaze);*/
         if (!this.active) return;
 
         // Advance orbital angle.
+        // equatorial
         /*this.angle += this.speed * dt;
 
         // Calculate new orbital position.
@@ -93,6 +95,7 @@ this.ship.gazeController.setTarget(2, manualGaze);*/
 
             this.atom.position.z + Math.sin(this.angle) * this.radius
         );*/
+        
         //polar 
         this.angle -= this.speed * dt;
 
