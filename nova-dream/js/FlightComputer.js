@@ -100,8 +100,8 @@ export default class FlightComputer {
     hold() {
 
     }
-    update(dt) {
-        if (!this.busy) return;
+    update(dt) { 
+        if (!this.busy) return; 
 
         if (this.ship.orbitController.active) {
             return;
@@ -110,6 +110,7 @@ export default class FlightComputer {
         const manoeuvre = this.sequence[this.index];
 
         this.applyOrbit(manoeuvre);
+        
 
         if ( null === this.manoeuvreInstructions ) {
             this.manoeuvreInstructions = manoeuvre.instructions;
