@@ -1,7 +1,7 @@
 import { Vector3, Quaternion } from "three";
 
 export default class OrbitController {
-    constructor(ship, atom, speed = 0.3) {
+    constructor(ship, atom, speed = 0.2) {
         this.ship = ship;
         this.atom = atom;
         this.speed = speed;
@@ -94,7 +94,7 @@ this.ship.gazeController.setTarget(2, manualGaze);*/
             this.atom.position.z + Math.sin(this.angle) * this.radius
         );*/
         //polar 
-        this.angle += this.speed * dt;
+        this.angle -= this.speed * dt;
 
 // Polar orbit through North and South poles.
 this.ship.position.set(
