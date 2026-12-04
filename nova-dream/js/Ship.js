@@ -52,6 +52,7 @@ export default class Ship {
 
         this.gazeController.update(dt);
         this.camera.position.copy(this.position);
+        //this.camera.quaternion.copy(this.orientation);
         this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
     }
 }

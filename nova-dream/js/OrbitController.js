@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 
 export default class OrbitController {
-    constructor(ship, atom, speed = 0.1) {
+    constructor(ship, atom, speed = 0.3) {
         this.ship = ship;
         this.atom = atom;
         this.speed = speed;
@@ -39,7 +39,7 @@ export default class OrbitController {
         this.active = true;
 
         // Look towards the atom's centre.
-        this.target.subVectors(this.atom.position, this.ship.position).normalize();
+        //this.target.subVectors(this.atom.position, this.ship.position).normalize();
 
         
 
