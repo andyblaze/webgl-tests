@@ -39,7 +39,12 @@ export default class OrbitController {
         this.active = true;
 
         // Look towards the atom's centre.
-        //this.target.subVectors(this.atom.position, this.ship.position).normalize();
+        this.target.subVectors(this.atom.position, this.ship.position).normalize();
+        const worldGaze = this.ship.orientation.clone()
+    .multiply(this.ship.gazeController.current);
+        this.target.set(0, 0, -1)
+    .applyQuaternion(worldGaze)
+    .normalize();
 
         
 
