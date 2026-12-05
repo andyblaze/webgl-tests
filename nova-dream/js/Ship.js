@@ -44,13 +44,13 @@ export default class Ship {
     }*/
     update(dt) {
         this.navigator.update(dt);
-        this.orbitController.update(dt);
+        
 
-        if ( !this.orbitController.active ) {
-            this.flightComputer.update(dt);
-        }
+        // Always process manoeuvres, including during orbit.
+        this.flightComputer.update(dt);
 
         this.gazeController.update(dt);
+        this.orbitController.update(dt);
         this.camera.position.copy(this.position);
         //this.camera.quaternion.copy(this.orientation);
         this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);

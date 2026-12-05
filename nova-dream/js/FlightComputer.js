@@ -18,6 +18,10 @@ export default class FlightComputer {
         this.gazeRotation = null;
         this.index = 0;
         this.elapsed = 0;
+        this.sequence = [];
+        this.moveStart = new Vector3();
+        this.moveTarget = new Vector3();
+        this.autoMove = false;
     }
     bindTo(ship) {
         this.ship = ship;
@@ -86,11 +90,19 @@ export default class FlightComputer {
             manoeuvre.instructions.gaze
         );
     }
+    applyMoveTo(target) {
+        this.moveStart.copy(this.ship.position);
+        this.moveTarget.copy(target);
+        this.autoMove = true;
+    }
     applyOrbit(manoeuvre) {
         const instructions = manoeuvre.instructions;
 
         if (instructions.enterOrbit) {
-            this.ship.orbitController.enterOrbit();
+            this.ship.orbitController.enterOrbit(
+                instructions.enterOrbit.rotations,
+                instructions.enterOrbit.speed?? 0.1
+            );
         }
 
         if (instructions.leaveOrbit) {
@@ -100,7 +112,79 @@ export default class FlightComputer {
     hold() {
 
     }
-    update(dt) { 
+
+update(dt) {
+    if (!this.busy) return;
+
+    const manoeuvre = this.sequence[this.index];
+    //console.log(this.index, this.sequence);
+
+    // Remember whether orbit was active when this update began.
+    const wasOrbiting = this.ship.orbitController.active;
+
+    // Detect the start of a new manoeuvre.
+    const newManoeuvre = this.manoeuvreInstructions === null;
+
+    if (newManoeuvre) {
+        this.manoeuvreInstructions = manoeuvre.instructions;
+        if ( this.manoeuvreInstructions.moveto ) 
+            this.applyMoveTo(manoeuvre.instructions.moveto);
+
+        // Process special orbit commands once.
+        if ( this.autoMove === false ) 
+            this.applyOrbit(manoeuvre);
+    }
+
+    this.elapsed += dt;
+
+    const t = Math.min(this.elapsed / manoeuvre.duration, 1);
+
+    if ( this.autoMove === true ) {
+        this.ship.position.lerpVectors(this.moveStart, this.moveTarget, t);
+        console.log(this.ship.position.clone());
+    }
+
+    if ( t === 1 )
+        this.autoMove = false;
+
+    const easing = this.getEasing(dt, manoeuvre.duration);
+
+    // Normal flight controls are suspended during orbit.
+    if (!wasOrbiting && !this.ship.orbitController.active) {
+
+        if (manoeuvre.instructions.hold ) {
+            this.hold();
+        }
+        if ( this.autoMove === true ) {}
+        else {
+            this.applyMovement("yaw", easing, this.axes.yaw);
+            this.applyMovement("pitch", easing, this.axes.pitch);
+            this.applyMovement("roll", easing, this.axes.roll);
+
+            this.applyThrust("forward", easing, this.axes.thrust);
+            this.applyThrust("back", easing, this.axes.thrust);
+            this.applyThrust("left", easing, this.axes.strafe);
+            this.applyThrust("right", easing, this.axes.strafe);
+            this.applyThrust("up", easing, this.axes.vertical);
+            this.applyThrust("down", easing, this.axes.vertical);
+
+            this.applyGaze(manoeuvre);
+        }
+    }
+
+    // Manoeuvre timing continues, even during orbit.
+    if (this.elapsed >= manoeuvre.duration) {
+        this.index++;
+        this.elapsed = 0;
+        this.manoeuvreInstructions = null;
+
+        if (this.index >= this.sequence.length) {
+            this.busy = false;
+        }
+    }
+}
+
+    update0(dt) { 
         if (!this.busy) return; 
 
         if (this.ship.orbitController.active) {

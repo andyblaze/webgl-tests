@@ -11,7 +11,12 @@ export default class OrbitController {
         this.radius = 0;
         this.angle = 0;
         this.height = 0;
-        this.direction = 0;
+        this.direction = 1;
+        this.startAngle = this.angle;
+        this.travelledAngle = 0;
+
+        this.transitionDuration = 2.0;
+        this.transitionElapsed = 0;
 
         this.axis = new Vector3(0, 1, 0);
         this.radial = new Vector3();
@@ -19,25 +24,11 @@ export default class OrbitController {
         this.target = new Vector3();
         this.startingGaze = new Quaternion();
     }
-    enterOrbit() {
+    enterOrbit(rotations, speed) {
         if (this.active) return;
 
-        // Establish the current orbital position.
-        // equatorial
-        /*this.radial.subVectors(this.ship.position, this.atom.position);
-
-        this.radius = Math.sqrt(
-            (this.radial.x * this.radial.x) +
-            (this.radial.z * this.radial.z)
-        );
-
-        if (this.radius < 0.001) return;
-
-        // Preserve current height.
-        this.height = this.radial.y;
-
-        // Remember the starting orbital angle.
-        this.angle = Math.atan2(this.radial.z, this.radial.x);*/
+        this.targetAngle = rotations * Math.PI * 2;
+        this.speed = speed;
 
         //polar
         // Establish the current orbital position.
@@ -56,104 +47,90 @@ export default class OrbitController {
             this.radial.z,
             this.radial.y
         );
+        this.startAngle = this.angle;
 
         // Capture the current gaze.
         this.startingGaze.copy(
             this.ship.gazeController.current
         );
 
+        this.startingGaze.copy(
+            this.ship.gazeController.current
+        );
+
+        this.transitionElapsed = 0;
+
         // Establish direction of travel.
         this.direction = 1;
 
         // Orbit is now active.
         this.active = true;
-
-    /*    this.radial.subVectors(
-            this.ship.position,
-            this.atom.position
-        );
-
-        this.radius = this.radial.length();
-
-        if (this.radius < 0.001) return;
-
-        // Starting polar angle in the YZ plane.
-        this.angle = Math.atan2(
-            this.radial.z,
-            this.radial.y
-        );
-
-        this.active = true;        
-
-        this.ship.gazeController.setTarget(2, this.target);*/
     }
     leaveOrbit() {
         this.active = false;
+        this.travelledAngle = 0;
+        const direction = new Vector3()
+            .subVectors(this.atom.position, this.ship.position)
+            .normalize()
+            .applyQuaternion(this.ship.orientation.clone().invert());
+
+        this.ship.gazeController.setTarget(2, direction);
     }
     update(dt) {
         if (!this.active) return;
-
-        // Advance orbital angle.
-        // equatorial
-        /*this.angle += this.speed * dt;
-
-        // Calculate new orbital position.
-        this.ship.position.set(
-            this.atom.position.x + Math.cos(this.angle) * this.radius,
-
-            this.atom.position.y + this.height,
-
-            this.atom.position.z + Math.sin(this.angle) * this.radius
-        );*/
         
-        //polar 
-    //if (!this.active) return;
+        this.travelledAngle += Math.abs(this.speed * dt);
+        if ( this.travelledAngle >= this.targetAngle ) {
+            //console.log(this.travelledAngle, this.targetAngle);
+            this.leaveOrbit();
+            return;
+        }
 
-    // 1. Advance orbital position.
-    this.angle += this.speed * this.direction * dt; 
+        // 1. Advance orbital position.
+        this.angle -= this.speed * this.direction * dt;
 
-    // 2. Calculate new ship position.
-    this.ship.position.set(
-        this.atom.position.x,
-        this.atom.position.y + Math.cos(this.angle) * this.radius,
-        this.atom.position.z + Math.sin(this.angle) * this.radius
-    );
-
-    // 3. Calculate direction towards atom.
-    this.target.subVectors(
-        this.atom.position,
-        this.ship.position
-    ).normalize();
-
-    // 4. Calculate desired gaze in ship-local coordinates.
-    const localTarget = this.target.clone()
-        .applyQuaternion(this.ship.orientation.clone().invert());
-
-    // 5. Calculate gaze orientation.
-    const forward = new Vector3(0, 0, -1);
-
-    const desiredGaze = new Quaternion()
-        .setFromUnitVectors(forward, localTarget);
-
-    // 6. Apply gaze.
-    this.ship.gazeController.current.copy(desiredGaze);
-        /*this.angle -= this.speed * dt;
-
-        // Polar orbit through North and South poles.
+        // 2. Calculate new ship position.
         this.ship.position.set(
             this.atom.position.x,
-
             this.atom.position.y + Math.cos(this.angle) * this.radius,
-
             this.atom.position.z + Math.sin(this.angle) * this.radius
         );
 
+        // 3. Calculate change in orbital angle.
+        const orbitRotation = this.angle - this.startAngle;
 
-        this.ship.orientation.slerp(targetOrientation, 0.002);
+        // 4. Rotate the captured starting gaze.
+        const orbitGaze = new Quaternion()
+            .setFromAxisAngle(
+                new Vector3(1, 0, 0),
+                orbitRotation
+            );
 
-        // Keep gaze directed at the atom's centre.
-        this.target.subVectors(this.atom.position, this.ship.position).normalize();
+        // 5. Apply orbital rotation to starting gaze.
+        const desiredGaze = orbitGaze
+            .clone()
+            .multiply(this.startingGaze);
 
-        this.ship.gazeController.setTarget(0.001, this.target);*/
+        // 6. Smoothly transition into orbital gaze.
+        if (this.transitionElapsed < this.transitionDuration) {
+
+            this.transitionElapsed += dt;
+
+            const t = Math.min(
+                this.transitionElapsed / this.transitionDuration,
+                1
+            );
+
+            const eased = t * t * (3 - 2 * t);
+
+            this.ship.gazeController.current.slerpQuaternions(
+                this.startingGaze,
+                desiredGaze,
+                eased
+            );
+
+        } else {
+            this.ship.gazeController.current.copy(desiredGaze);
+        }
     }
 }
