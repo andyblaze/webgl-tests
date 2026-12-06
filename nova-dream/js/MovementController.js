@@ -1,10 +1,10 @@
 import { MathUtils, Quaternion, Vector3 } from "three";
 
 export default class MovementController {
-    constructor() {
+    constructor(ship) {
         this.active = true;
         this.elapsed = 0;
-        this.ship = null;
+        this.ship = ship;
 
         this.axes = {
             yaw: new Vector3(0, 1, 0),

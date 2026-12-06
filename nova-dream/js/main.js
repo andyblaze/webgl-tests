@@ -31,8 +31,8 @@ sky.addToScene(scene);
 const computer = new FlightComputer();
 const ship = new Ship(camera, new HUD(camera));
 ship.addNavigation(computer, new Navigator(commands));
-computer.addMovementController(new MovementController());
-computer.addGazeController(new GazeController());
+computer.addMovementController(new MovementController(ship));
+computer.addGazeController(new GazeController(ship));
 //ship.addGaze(new GazeController());
 
 const core = new Core(scene, paletteManager);

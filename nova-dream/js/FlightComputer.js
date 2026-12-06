@@ -24,11 +24,9 @@ export default class FlightComputer {
     }
     addMovementController(mc) {
         this.movementController = mc;
-        this.movementController.bindTo(this.ship);
     }
     addGazeController(gc) {
         this.gazeController = gc;
-        this.gazeController.bindTo(this.ship);
     }
     addOrbitController(oc) {
         this.orbitController = oc;

@@ -2,8 +2,8 @@
 import { Vector3, Quaternion } from "three";
 
 export default class GazeController {
-    constructor() {
-        this.ship = null;
+    constructor(ship) {
+        this.ship = ship;
 
         this.current = new Quaternion();
         this.start = new Quaternion();
