@@ -35,12 +35,7 @@ export default class MovementController {
         return distance * (easing.progress - easing.previous);
     }
     applyMovement(type, easing, vector) {
-        const movement = this.getMovement(
-            type,
-            easing.progress,
-            easing.previous
-        );
-
+        const movement = this.getMovement(type, easing.progress, easing.previous);
         if ( movement === 0 ) return;
 
         this.ship.orientation.multiply(
@@ -52,7 +47,6 @@ export default class MovementController {
     }
     applyThrust(type, easing, vector) {
         const distance = this.getDistance(type, easing);
-        //console.log(type, this.instructions, distance, easing);
         if ( distance === 0 ) return;
 
         const direction = vector.clone().applyQuaternion(this.ship.orientation);
@@ -60,9 +54,8 @@ export default class MovementController {
 
         this.ship.position.addScaledVector(direction, distance * sign);
     }
-    update(duration, easing) {
+    update(easing) {
         if ( !this.active ) return;
-        //const easing = this.getEasing(dt, manoeuvre.duration);
 
         this.applyMovement("yaw", easing, this.axes.yaw);
         this.applyMovement("pitch", easing, this.axes.pitch);
@@ -74,8 +67,5 @@ export default class MovementController {
         this.applyThrust("right", easing, this.axes.strafe);
         this.applyThrust("up", easing, this.axes.vertical);
         this.applyThrust("down", easing, this.axes.vertical);
-
-        /*if ( this.elapsed >= duration )
-            this.elapsed = 0;*/
     }
 }

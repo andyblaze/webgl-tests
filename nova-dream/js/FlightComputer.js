@@ -108,14 +108,14 @@ export default class FlightComputer {
                 this.hold();
             }
             else {
-                this.movementController.update(manoeuvre.duration, easing);
+                this.movementController.update(easing);
                 this.gazeController.applyTo(manoeuvre);
-                this.gazeController.update(dt);
+                this.gazeController.update(easing);
             }
         }
 
         // Manoeuvre timing continues, even during orbit.
-        if (this.elapsed >= manoeuvre.duration) {
+        if ( this.elapsed >= manoeuvre.duration ) {
             this.index++;
             this.elapsed = 0;
             this.manoeuvreInstructions = null;
