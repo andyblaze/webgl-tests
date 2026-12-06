@@ -65,7 +65,7 @@ export const commands = [
     ],
     [
         new Manoeuvre(6, { left: 12, forward: 24 }),
-        new Manoeuvre(6, { yaw: -90 }),
+        new Manoeuvre(6, { yaw: 90 }),
         new Manoeuvre(3, { back: 12 }), 
         new Manoeuvre(6, { back: 12, roll: 180 }),
         new Manoeuvre(12, { roll: 180, forward: 12 })

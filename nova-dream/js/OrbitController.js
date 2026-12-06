@@ -24,6 +24,20 @@ export default class OrbitController {
         this.target = new Vector3();
         this.startingGaze = new Quaternion();
     }
+    applyTo(manoeuvre) {
+        const instructions = manoeuvre.instructions;
+
+        if (instructions.enterOrbit) {
+            this.orbitController.enterOrbit(
+                instructions.enterOrbit.rotations,
+                instructions.enterOrbit.speed?? 0.1
+            );
+        }
+
+        if (instructions.leaveOrbit) {
+            this.orbitController.leaveOrbit();
+        }
+    }
     enterOrbit(rotations, speed) {
         if (this.active) return;
 

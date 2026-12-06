@@ -56,6 +56,7 @@ export default class GazeController {
             this.current.copy(this.target);
             //this.ship.setGaze(this.current);
             this.active = false;
+            this.elapsed = 0;
         }
     }
 }

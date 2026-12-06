@@ -8,6 +8,7 @@ export default class FlightComputer {
 
         this.movementController = null;
         this.gazeController = null;
+        this.orbitController = null;
 
         this.gazeStart = new Vector3();
         this.gazeTarget = new Vector3();
@@ -28,6 +29,10 @@ export default class FlightComputer {
     addGazeController(gc) {
         this.gazeController = gc;
         this.gazeController.bindTo(this.ship);
+    }
+    addOrbitController(oc) {
+        this.orbitController = oc;
+        this.orbitController.bindTo(this.ship);
     }
     bindTo(ship) {
         this.ship = ship;
@@ -54,19 +59,6 @@ export default class FlightComputer {
         );
         return { progress: easedProgress, previous: previousEasedProgress };
     }
-    applyGaze(manoeuvre) { 
-        if (!manoeuvre.instructions.gaze) return;
-
-        this.ship.gazeController.setTarget(
-            manoeuvre.duration,
-            manoeuvre.instructions.gaze
-        );
-    }
-    /*applyMoveTo(target) {
-        this.moveStart.copy(this.ship.position);
-        this.moveTarget.copy(target);
-        this.autoMove = true;
-    }*/
     applyOrbit(manoeuvre) {
         const instructions = manoeuvre.instructions;
 
@@ -125,56 +117,6 @@ export default class FlightComputer {
         // Manoeuvre timing continues, even during orbit.
         if (this.elapsed >= manoeuvre.duration) {
             this.index++;
-            this.elapsed = 0;
-            this.manoeuvreInstructions = null;
-
-            if (this.index >= this.sequence.length) {
-                this.busy = false;
-            }
-        }
-    }
-
-    update0(dt) { 
-        if (!this.busy) return; 
-
-        if (this.ship.orbitController.active) {
-            return;
-        }
-
-        const manoeuvre = this.sequence[this.index];
-
-        this.applyOrbit(manoeuvre);
-        
-
-        if ( null === this.manoeuvreInstructions ) {
-            this.manoeuvreInstructions = manoeuvre.instructions;
-            this.ship.movementController.setInstructions(this.manoeuvreInstructions);
-        }
-
-        this.elapsed += dt;
-
-        const easing = this.getEasing(dt, manoeuvre.duration);
-
-
-        if ( manoeuvre.instructions.hold ) {
-            this.hold();
-        }
-        else {
-            this.applyMovement("yaw", easing, this.axes.yaw);
-            this.applyMovement("pitch", easing, this.axes.pitch);
-            this.applyMovement("roll", easing, this.axes.roll);
-            this.applyThrust("forward", easing, this.axes.thrust);
-            this.applyThrust("back", easing, this.axes.thrust);
-            this.applyThrust("left", easing, this.axes.strafe);
-            this.applyThrust("right", easing, this.axes.strafe);
-            this.applyThrust("up", easing, this.axes.vertical);
-            this.applyThrust("down", easing, this.axes.vertical);
-            this.applyGaze(manoeuvre);
-        }
-
-        if (this.elapsed >= manoeuvre.duration) {
-            this.index++;
-            //console.log("Comp", this.index, manoeuvre.instructions);
             this.elapsed = 0;
             this.manoeuvreInstructions = null;
 
