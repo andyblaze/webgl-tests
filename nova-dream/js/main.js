@@ -28,13 +28,6 @@ const paletteManager = new PaletteManager();
 const sky = new SkyDome(new StarsDecor(2000));
 sky.addToScene(scene);
 
-const computer = new FlightComputer();
-const ship = new Ship(camera, new HUD(camera));
-ship.addNavigation(computer, new Navigator(commands));
-computer.addMovementController(new MovementController(ship));
-computer.addGazeController(new GazeController(ship));
-//ship.addGaze(new GazeController());
-
 const core = new Core(scene, paletteManager);
 const particles = new ParticleEngine(
     scene,
@@ -45,6 +38,16 @@ const particles = new ParticleEngine(
 
 const filaments = new FilamentEngine(scene, paletteManager);
 
+const computer = new FlightComputer();
+const ship = new Ship(camera, new HUD(camera));
+
+ship.addNavigation(computer, new Navigator(commands));
+
+computer.addMovementController(new MovementController(ship));
+computer.addGazeController(new GazeController(ship));
+
+//ship.addOrbiter(new OrbitController(ship, core.group));
+
 const world = new World();
 world.add([
     core,
@@ -52,15 +55,10 @@ world.add([
     filaments
 ]);
 
-ship.addOrbiter(new OrbitController(ship, core.group));
-//ship.addMovment(new MovementController());
-
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
 monitor.setActive(false);
-
-
 
 function animate(timestamp) {
     requestAnimationFrame(animate);
