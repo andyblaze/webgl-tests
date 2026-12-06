@@ -40,17 +40,19 @@ export default class Ship {
     addGaze(gc) {
         this.gazeController = gc;
     }
+    setGaze(g) {
+        this.camera.quaternion.copy(this.orientation).multiply(g);
+    }
     update(dt) {
-        this.navigator.update(dt);
-        
+        this.navigator.update(dt);        
 
         // Always process manoeuvres, including during orbit.
         this.flightComputer.update(dt);
 
-        this.gazeController.update(dt);
+        //this.gazeController.update(dt);
         this.orbitController.update(dt);
         this.camera.position.copy(this.position);
         //this.camera.quaternion.copy(this.orientation);
-        this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
+        //this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
     }
 }

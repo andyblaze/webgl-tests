@@ -6,6 +6,9 @@ export default class FlightComputer {
         this.busy = false;
         this.manoeuvreInstructions = null;
 
+        this.movementController = null;
+        this.gazeController = null;
+
         this.gazeStart = new Vector3();
         this.gazeTarget = new Vector3();
         this.gazeRotation = null;
@@ -17,6 +20,14 @@ export default class FlightComputer {
         //this.moveStart = new Vector3();
         //this.moveTarget = new Vector3();
         //this.autoMove = false;
+    }
+    addMovementController(mc) {
+        this.movementController = mc;
+        this.movementController.bindTo(this.ship);
+    }
+    addGazeController(gc) {
+        this.gazeController = gc;
+        this.gazeController.bindTo(this.ship);
     }
     bindTo(ship) {
         this.ship = ship;
@@ -43,7 +54,7 @@ export default class FlightComputer {
         );
         return { progress: easedProgress, previous: previousEasedProgress };
     }
-    applyGaze(manoeuvre) { //console.log(manoeuvre.gaze);
+    applyGaze(manoeuvre) { 
         if (!manoeuvre.instructions.gaze) return;
 
         this.ship.gazeController.setTarget(
@@ -73,55 +84,55 @@ export default class FlightComputer {
     hold() {
 
     }
+    update(dt) {
+        if (!this.busy) return;
 
-update(dt) {
-    if (!this.busy) return;
+        const manoeuvre = this.sequence[this.index];
 
-    const manoeuvre = this.sequence[this.index];
+        // Remember whether orbit was active when this update began.
+        const wasOrbiting = this.ship.orbitController.active;
 
-    // Remember whether orbit was active when this update began.
-    const wasOrbiting = this.ship.orbitController.active;
+        // Detect the start of a new manoeuvre.
+        const newManoeuvre = this.manoeuvreInstructions === null;
 
-    // Detect the start of a new manoeuvre.
-    const newManoeuvre = this.manoeuvreInstructions === null;
+        if ( newManoeuvre ) {
+            this.manoeuvreInstructions = manoeuvre.instructions;
+            this.movementController.setInstructions(this.manoeuvreInstructions);
 
-    if ( newManoeuvre ) {
-        this.manoeuvreInstructions = manoeuvre.instructions;
-        this.ship.movementController.setInstructions(this.manoeuvreInstructions);
-
-        // Process special orbit commands once.
-        this.applyOrbit(manoeuvre);
-    }
-
-    this.elapsed += dt;
-
-    //const t = Math.min(this.elapsed / manoeuvre.duration, 1);
-
-    const easing = this.getEasing(dt, manoeuvre.duration);
-
-    // Normal flight controls are suspended during orbit.
-    if (!wasOrbiting && !this.ship.orbitController.active) {
-        
-        if (manoeuvre.instructions.hold ) {
-            this.hold();
+            // Process special orbit commands once.
+            this.applyOrbit(manoeuvre);
         }
-        else {
-            this.ship.movementController.update(manoeuvre.duration, easing);
-            this.applyGaze(manoeuvre);
+
+        this.elapsed += dt;
+
+        //const t = Math.min(this.elapsed / manoeuvre.duration, 1);
+
+        const easing = this.getEasing(dt, manoeuvre.duration);
+
+        // Normal flight controls are suspended during orbit.
+        if (!wasOrbiting && !this.ship.orbitController.active) {
+            
+            if (manoeuvre.instructions.hold ) {
+                this.hold();
+            }
+            else {
+                this.movementController.update(manoeuvre.duration, easing);
+                this.gazeController.applyTo(manoeuvre);
+                this.gazeController.update(dt);
+            }
+        }
+
+        // Manoeuvre timing continues, even during orbit.
+        if (this.elapsed >= manoeuvre.duration) {
+            this.index++;
+            this.elapsed = 0;
+            this.manoeuvreInstructions = null;
+
+            if (this.index >= this.sequence.length) {
+                this.busy = false;
+            }
         }
     }
-
-    // Manoeuvre timing continues, even during orbit.
-    if (this.elapsed >= manoeuvre.duration) {
-        this.index++;
-        this.elapsed = 0;
-        this.manoeuvreInstructions = null;
-
-        if (this.index >= this.sequence.length) {
-            this.busy = false;
-        }
-    }
-}
 
     update0(dt) { 
         if (!this.busy) return; 

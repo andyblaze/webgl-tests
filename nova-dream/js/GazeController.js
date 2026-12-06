@@ -3,6 +3,8 @@ import { Vector3, Quaternion } from "three";
 
 export default class GazeController {
     constructor() {
+        this.ship = null;
+
         this.current = new Quaternion();
         this.start = new Quaternion();
         this.target = new Quaternion();
@@ -10,6 +12,17 @@ export default class GazeController {
         this.elapsed = 0;
         this.duration = 0;
         this.active = false;
+    }
+    bindTo(s) {
+        this.ship = s;
+    }    
+    applyTo(manoeuvre) { 
+        if (!manoeuvre.instructions.gaze) return;
+
+        this.setTarget(
+            manoeuvre.duration,
+            manoeuvre.instructions.gaze
+        );
     }
     setTarget(duration, direction) {
         const forward = new Vector3(0, 0, -1);
@@ -23,7 +36,7 @@ export default class GazeController {
         this.active = true;
     }
     update(dt) {
-        if (!this.active) return;
+        if ( !this.active ) return;
 
         this.elapsed += dt;
 
@@ -37,8 +50,11 @@ export default class GazeController {
 
         this.current.copy(this.start).slerp(this.target, eased);
 
+        this.ship.setGaze(this.current);
+
         if (t >= 1) {
             this.current.copy(this.target);
+            //this.ship.setGaze(this.current);
             this.active = false;
         }
     }
