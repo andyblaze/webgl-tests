@@ -42,7 +42,7 @@ class GazeDirection {
 
 
 export const commands = [
-    [
+    /*[
         new Manoeuvre(5, { forward: 20, down: 2.4 }),
         new Manoeuvre(1, { enterOrbit: { rotations: 1, speed: 0.2 } })
     ],
@@ -55,7 +55,7 @@ export const commands = [
         //new Manoeuvre(1, { leaveOrbit: true }),
         new Manoeuvre(5, { hold: true }),
         new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
-    ],
+    ],*/
     [
         new Manoeuvre(6, { forward: 24, up: 6 }),
         new Manoeuvre(6, { gaze: GazeDirection.UP }),

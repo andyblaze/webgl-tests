@@ -6,6 +6,8 @@ export default class Ship {
         this.hud = hud;
         this.flightComputer = null;
         this.navigator = null;
+        this.movementController = null;
+        this.orbitController = null;
 
         this.position = camera.position.clone();
         this.orientation = camera.quaternion.clone();
@@ -31,17 +33,13 @@ export default class Ship {
     addOrbiter(oc) {
         this.orbitController = oc;
     }
+    addMovment(mc) {
+        this.movementController = mc;
+        this.movementController.bindTo(this);
+    }
     addGaze(gc) {
         this.gazeController = gc;
     }
-    /*update(dt) {
-        this.navigator.update(dt);
-        this.flightComputer.update(dt);
-        this.gazeController.update(dt);
-
-        this.camera.position.copy(this.position);
-        this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
-    }*/
     update(dt) {
         this.navigator.update(dt);
         

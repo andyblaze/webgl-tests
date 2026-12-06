@@ -12,6 +12,7 @@ import Navigator from "./Navigator.js";
 import FlightComputer from "./FlightComputer.js";
 import GazeController from "./GazeController.js";
 import OrbitController from "./OrbitController.js";
+import MovementController from "./MovementController.js";
 import HUD from "./hud.js";
 import SkyDome from "./sky.js";
 import StarsDecor from "./stars.js";
@@ -49,6 +50,7 @@ world.add([
 ]);
 
 ship.addOrbiter(new OrbitController(ship, core.group));
+ship.addMovment(new MovementController());
 
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
