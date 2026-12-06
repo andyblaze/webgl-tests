@@ -95,8 +95,6 @@ export default class FlightComputer {
 
         this.elapsed += dt;
 
-        //const t = Math.min(this.elapsed / manoeuvre.duration, 1);
-
         const easing = this.getEasing(dt, manoeuvre.duration);
 
         // Normal flight controls are suspended during orbit.
@@ -106,9 +104,9 @@ export default class FlightComputer {
                 this.hold();
             }
             else {
-                this.movementController.update(easing);
                 this.gazeController.applyTo(manoeuvre);
                 this.gazeController.update(easing);
+                this.movementController.update(easing);
             }
         }
 
