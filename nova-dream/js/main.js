@@ -46,7 +46,7 @@ ship.addNavigation(computer, new Navigator(commands));
 computer.addMovementController(new MovementController(ship));
 computer.addGazeController(new GazeController(ship));
 
-//ship.addOrbiter(new OrbitController(ship, core.group));
+computer.addOrbitController(new OrbitController(ship, core.group));
 
 const world = new World();
 world.add([

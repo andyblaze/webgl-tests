@@ -6,6 +6,8 @@ export default class OrbitController {
         this.atom = atom;
         this.speed = speed;
 
+        this.observer = null;
+
         this.active = false;
 
         this.radius = 0;
@@ -24,22 +26,25 @@ export default class OrbitController {
         this.target = new Vector3();
         this.startingGaze = new Quaternion();
     }
+    addObserver(o) {
+        this.observer = o;
+    }
     applyTo(manoeuvre) {
         const instructions = manoeuvre.instructions;
 
-        if (instructions.enterOrbit) {
-            this.orbitController.enterOrbit(
+        if ( instructions.enterOrbit ) {
+            this.enterOrbit(
                 instructions.enterOrbit.rotations,
                 instructions.enterOrbit.speed?? 0.1
             );
         }
 
         if (instructions.leaveOrbit) {
-            this.orbitController.leaveOrbit();
+            this.leaveOrbit();
         }
     }
     enterOrbit(rotations, speed) {
-        if (this.active) return;
+        if ( this.active ) return;
 
         this.targetAngle = rotations * Math.PI * 2;
         this.speed = speed;
@@ -65,11 +70,11 @@ export default class OrbitController {
 
         // Capture the current gaze.
         this.startingGaze.copy(
-            this.ship.gazeController.current
+            this.ship.gaze
         );
 
         this.startingGaze.copy(
-            this.ship.gazeController.current
+            this.ship.gaze
         );
 
         this.transitionElapsed = 0;
@@ -87,15 +92,16 @@ export default class OrbitController {
             .subVectors(this.atom.position, this.ship.position)
             .normalize()
             .applyQuaternion(this.ship.orientation.clone().invert());
+        
+        this.observer.endOrbit(direction);
 
-        this.ship.gazeController.setTarget(2, direction);
+        //this.ship.gazeController.setTarget(2, direction);
     }
     update(dt) {
         if (!this.active) return;
         
         this.travelledAngle += Math.abs(this.speed * dt);
         if ( this.travelledAngle >= this.targetAngle ) {
-            //console.log(this.travelledAngle, this.targetAngle);
             this.leaveOrbit();
             return;
         }
@@ -137,14 +143,14 @@ export default class OrbitController {
 
             const eased = t * t * (3 - 2 * t);
 
-            this.ship.gazeController.current.slerpQuaternions(
+            this.ship.gaze.slerpQuaternions(
                 this.startingGaze,
                 desiredGaze,
                 eased
             );
 
         } else {
-            this.ship.gazeController.current.copy(desiredGaze);
+            this.ship.gaze.copy(desiredGaze);
         }
     }
 }

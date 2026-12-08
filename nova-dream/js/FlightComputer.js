@@ -22,13 +22,17 @@ export default class FlightComputer {
     }
     addOrbitController(oc) {
         this.orbitController = oc;
-        this.orbitController.bindTo(this.ship);
+        this.orbitController.addObserver(this);
     }
-    bindTo(ship) {
-        this.ship = ship;
+    bindTo(s) {
+        this.ship = s;
     }
     get isBusy() {
         return (true === this.busy);
+    }
+    endOrbit(direction) {
+        this.gazeController.setTarget(direction);
+        this.movementController.setActive(true);
     }
     execute(sequence) {
         this.sequence = sequence;
@@ -49,20 +53,6 @@ export default class FlightComputer {
         );
         return { progress: easedProgress, previous: previousEasedProgress };
     }
-    applyOrbit(manoeuvre) {
-        const instructions = manoeuvre.instructions;
-
-        if (instructions.enterOrbit) {
-            this.ship.orbitController.enterOrbit(
-                instructions.enterOrbit.rotations,
-                instructions.enterOrbit.speed?? 0.1
-            );
-        }
-
-        if (instructions.leaveOrbit) {
-            this.ship.orbitController.leaveOrbit();
-        }
-    }
     hold() {
 
     }
@@ -82,7 +72,7 @@ export default class FlightComputer {
             this.movementController.setInstructions(this.manoeuvreInstructions);
 
             // Process special orbit commands once.
-            //this.applyOrbit(manoeuvre);
+            this.orbitController.applyTo(manoeuvre);
         }
 
         this.elapsed += dt;
@@ -90,17 +80,19 @@ export default class FlightComputer {
         const easing = this.getEasing(dt, manoeuvre.duration);
 
         // Normal flight controls are suspended during orbit.
-        //if (!wasOrbiting && !this.ship.orbitController.active) {
+        if ( this.orbitController.active ) 
+            this.movementController.setActive(false);
             
-            if (manoeuvre.instructions.hold ) {
-                this.hold();
-            }
-            else {
-                this.movementController.update(easing);
-                this.gazeController.applyTo(manoeuvre);
-                this.gazeController.update(easing);
-            }
-        //}
+        if (manoeuvre.instructions.hold ) {
+            this.hold();
+        }
+        else {
+            this.orbitController.update(dt);
+            this.movementController.update(easing);
+            this.gazeController.applyTo(manoeuvre);
+            this.gazeController.update(easing);
+        }
+
 
         // Manoeuvre timing continues, even during orbit.
         if ( this.elapsed >= manoeuvre.duration ) {
