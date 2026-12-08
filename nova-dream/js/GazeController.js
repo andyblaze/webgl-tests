@@ -14,7 +14,7 @@ export default class GazeController {
     bindTo(s) {
         this.ship = s;
     }    
-    applyTo(manoeuvre) { 
+    applyTo(manoeuvre) {
         if (!manoeuvre.instructions.gaze) return;
         this.setTarget(manoeuvre.instructions.gaze);
     }
@@ -30,8 +30,8 @@ export default class GazeController {
         const delta = easing.progress - easing.previous;
 
         this.current.slerp(this.target, delta / (1 - easing.previous));
-        //this.ship.setGaze(this.current);
-        this.ship.camera.quaternion.copy(this.ship.orientation).multiply(this.current);
+        this.ship.setGaze(this.current);
+        //this.ship.camera.quaternion.copy(this.ship.orientation).multiply(this.current);
 
         if ( easing.progress >= 1 ) {
             this.current.copy(this.target);

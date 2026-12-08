@@ -104,9 +104,9 @@ export default class FlightComputer {
                 this.hold();
             }
             else {
+                this.movementController.update(easing);
                 this.gazeController.applyTo(manoeuvre);
                 this.gazeController.update(easing);
-                this.movementController.update(easing);
             }
         //}
 

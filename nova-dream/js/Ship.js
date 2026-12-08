@@ -40,8 +40,12 @@ export default class Ship {
     addGaze(gc) {
         this.gazeController = gc;
     }
-    setGaze(g) {
-        this.camera.quaternion.copy(this.orientation).multiply(g);
+    setGaze(g) { //console.log(g);
+        this.gaze = g;
+        //this.camera.quaternion.copy(this.orientation).multiply(g);
+    }
+    updateGaze() {
+        this.camera.quaternion.copy(this.orientation).multiply(this.gaze);
     }
     setCam(pos, orient) {
         this.camera.position.copy(pos);
@@ -56,8 +60,9 @@ export default class Ship {
         //this.gazeController.update(dt);
         //this.orbitController.update(dt);
         this.setCam(this.position, this.orientation);
+        this.updateGaze();
         //this.camera.position.copy(this.position);
         //this.camera.quaternion.copy(this.orientation);
-        //this.camera.quaternion.copy(this.orientation).multiply(this.gazeController.current);
+        //this.camera.quaternion.copy(this.orientation).multiply(this.gaze);
     }
 }
