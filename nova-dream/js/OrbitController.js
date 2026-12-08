@@ -30,6 +30,7 @@ export default class OrbitController {
         this.flightComputer = fc;
     }
     applyTo(manoeuvre) {
+        let result = false;
         const instructions = manoeuvre.instructions;
 
         if ( instructions.enterOrbit ) {
@@ -37,11 +38,13 @@ export default class OrbitController {
                 instructions.enterOrbit.rotations,
                 instructions.enterOrbit.speed?? 0.1
             );
+            result = true;
         }
 
         if (instructions.leaveOrbit) {
             this.leaveOrbit();
         }
+        return result;
     }
     enterOrbit(rotations, speed) {
         if ( this.active ) return;

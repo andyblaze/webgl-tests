@@ -61,9 +61,6 @@ export default class FlightComputer {
 
         const manoeuvre = this.sequence[this.index];
 
-        // Remember whether orbit was active when this update began.
-        //const wasOrbiting = this.ship.orbitController.active;
-
         // Detect the start of a new manoeuvre.
         const newManoeuvre = this.manoeuvreInstructions === null;
 
@@ -72,7 +69,7 @@ export default class FlightComputer {
             this.movementController.setInstructions(this.manoeuvreInstructions);
 
             // Process special orbit commands once.
-            //this.orbitController.applyTo(manoeuvre);
+            const orbiting = this.orbitController.applyTo(manoeuvre);
 
             // Normal flight controls are suspended during orbit.
             //if ( this.orbitController.active ) 
