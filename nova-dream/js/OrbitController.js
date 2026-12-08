@@ -6,7 +6,7 @@ export default class OrbitController {
         this.atom = atom;
         this.speed = speed;
 
-        this.observer = null;
+        this.flightComputer = null;
 
         this.active = false;
 
@@ -26,8 +26,8 @@ export default class OrbitController {
         this.target = new Vector3();
         this.startingGaze = new Quaternion();
     }
-    addObserver(o) {
-        this.observer = o;
+    addComputer(fc) {
+        this.flightComputer = fc;
     }
     applyTo(manoeuvre) {
         const instructions = manoeuvre.instructions;
@@ -93,7 +93,7 @@ export default class OrbitController {
             .normalize()
             .applyQuaternion(this.ship.orientation.clone().invert());
         
-        this.observer.endOrbit(direction);
+        this.flightComputer.endOrbit(direction);
 
         //this.ship.gazeController.setTarget(2, direction);
     }
@@ -143,6 +143,12 @@ export default class OrbitController {
 
             const eased = t * t * (3 - 2 * t);
 
+            /*const gaze = slerpQuaternions(
+                this.startingGaze,
+                desiredGaze,
+                eased
+            );*/
+
             this.ship.gaze.slerpQuaternions(
                 this.startingGaze,
                 desiredGaze,
@@ -150,7 +156,7 @@ export default class OrbitController {
             );
 
         } else {
-            this.ship.gaze.copy(desiredGaze);
+            this.ship.setGaze(desiredGaze);
         }
     }
 }

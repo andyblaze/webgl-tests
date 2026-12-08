@@ -22,7 +22,7 @@ export default class FlightComputer {
     }
     addOrbitController(oc) {
         this.orbitController = oc;
-        this.orbitController.addObserver(this);
+        this.orbitController.addComputer(this);
     }
     bindTo(s) {
         this.ship = s;
@@ -73,15 +73,15 @@ export default class FlightComputer {
 
             // Process special orbit commands once.
             this.orbitController.applyTo(manoeuvre);
-        }
+
+            // Normal flight controls are suspended during orbit.
+            if ( this.orbitController.active ) 
+                this.movementController.setActive(false);
+            }
 
         this.elapsed += dt;
 
         const easing = this.getEasing(dt, manoeuvre.duration);
-
-        // Normal flight controls are suspended during orbit.
-        if ( this.orbitController.active ) 
-            this.movementController.setActive(false);
             
         if (manoeuvre.instructions.hold ) {
             this.hold();

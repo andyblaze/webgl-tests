@@ -62,7 +62,7 @@ export const commands = [
         new Manoeuvre(1, { enterOrbit: { rotations: 1, speed: 0.2 } })
     ],
     [
-        new Manoeuvre(1, { hold: true }),
+        //new Manoeuvre(1, { hold: true }),
         new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
     ],
     [
