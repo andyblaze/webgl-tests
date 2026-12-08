@@ -69,13 +69,7 @@ export default class OrbitController {
         this.startAngle = this.angle;
 
         // Capture the current gaze.
-        this.startingGaze.copy(
-            this.ship.gaze
-        );
-
-        this.startingGaze.copy(
-            this.ship.gaze
-        );
+        this.startingGaze.copy(this.ship.gaze);
 
         this.transitionElapsed = 0;
 
