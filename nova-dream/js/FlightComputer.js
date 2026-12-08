@@ -10,17 +10,9 @@ export default class FlightComputer {
         this.gazeController = null;
         this.orbitController = null;
 
-        this.gazeStart = new Vector3();
-        this.gazeTarget = new Vector3();
-        this.gazeRotation = null;
-
         this.index = 0;
         this.elapsed = 0;
         this.sequence = [];
-
-        //this.moveStart = new Vector3();
-        //this.moveTarget = new Vector3();
-        //this.autoMove = false;
     }
     addMovementController(mc) {
         this.movementController = mc;

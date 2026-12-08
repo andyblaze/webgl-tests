@@ -1,4 +1,4 @@
-import { Vector3 } from "three";
+import { Vector3, Quaternion } from "three";
 
 export default class Ship {
     constructor(camera, hud) {
@@ -16,7 +16,7 @@ export default class Ship {
 
         this.heading = new Vector3(0, 0, -1).applyQuaternion(this.orientation);
 
-        this.gaze = this.heading.clone();
+        this.gaze = new Quaternion();
         this.gazeTarget = this.gaze.clone();
         this.gazeStart = new Vector3();
         this.gazeController = null;
@@ -40,9 +40,8 @@ export default class Ship {
     addGaze(gc) {
         this.gazeController = gc;
     }
-    setGaze(g) { //console.log(g);
-        this.gaze = g;
-        //this.camera.quaternion.copy(this.orientation).multiply(g);
+    setGaze(g) {
+        this.gaze.copy(g);
     }
     updateGaze() {
         this.camera.quaternion.copy(this.orientation).multiply(this.gaze);
@@ -52,17 +51,9 @@ export default class Ship {
         this.camera.quaternion.copy(orient);
     }
     update(dt) {
-        this.navigator.update(dt);        
-
-        // Always process manoeuvres, including during orbit.
+        this.navigator.update(dt);
         this.flightComputer.update(dt);
-
-        //this.gazeController.update(dt);
-        //this.orbitController.update(dt);
         this.setCam(this.position, this.orientation);
         this.updateGaze();
-        //this.camera.position.copy(this.position);
-        //this.camera.quaternion.copy(this.orientation);
-        //this.camera.quaternion.copy(this.orientation).multiply(this.gaze);
     }
 }

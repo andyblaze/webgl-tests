@@ -22,7 +22,6 @@ export default class MovementController {
     }
     setInstructions(i) {
         this.instructions = i;
-        //console.log(i);
     }
     setActive(a) {
         this.active = a;
@@ -36,7 +35,6 @@ export default class MovementController {
         return distance * (easing.progress - easing.previous);
     }
     applyMovement(type, easing, vector) {
-        //console.log("YAW:", this.instructions.yaw, "EASING:", easing);
         const movement = this.getMovement(type, easing.progress, easing.previous);
         if ( movement === 0 ) return;
 
@@ -46,7 +44,6 @@ export default class MovementController {
                 movement
             )
         );
-        //console.log(this.ship.orientation.clone());
     }
     applyThrust(type, easing, vector) {
         const distance = this.getDistance(type, easing);

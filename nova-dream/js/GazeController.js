@@ -1,4 +1,3 @@
-
 import { Vector3, Quaternion } from "three";
 
 export default class GazeController {
@@ -15,7 +14,7 @@ export default class GazeController {
         this.ship = s;
     }    
     applyTo(manoeuvre) {
-        if (!manoeuvre.instructions.gaze) return;
+        if ( !manoeuvre.instructions.gaze ) return;
         this.setTarget(manoeuvre.instructions.gaze);
     }
     setTarget(direction) {
@@ -28,10 +27,11 @@ export default class GazeController {
         if ( !this.active ) return;
 
         const delta = easing.progress - easing.previous;
+        const remaining = 1 - easing.previous;
+        const fraction = remaining > 0 ? delta / remaining : 1;
 
-        this.current.slerp(this.target, delta / (1 - easing.previous));
+        this.current.slerp(this.target, fraction);
         this.ship.setGaze(this.current);
-        //this.ship.camera.quaternion.copy(this.ship.orientation).multiply(this.current);
 
         if ( easing.progress >= 1 ) {
             this.current.copy(this.target);
