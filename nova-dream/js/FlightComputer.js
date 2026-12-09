@@ -33,7 +33,7 @@ export default class FlightComputer {
     endOrbit(direction) {
         this.gazeController.setTarget(direction);
         this.movementController.setActive(true);
-        this.gazeController.active = true;
+        this.gazeController.setActive(true);
     }
     execute(sequence) {
         this.sequence = sequence;
@@ -77,21 +77,21 @@ export default class FlightComputer {
             // Normal flight controls are suspended during orbit.
             if ( orbiting ) {
                 this.movementController.setActive(false);
-                this.gazeController.active = false;
+                this.gazeController.setActive(false);
             }
        }
 
         if ( !orbiting ) this.elapsed += dt;
 
-            if ( manoeuvre.instructions.enterOrbit ) {
-                // OrbitController owns completion.
-                if ( !this.orbitController.active ) {
-                    this.completeManoeuvre();
-                }
-            }
-            else if ( this.elapsed >= manoeuvre.duration ) {
+        if ( manoeuvre.instructions.enterOrbit ) {
+            // OrbitController owns completion.
+            if ( !this.orbitController.active ) {
                 this.completeManoeuvre();
             }
+        }
+        else if ( this.elapsed >= manoeuvre.duration ) {
+            this.completeManoeuvre();
+        }
  
         const easing = this.getEasing(dt, manoeuvre.duration);
             
@@ -104,18 +104,13 @@ export default class FlightComputer {
             this.gazeController.applyTo(manoeuvre);
             this.gazeController.update(easing);
         }
-
-        // Manoeuvre timing continues, even during orbit.
-        /*if ( this.elapsed >= manoeuvre.duration ) {
-            this.completeManoeuvre();
-        }*/
     }
     completeManoeuvre() {
         this.index++;
         this.elapsed = 0;
         this.manoeuvreInstructions = null;
 
-        if (this.index >= this.sequence.length) {
+        if ( this.index >= this.sequence.length ) {
             this.busy = false;
         }
     }

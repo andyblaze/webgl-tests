@@ -12,7 +12,10 @@ export default class GazeController {
     }
     bindTo(s) {
         this.ship = s;
-    }    
+    }
+    setActive(a) {
+        this.active = a;
+    }  
     applyTo(manoeuvre) {
         if ( !manoeuvre.instructions.gaze ) return;
         this.setTarget(manoeuvre.instructions.gaze);
