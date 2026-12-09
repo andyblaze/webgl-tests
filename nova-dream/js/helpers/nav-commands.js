@@ -16,7 +16,7 @@ import { Manoeuvre, GazeDirection } from "./nav-command-classes.js";
     ],*/
 
 
-export const commands = [
+export const navigationCommands = [
     /*[
         //new Manoeuvre(5, { forward: 20, down: 2.4 }),
         new Manoeuvre(1, { enterOrbit: { rotations: 1, speed: 0.2 } })

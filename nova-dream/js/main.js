@@ -16,7 +16,7 @@ import MovementController from "./MovementController.js";
 import HUD from "./hud.js";
 import SkyDome from "./sky.js";
 import StarsDecor from "./stars.js";
-import { commands } from "./helpers/nav-commands.js";
+import { navigationCommands } from "./helpers/nav-commands.js";
 
 const canvas = byId("universe");
 const renderer = makeRenderer(canvas);
@@ -41,7 +41,7 @@ const filaments = new FilamentEngine(scene, paletteManager);
 const computer = new FlightComputer();
 const ship = new Ship(camera, new HUD(camera));
 
-ship.addNavigation(computer, new Navigator(commands));
+ship.addNavigation(computer, new Navigator(computer, navigationCommands));
 
 computer.addMovementController(new MovementController(ship));
 computer.addGazeController(new GazeController(ship));

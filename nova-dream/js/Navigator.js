@@ -1,8 +1,8 @@
 //import { Vector3 } from "three";
 
 export default class Navigator {
-    constructor(sequences) {
-        this.ship = null;
+    constructor(computer, sequences) {
+        this.flightComputer = computer
         this.sequences = sequences;
         this.elapsed = 0;
         this.nextSequenceTime = 2; // seconds
@@ -13,7 +13,7 @@ export default class Navigator {
     }
     update(dt) {
         this.elapsed += dt;
-        if ( this.ship.flightComputer.isBusy ) return;
+        if ( this.flightComputer.isBusy ) return;
 
         if ( this.elapsed >= this.nextSequenceTime ) {
             this.playNextSequence();
@@ -21,8 +21,7 @@ export default class Navigator {
     }
     playNextSequence() { 
         const sequence = this.sequences[this.index];
-        //console.log("Nav: ", this.index, sequence);
-        this.ship.flightComputer.execute(sequence);
+        this.flightComputer.execute(sequence);
         this.index = (this.index + 1) % this.sequences.length;
         this.elapsed = 0;
     }
