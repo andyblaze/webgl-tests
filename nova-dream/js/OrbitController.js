@@ -91,9 +91,8 @@ export default class OrbitController {
             .normalize()
             .applyQuaternion(this.ship.orientation.clone().invert());
         
-        this.flightComputer.endOrbit(direction);
-
-        //this.ship.gazeController.setTarget(2, direction);
+        //console.log("ORBIT EXIT GAZE:", this.ship.gaze.clone());
+        this.flightComputer.endOrbit(direction);        
     }
     update(dt) {
         if (!this.active) return;

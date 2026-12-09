@@ -21,6 +21,7 @@ export default class GazeController {
         this.setTarget(manoeuvre.instructions.gaze);
     }
     setTarget(direction) {
+        //console.log("GAZE START:", this.current.clone());
         const forward = new Vector3(0, 0, -1);
         this.start.copy(this.current);
         this.target.setFromUnitVectors(forward, direction.clone().normalize());

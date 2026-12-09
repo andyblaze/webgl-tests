@@ -32,8 +32,8 @@ export default class FlightComputer {
     }
     endOrbit(direction) {
         this.gazeController.setTarget(direction);
-        this.movementController.setActive(true);
-        this.gazeController.setActive(true);
+        //this.movementController.setActive(true);
+        //this.gazeController.setActive(true);
     }
     execute(sequence) {
         this.sequence = sequence;
@@ -65,6 +65,42 @@ export default class FlightComputer {
         // Detect the start of a new manoeuvre.
         const newManoeuvre = this.manoeuvreInstructions === null;
 
+        let orbiting = false;
+
+        if ( newManoeuvre ) {
+            this.manoeuvreInstructions = manoeuvre.instructions;
+            this.movementController.setInstructions(this.manoeuvreInstructions);            
+            if ( manoeuvre.instructions.enterOrbit ) {
+                orbiting = this.orbitController.applyTo(manoeuvre);
+            }
+        }
+        orbiting = this.orbitController.active;
+        if ( orbiting ) {
+            this.orbitController.update(dt);
+        }
+        else {
+            //if ( !this.orbitController.active ) {
+            this.elapsed += dt;
+    
+            const easing = this.getEasing(dt, manoeuvre.duration);
+                
+            if ( manoeuvre.instructions.hold ) {
+                this.hold();
+            }
+            else {   //console.log(manoeuvre.instructions);
+                //this.orbitController.update(dt);
+                this.movementController.update(easing);
+                this.gazeController.applyTo(manoeuvre);
+                this.gazeController.update(easing);
+            }
+
+            if ( this.elapsed >= manoeuvre.duration ) {
+                this.completeManoeuvre();
+            }
+            //}
+        }
+    }
+        /*
         let orbiting = false;
 
         if ( newManoeuvre ) {
@@ -103,8 +139,8 @@ export default class FlightComputer {
             this.movementController.update(easing);
             this.gazeController.applyTo(manoeuvre);
             this.gazeController.update(easing);
-        }
-    }
+        }*/
+    //}
     completeManoeuvre() {
         this.index++;
         this.elapsed = 0;
