@@ -33,6 +33,7 @@ export default class FlightComputer {
     endOrbit(direction) {
         this.gazeController.setTarget(direction);
         this.movementController.setActive(true);
+        this.gazeController.active = true;
     }
     execute(sequence) {
         this.sequence = sequence;
@@ -71,37 +72,51 @@ export default class FlightComputer {
             this.movementController.setInstructions(this.manoeuvreInstructions);
 
             // Process special orbit commands once.
-            //orbiting = this.orbitController.applyTo(manoeuvre);
+            orbiting = this.orbitController.applyTo(manoeuvre);
 
             // Normal flight controls are suspended during orbit.
-            //if ( this.orbitController.active ) 
-            //    this.movementController.setActive(false);
-        }
+            if ( orbiting ) {
+                this.movementController.setActive(false);
+                this.gazeController.active = false;
+            }
+       }
 
-        this.elapsed += dt;
+        if ( !orbiting ) this.elapsed += dt;
 
+            if ( manoeuvre.instructions.enterOrbit ) {
+                // OrbitController owns completion.
+                if ( !this.orbitController.active ) {
+                    this.completeManoeuvre();
+                }
+            }
+            else if ( this.elapsed >= manoeuvre.duration ) {
+                this.completeManoeuvre();
+            }
+ 
         const easing = this.getEasing(dt, manoeuvre.duration);
             
         if ( manoeuvre.instructions.hold ) {
             this.hold();
         }
         else {
-            //this.orbitController.update(dt);
+            this.orbitController.update(dt);
             this.movementController.update(easing);
             this.gazeController.applyTo(manoeuvre);
             this.gazeController.update(easing);
         }
 
-
         // Manoeuvre timing continues, even during orbit.
-        if ( this.elapsed >= manoeuvre.duration ) {
-            this.index++;
-            this.elapsed = 0;
-            this.manoeuvreInstructions = null;
+        /*if ( this.elapsed >= manoeuvre.duration ) {
+            this.completeManoeuvre();
+        }*/
+    }
+    completeManoeuvre() {
+        this.index++;
+        this.elapsed = 0;
+        this.manoeuvreInstructions = null;
 
-            if (this.index >= this.sequence.length) {
-                this.busy = false;
-            }
+        if (this.index >= this.sequence.length) {
+            this.busy = false;
         }
     }
 }

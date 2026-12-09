@@ -150,7 +150,8 @@ export default class OrbitController {
 
             this.ship.setGaze(this.gaze);
 
-        } else {
+        }
+        else {
             this.ship.setGaze(desiredGaze);
         }
     }
