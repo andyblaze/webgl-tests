@@ -64,16 +64,18 @@ export default class FlightComputer {
         // Detect the start of a new manoeuvre.
         const newManoeuvre = this.manoeuvreInstructions === null;
 
+        let orbiting = false;
+
         if ( newManoeuvre ) {
             this.manoeuvreInstructions = manoeuvre.instructions;
             this.movementController.setInstructions(this.manoeuvreInstructions);
 
             // Process special orbit commands once.
-            const orbiting = this.orbitController.applyTo(manoeuvre);
+            orbiting = this.orbitController.applyTo(manoeuvre);
 
             // Normal flight controls are suspended during orbit.
-            //if ( this.orbitController.active ) 
-            //    this.movementController.setActive(false);
+            if ( this.orbitController.active ) 
+                this.movementController.setActive(false);
             }
 
         this.elapsed += dt;
@@ -84,7 +86,7 @@ export default class FlightComputer {
             this.hold();
         }
         else {
-            //this.orbitController.update(dt);
+            this.orbitController.update(dt);
             this.movementController.update(easing);
             this.gazeController.applyTo(manoeuvre);
             this.gazeController.update(easing);
