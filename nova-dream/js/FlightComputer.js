@@ -82,7 +82,7 @@ export default class FlightComputer {
 
         const easing = this.getEasing(dt, manoeuvre.duration);
             
-        if (manoeuvre.instructions.hold ) {
+        if ( manoeuvre.instructions.hold ) {
             this.hold();
         }
         else {
