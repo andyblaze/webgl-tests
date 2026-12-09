@@ -73,6 +73,7 @@ export default class OrbitController {
 
         // Capture the current gaze.
         this.startingGaze.copy(this.ship.gaze);
+        this.gaze = new Quaternion();
 
         this.transitionElapsed = 0;
 
@@ -107,11 +108,12 @@ export default class OrbitController {
         this.angle -= this.speed * this.direction * dt;
 
         // 2. Calculate new ship position.
-        this.ship.position.set(
-            this.atom.position.x,
-            this.atom.position.y + Math.cos(this.angle) * this.radius,
-            this.atom.position.z + Math.sin(this.angle) * this.radius
-        );
+        const pos = {
+            x: this.atom.position.x,
+            y: this.atom.position.y + Math.cos(this.angle) * this.radius,
+            z: this.atom.position.z + Math.sin(this.angle) * this.radius
+        };
+        this.ship.setPosition(pos);
 
         // 3. Calculate change in orbital angle.
         const orbitRotation = this.angle - this.startAngle;
@@ -140,17 +142,13 @@ export default class OrbitController {
 
             const eased = t * t * (3 - 2 * t);
 
-            /*const gaze = slerpQuaternions(
-                this.startingGaze,
-                desiredGaze,
-                eased
-            );*/
-
-            this.ship.gaze.slerpQuaternions(
+            this.gaze.slerpQuaternions(
                 this.startingGaze,
                 desiredGaze,
                 eased
             );
+
+            this.ship.setGaze(this.gaze);
 
         } else {
             this.ship.setGaze(desiredGaze);

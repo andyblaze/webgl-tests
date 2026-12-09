@@ -38,12 +38,7 @@ export default class MovementController {
         const movement = this.getMovement(type, easing.progress, easing.previous);
         if ( movement === 0 ) return;
 
-        this.ship.orientation.multiply(
-            new Quaternion().setFromAxisAngle(
-                vector,
-                movement
-            )
-        );
+        this.ship.orientTo(vector, movement);
     }
     applyThrust(type, easing, vector) {
         const distance = this.getDistance(type, easing);
@@ -52,7 +47,7 @@ export default class MovementController {
         const direction = vector.clone().applyQuaternion(this.ship.orientation);
         const sign = (type === "back" || type === "left" || type === "down") ? -1 : 1;
 
-        this.ship.position.addScaledVector(direction, distance * sign);
+        this.ship.thrust(direction, distance * sign);
     }
     update(easing) {
         if ( !this.active ) return;

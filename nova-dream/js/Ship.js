@@ -6,8 +6,6 @@ export default class Ship {
         this.hud = hud;
         this.flightComputer = null;
         this.navigator = null;
-        this.movementController = null;
-        this.orbitController = null;
 
         this.position = camera.position.clone();
         this.orientation = camera.quaternion.clone();
@@ -19,7 +17,6 @@ export default class Ship {
         this.gaze = new Quaternion();
         this.gazeTarget = this.gaze.clone();
         this.gazeStart = new Vector3();
-        this.gazeController = null;
 
         this.rotation = null;
         this.initialOrientation = this.orientation.clone();
@@ -30,16 +27,6 @@ export default class Ship {
         this.flightComputer.bindTo(this);
         this.navigator.bindTo(this);
     }
-    addOrbiter(oc) {
-        this.orbitController = oc;
-    }
-    addMovment(mc) {
-        this.movementController = mc;
-        this.movementController.bindTo(this);
-    }
-    addGaze(gc) {
-        this.gazeController = gc;
-    }
     setGaze(g) {
         this.gaze.copy(g);
     }
@@ -49,6 +36,20 @@ export default class Ship {
     setCam(pos, orient) {
         this.camera.position.copy(pos);
         this.camera.quaternion.copy(orient);
+    }
+    setPosition(pos) {
+        this.position.set(pos.x, pos.y, pos.z);
+    }
+    orientTo(vector, movement) {
+        this.orientation.multiply(
+            new Quaternion().setFromAxisAngle(
+                vector,
+                movement
+            )
+        );
+    }
+    thrust(direction, amount) {
+        this.position.addScaledVector(direction, amount);
     }
     update(dt) {
         this.navigator.update(dt);

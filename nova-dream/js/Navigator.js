@@ -6,7 +6,7 @@ export default class Navigator {
         this.sequences = sequences;
         this.elapsed = 0;
         this.nextSequenceTime = 2; // seconds
-        this.index = 0;
+        this.index = 0; 
     }
     bindTo(ship) {
         this.ship = ship;
