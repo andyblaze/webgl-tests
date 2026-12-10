@@ -12,10 +12,10 @@ export default class OrbitController {
 
         this.radius = 0;
         this.angle = 0;
-        this.height = 0;
         this.direction = 1;
         this.startAngle = this.angle;
         this.travelledAngle = 0;
+        this.targetAngle = 0;
 
         this.transitionDuration = 2.0;
         this.transitionElapsed = 0;
@@ -29,7 +29,7 @@ export default class OrbitController {
     addComputer(fc) {
         this.flightComputer = fc;
     }
-    applyTo(manoeuvre) {
+    process(manoeuvre) {
         let result = false;
         const instructions = manoeuvre.instructions;
 
@@ -48,6 +48,8 @@ export default class OrbitController {
     }
     enterOrbit(rotations, speed) {
         if ( this.active ) return;
+
+        this.travelledAngle = 0;
 
         this.targetAngle = rotations * Math.PI * 2;
         this.speed = speed;
@@ -125,27 +127,18 @@ export default class OrbitController {
             );
 
         // 5. Apply orbital rotation to starting gaze.
-        const desiredGaze = orbitGaze
-            .clone()
-            .multiply(this.startingGaze);
+        const desiredGaze = orbitGaze.clone().multiply(this.startingGaze);
 
         // 6. Smoothly transition into orbital gaze.
-        if (this.transitionElapsed < this.transitionDuration) {
+        if ( this.transitionElapsed < this.transitionDuration ) {
 
             this.transitionElapsed += dt;
 
-            const t = Math.min(
-                this.transitionElapsed / this.transitionDuration,
-                1
-            );
+            const t = Math.min(this.transitionElapsed / this.transitionDuration, 1);
 
             const eased = t * t * (3 - 2 * t);
 
-            this.gaze.slerpQuaternions(
-                this.startingGaze,
-                desiredGaze,
-                eased
-            );
+            this.gaze.slerpQuaternions(this.startingGaze, desiredGaze, eased);
 
             this.ship.setGaze(this.gaze);
 

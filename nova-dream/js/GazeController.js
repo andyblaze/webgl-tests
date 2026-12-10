@@ -16,7 +16,7 @@ export default class GazeController {
     setActive(a) {
         this.active = a;
     }  
-    applyTo(manoeuvre) {
+    process(manoeuvre) {
         if ( !manoeuvre.instructions.gaze ) return;
         this.setTarget(manoeuvre.instructions.gaze);
     }

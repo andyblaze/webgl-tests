@@ -1,4 +1,4 @@
-import { Vector3, Quaternion, MathUtils } from "three";
+import { MathUtils } from "three";
 
 export default class FlightComputer {
     constructor() {
@@ -69,7 +69,7 @@ export default class FlightComputer {
             this.manoeuvreInstructions = manoeuvre.instructions;
             this.movementController.setInstructions(this.manoeuvreInstructions);            
             if ( manoeuvre.instructions.enterOrbit ) {
-                orbiting = this.orbitController.applyTo(manoeuvre);
+                orbiting = this.orbitController.process(manoeuvre);
             }
         }
 
@@ -92,7 +92,7 @@ export default class FlightComputer {
         }
         else {
             this.movementController.update(easing);
-            this.gazeController.applyTo(manoeuvre);
+            this.gazeController.process(manoeuvre);
             this.gazeController.update(easing);
         }
 

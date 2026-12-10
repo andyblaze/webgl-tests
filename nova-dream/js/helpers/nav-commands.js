@@ -18,11 +18,12 @@ import { Manoeuvre, GazeDirection } from "./nav-command-classes.js";
 
 export const navigationCommands = [
     [
+        new Manoeuvre(2, { gaze: GazeDirection.FORWARD }),
         new Manoeuvre(5, { forward: 20, down: 2.4 }),
         new Manoeuvre(1, { enterOrbit: { rotations: 1, speed: 0.2 } })
     ],
     [
-        //new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(2, { hold: true }),
         new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
     ],
     [
@@ -36,7 +37,7 @@ export const navigationCommands = [
         new Manoeuvre(2, { hold: true }),
         new Manoeuvre(6, { back: 24, down: 6, gaze: GazeDirection.FORWARD }),
         new Manoeuvre(2, { hold: true })
-    ],
+    ]/*,
     [
         new Manoeuvre(6, { left: 12, forward: 24 }),
         new Manoeuvre(6, { yaw: -90 }),
@@ -97,6 +98,6 @@ export const navigationCommands = [
         new Manoeuvre(2, { hold: true }),
         new Manoeuvre(4, { down: 2.5 })
         // ends at 24 units in front of atom, centred on it ( starting pos )
-    ]
+    ]*/
 ];
 
