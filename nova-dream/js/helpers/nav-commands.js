@@ -37,15 +37,22 @@ export const navigationCommands = [
         new Manoeuvre(2, { hold: true }),
         new Manoeuvre(6, { back: 24, down: 6, gaze: GazeDirection.FORWARD }),
         new Manoeuvre(2, { hold: true })
-    ]/*,
+    ],
     [
-        new Manoeuvre(6, { left: 12, forward: 24 }),
-        new Manoeuvre(6, { pitch: -9 }),
-        new Manoeuvre(6, { right: 12, back: 24 }),
+        new Manoeuvre(6, { left: 2, forward: 6, pitch: 2, roll: 10, gaze: GazeDirection.angles(7) }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(6, { left: 2, forward: 6, pitch: 2, roll: 10, gaze: GazeDirection.angles(11) }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(6, { left: 2, forward: 6, pitch: 2, roll: 10, gaze: GazeDirection.angles(15) }),
+        new Manoeuvre(1, { hold: true }),
+        new Manoeuvre(6, { left: 2, forward: 6, pitch: 2, roll: 10, gaze: GazeDirection.angles(20) }),
+        new Manoeuvre(1, { hold: true }),
+        //new Manoeuvre(6, { pitch: -9 }),
+        new Manoeuvre(6, { right: 8, back: 24, pitch: -8, roll: -40, gaze: GazeDirection.FORWARD }),
         new Manoeuvre(3, { back: 12 }), 
         new Manoeuvre(6, { forward: 12, roll: 180 }),
         new Manoeuvre(12, { roll: 180 })
-    ],
+    ]/*,
     [
         new Manoeuvre(6, { gaze: GazeDirection.angles(-45) }),
         new Manoeuvre(1, { hold: true }),
