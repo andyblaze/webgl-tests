@@ -1,5 +1,5 @@
 <?php 
-$random = '?r=' . mt_rand();
+$mainJs = 'js/main.js?r=' . mt_rand();
 $view = file_get_contents('view.html');
-$view = str_replace('{{random}}', $random, $view);
+$view = str_replace('{{mainJs}}', $mainJs, $view);
 echo $view;
