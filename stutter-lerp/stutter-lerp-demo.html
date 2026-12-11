@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StutterLerp — RAF demo</title>
+<style>
+  :root { color-scheme: dark; --bg:#10131b; --panel:#191e2a; --muted:#9ba6ba; --ink:#edf2ff; --accent:#8be9c2; --line:#343d50; }
+  * { box-sizing:border-box }
+  body { margin:0; min-height:100vh; padding:32px 18px; display:grid; place-items:center; background:radial-gradient(ellipse at 50% 0%,#252e42 0,var(--bg) 58%); color:var(--ink); font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif; }
+  main { width:min(900px,100%); }
+  header { margin-bottom:22px }
+  h1 { margin:0 0 5px; font-size:clamp(26px,4vw,38px); letter-spacing:-.04em }
+  header p { margin:0; color:var(--muted) }
+  .panel { background:color-mix(in srgb,var(--panel) 94%,transparent); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 18px 60px #0005; }
+  .stage { position:relative; overflow:hidden; border-radius:13px; background:#111722; border:1px solid #2b3547; }
+  canvas { display:block; width:100%; height:230px }
+  .readouts { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px }
+  .readout { padding:12px 14px; background:#111722; border:1px solid #293244; border-radius:12px; min-width:0 }
+  .readout small { display:block; color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.09em }
+  .readout strong { display:block; margin-top:3px; font-size:20px; font-variant-numeric:tabular-nums; overflow:hidden; text-overflow:ellipsis }
+  .controls { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:18px }
+  button { border:0; border-radius:10px; padding:10px 17px; font:600 14px system-ui; cursor:pointer; background:var(--accent); color:#102019 }
+  button.secondary { background:#2b3547; color:var(--ink); border:1px solid #3a465c }
+  button:focus-visible,input:focus-visible { outline:2px solid var(--accent); outline-offset:3px }
+  .settings { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:22px; padding-top:20px; border-top:1px solid var(--line) }
+  label { display:block; color:var(--muted); font-size:13px }
+  label span { display:flex; justify-content:space-between; color:var(--ink); margin-bottom:8px }
+  input { width:100%; accent-color:var(--accent) }
+  .hint { color:var(--muted); font-size:12px; margin:14px 0 0 }
+  @media(max-width:620px) { .readouts { grid-template-columns:repeat(2,1fr) } .settings { grid-template-columns:1fr; gap:14px } canvas { height:190px } .panel { padding:15px } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>StutterLerp</h1>
+    <p>A requestAnimationFrame demo — watch the object hesitate, accelerate, and catch up before arriving.</p>
+  </header>
+  <section class="panel">
+    <div class="stage"><canvas id="scene" aria-label="Animated object moving along a track"></canvas></div>
+    <div class="readouts">
+      <div class="readout"><small>Value</small><strong id="value">0.0</strong></div>
+      <div class="readout"><small>Progress</small><strong id="progress">0%</strong></div>
+      <div class="readout"><small>Speed</small><strong id="speed">1.00×</strong></div>
+      <div class="readout"><small>Time</small><strong id="time">0.00s</strong></div>
+    </div>
+    <div class="controls">
+      <button id="play">Play</button>
+      <button class="secondary" id="reset">Reset</button>
+      <span id="status" class="hint" style="margin:0 0 0 auto">Ready</span>
+    </div>
+    <div class="settings">
+      <label><span>Duration <b id="durationOut">5.0s</b></span><input id="duration" type="range" min="2" max="20" step=".5" value="5"></label>
+      <label><span>Maximum speed <b id="maxOut">2.5×</b></span><input id="maxSpeed" type="range" min=".5" max="4" step=".1" value="2.5"></label>
+      <label><span>Minimum speed <b id="minOut">0.0×</b></span><input id="minSpeed" type="range" min="0" max="1.5" step=".1" value="0"></label>
+    </div>
+    <p class="hint">The horizontal track shows position (0 → 100). The lower trace compares actual progress with ideal linear timing. Small hesitations are allowed; if progress falls more than 2.5% behind, the pace controller starts catching up early.</p>
+  </section>
+</main>
+<script>
+
+
+const canvas = document.querySelector("#scene");
+const ctx = canvas.getContext("2d");
+const $ = id => document.getElementById(id);
+let motion, rafId = null, lastTimestamp = null, history = [];
+let duration = 5, minSpeed = 0, maxSpeed = 2.5;
+
+function makeMotion() {
+  motion = new StutterLerp({ from: 0, to: 100, duration, minSpeed, maxSpeed });
+  history = [{ t: 0, p: 0 }];
+  lastTimestamp = null;
+  updateReadouts(0);
+  draw();
+}
+function resize() {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = Math.round(rect.width * dpr);
+  canvas.height = Math.round(rect.height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw();
+}
+function draw() {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  const left = 34, right = w - 34, trackY = 67, x = left + (right-left)*motion.progress;
+  // Track
+  ctx.lineCap = "round";
+  ctx.strokeStyle = "#344056"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(left,trackY); ctx.lineTo(right,trackY); ctx.stroke();
+  ctx.strokeStyle = "#8be9c2"; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(left,trackY); ctx.lineTo(x,trackY); ctx.stroke();
+  for (let i=0;i<=4;i++) {
+    const tx = left+(right-left)*i/4;
+    ctx.fillStyle="#748198"; ctx.beginPath(); ctx.arc(tx,trackY,3,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle="#9ba6ba"; ctx.font="11px system-ui"; ctx.textAlign="center";
+    ctx.fillText(String(i*25),tx,trackY+25);
+  }
+  // Moving marker
+  ctx.shadowColor="#8be9c2"; ctx.shadowBlur=22;
+  ctx.fillStyle="#d8fff0"; ctx.beginPath(); ctx.arc(x,trackY,11,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+  // Progress graph
+  const graphTop=125, graphBottom=h-24, graphH=graphBottom-graphTop;
+  ctx.strokeStyle="#344056"; ctx.lineWidth=1;
+  ctx.beginPath(); ctx.moveTo(left,graphTop); ctx.lineTo(right,graphTop); ctx.moveTo(left,graphBottom); ctx.lineTo(right,graphBottom); ctx.stroke();
+  ctx.fillStyle="#9ba6ba"; ctx.font="11px system-ui"; ctx.textAlign="left";
+  ctx.fillText("PROGRESS OVER TIME",left,graphTop-9);
+  // Ideal timing reference
+  ctx.setLineDash([4,5]); ctx.strokeStyle="#66748c"; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(left,graphBottom); ctx.lineTo(right,graphTop); ctx.stroke(); ctx.setLineDash([]);
+  if (history.length>1) {
+    ctx.strokeStyle="#8be9c2"; ctx.lineWidth=2.5; ctx.beginPath();
+    history.forEach((pt,i)=>{
+      const px=left+(right-left)*(pt.t/duration);
+      const py=graphBottom-pt.p*graphH;
+      if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    });
+    ctx.stroke();
+  }
+  ctx.fillStyle="#9ba6ba"; ctx.textAlign="right"; ctx.fillText("100%",right,graphTop+2);
+  ctx.fillText("0%",right,graphBottom);
+}
+function updateReadouts(value) {
+  $("value").textContent = value.toFixed(1);
+  $("progress").textContent = (motion.progress*100).toFixed(1)+"%";
+  $("speed").textContent = motion.speed.toFixed(2)+"×";
+  $("time").textContent = motion.elapsed.toFixed(2)+"s";
+}
+function frame(timestamp) {
+  if (!lastTimestamp) lastTimestamp = timestamp;
+  const dt = Math.min((timestamp-lastTimestamp)/1000, 0.05); // seconds; clamp long frame gaps
+  lastTimestamp = timestamp;
+  const value = motion.update(dt);
+  history.push({t:motion.elapsed,p:motion.progress});
+  updateReadouts(value);
+  draw();
+  if (motion.finished) {
+    rafId = null; $("play").textContent="Replay"; $("status").textContent="Arrived";
+  } else {
+    rafId = requestAnimationFrame(frame);
+  }
+}
+function play() {
+  if (rafId !== null) return;
+  if (motion.finished) makeMotion();
+  $("play").textContent="Running…"; $("status").textContent="Animating";
+  lastTimestamp = null;
+  rafId = requestAnimationFrame(frame);
+}
+function reset() {
+  if (rafId !== null) cancelAnimationFrame(rafId);
+  rafId = null; makeMotion();
+  $("play").textContent="Play"; $("status").textContent="Ready";
+}
+$("play").addEventListener("click", play);
+$("reset").addEventListener("click", reset);
+$("duration").addEventListener("input", e => {
+  duration=Number(e.target.value); $("durationOut").textContent=duration.toFixed(1)+"s"; reset();
+});
+$("maxSpeed").addEventListener("input", e => {
+  maxSpeed=Number(e.target.value); $("maxOut").textContent=maxSpeed.toFixed(1)+"×"; reset();
+});
+$("minSpeed").addEventListener("input", e => {
+  minSpeed=Number(e.target.value); $("minOut").textContent=minSpeed.toFixed(1)+"×"; reset();
+});
+window.addEventListener("resize", resize);
+makeMotion(); resize();
+</script>
+</body>
+</html>
