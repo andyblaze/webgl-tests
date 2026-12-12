@@ -1,4 +1,4 @@
-import { SphereGeometry, BoxGeometry } from "three";
+import { SphereGeometry, BoxGeometry, TorusGeometry } from "three";
 
 export default class Geometries {
     constructor() {
@@ -10,6 +10,10 @@ export default class Geometries {
             "box": {
                 ctor: BoxGeometry,
                 args: [4, 4, 4]
+            },
+            "torus": {
+                ctor: TorusGeometry,
+                args: [3, 2, 16, 100]
             }
         };
     }
