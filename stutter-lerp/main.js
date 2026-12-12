@@ -14,7 +14,7 @@ const renderer = new Renderer().init(config);
 const geometries = new Geometries();
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(95, config.aspect, 0.1, 1000);
+const camera = new THREE.PerspectiveCamera(60, config.aspect, 0.1, 1000);
 camera.position.z = 25;
 
 lighting.init(scene);
@@ -25,13 +25,13 @@ document.body.appendChild(renderer.domElement);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
-const geometry = geometries.get("torus"); 
+const geometry = geometries.get("torusknot"); 
 const material = materials.get("blueRock");
 const obj = new THREE.Mesh(geometry, material);
 
 const motionParams = {
-    from: new THREE.Vector3(-32, -8, -6),
-    to: new THREE.Vector3(32, 8, 6),
+    from: new THREE.Vector3(-30, -8, -1),
+    to: new THREE.Vector3(19, 8, 1),
     duration: 24
 };
 const motion = new StutterLerp(motionParams);

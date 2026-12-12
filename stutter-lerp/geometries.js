@@ -1,4 +1,8 @@
-import { SphereGeometry, BoxGeometry, TorusGeometry } from "three";
+import { 
+    SphereGeometry, BoxGeometry, TorusGeometry,
+    CapsuleGeometry, ConeGeometry, CylinderGeometry,
+    DodecahedronGeometry, TorusKnotGeometry
+} from "three";
 
 export default class Geometries {
     constructor() {
@@ -13,7 +17,27 @@ export default class Geometries {
             },
             "torus": {
                 ctor: TorusGeometry,
-                args: [3, 2, 16, 100]
+                args: [2, 1, 16, 100]
+            },
+            "capsule": {
+                ctor: CapsuleGeometry,
+                args: [2, 2, 24, 24, 1]
+            },
+            "cone": {
+                ctor: ConeGeometry,
+                args: [4, 5, 64]
+            },
+            "cylinder": {
+                ctor: CylinderGeometry,
+                args: [2, 2, 3, 32]
+            },
+            "dodecahedron": {
+                ctor: DodecahedronGeometry,
+                args: [2]
+            },
+            "torusknot": {
+                ctor: TorusKnotGeometry,
+                args: [2, 0.75, 128, 64]
             }
         };
     }
