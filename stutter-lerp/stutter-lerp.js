@@ -28,7 +28,13 @@ export default class StutterLerp {
 
     static defaultLerp(a, b, t) {
         if (typeof a === "number" && typeof b === "number") return a + (b - a) * t;
+
         if (Array.isArray(a) && Array.isArray(b)) return a.map((v, i) => v + (b[i] - v) * t);
+
+        if (a.isVector3 && b.isVector3) {
+            return a.clone().lerp(b, t);
+        }
+
         throw new Error("Provide a custom lerp function for this value type.");
     }
     random(min, max) { return min + Math.random() * (max - min); }

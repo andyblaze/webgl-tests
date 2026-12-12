@@ -4,16 +4,16 @@ import StutterLerp from "./stutter-lerp.js";
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(95, window.innerWidth / window.innerHeight, 0.1, 1000);
-camera.position.z = 15;
+camera.position.z = 25;
 
 // RGB spotlights
 const lightPositions = [
-    { x: -15, color: 0xff0000 },
+    { x: -32, color: 0xff0000 },
     { x:   0, color: 0x00ff00 },
-    { x:  15, color: 0x0000ff }
+    { x:  32, color: 0x0000ff }
 ];
 
-const rgbLights = [];
+//const rgbLights = [];
 
 lightPositions.forEach(({ x, color }) => {
 
@@ -21,20 +21,23 @@ lightPositions.forEach(({ x, color }) => {
         color,
         250,
         40,
-        Math.PI / 2,
+        Math.PI / 4,
         0.5,
         1
     );
 
-    light.position.set(x, 18, 0);
+    light.position.set(x, 18, 10);
 
     // SpotLight points towards its target
-    light.target.position.set(x, 0, 0);
+    light.target.position.set(x, 0, -10);
 
     scene.add(light);
     scene.add(light.target);
 
-    rgbLights.push(light);
+    //const spotLightHelper = new THREE.SpotLightHelper(light);
+    //scene.add(spotLightHelper);
+
+    //rgbLights.push(light);
 });
 const ambient = new THREE.AmbientLight(0xffffff, 1.15);
 scene.add(ambient);
@@ -51,6 +54,7 @@ const loader = new THREE.TextureLoader();
 const texture = loader.load("rocky.png");
 
 const geometry = new THREE.SphereGeometry(2, 64, 32);
+//const geometry = new THREE.BoxGeometry(4, 4, 4);
 const material = new THREE.MeshPhysicalMaterial({ 
     color: 0x00f7f7, transmission: 0.2,
     roughness: 0.8, metalness: 0.8,
@@ -61,19 +65,17 @@ const material = new THREE.MeshPhysicalMaterial({
     map: texture
 });
 const obj = new THREE.Mesh(geometry, material);
-const xTrack = { pos: 22, time: 41 };
-const yTrack = { pos: 6, time: 37 };
-const zTrack = { pos: 3, time: 31 };
-obj.position.x = -xTrack.pos;
-obj.position.y = -yTrack.pos;
-obj.position.z = -zTrack.pos;
+
+const motionParams = {
+    from: new THREE.Vector3(-32, -8, -6),
+    to: new THREE.Vector3(28, 8, 6),
+    duration: 24
+};
+const motion = new StutterLerp(motionParams);
+
+obj.position.copy(motionParams.from);
+
 scene.add(obj);
-
-let minSpeed = 0, maxSpeed = 2.5;
-
-const motionX = new StutterLerp({ from: -xTrack.pos, to: xTrack.pos, duration: xTrack.time, minSpeed, maxSpeed });
-const motionY = new StutterLerp({ from: -yTrack.pos, to: yTrack.pos, duration: yTrack.time, minSpeed, maxSpeed });
-const motionZ = new StutterLerp({ from: -zTrack.pos, to: zTrack.pos, duration: zTrack.time, minSpeed, maxSpeed });
 
 const timer = new THREE.Timer();
 const time = { dt: 0, elapsed: 0, timestamp: 0 };
@@ -83,9 +85,9 @@ function animate(timestamp) {
     time.dt = timer.getDelta();
     time.elapsed = timer.getElapsed();
     time.timestamp = timestamp;
-    obj.position.x = motionX.update(time.dt);
-    obj.position.y = motionY.update(time.dt);
-    obj.position.z = motionZ.update(time.dt);
+
+    obj.position.copy(motion.update(time.dt));
+
     obj.rotation.x = timestamp / 2000;
     obj.rotation.y = timestamp / 1000;
     obj.rotation.z = timestamp / 3000;
