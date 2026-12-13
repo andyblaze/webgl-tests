@@ -1,5 +1,50 @@
 import { Vector3, Quaternion } from "three";
 
+class OrbitMode {
+    constructor(mode) {
+        this.mode = mode;
+        if ( mode === "polar" )
+            this.angle = this.getAngle("z", "y");
+
+        if ( mode === "equatorial" )
+            this.angle = this.getAngle("z", "x");
+    }
+    getAngle(r1, r2) {
+        return Math.atan2(this.radial[r1], this.radial[r2]);
+    }
+    getVector() {
+        if ( this.mode === "polar" ) 
+            return new Vector3(1, 0, 0);
+
+        if ( this.mode === "equatorial" )
+            return new Vector3(0, -1, 0);
+    }
+    getPos(x, y, z) {
+        const pos = {
+            x: this.atom.position.x + x,
+            y: this.atom.position.y + y,
+            z: this.atom.position.z + z
+        };
+        return pos;    
+    }
+    getPosition(atomPos, radial, angle, radius) {
+        if ( this.mode === "polar" ) {
+            pos = this.getPos(
+                this.radial.x,
+                Math.cos(this.angle) * this.radius,
+                Math.sin(this.angle) * this.radius
+            );
+        }
+        if ( this.mode === "equatorial" ) {
+            pos = this.getPos(
+                Math.cos(this.angle) * this.radius,
+                this.radial.y, 
+                Math.sin(this.angle) * this.radius
+            );
+        }
+    }
+}
+
 export default class OrbitController {
     constructor(ship, atom, speed = 0.2) {
         this.ship = ship;
@@ -48,6 +93,9 @@ export default class OrbitController {
         }
         return result;
     }
+    getAngle(r1, r2) {
+        return Math.atan2(this.radial[r1], this.radial[r2]);
+    }
     enterOrbit(mode, rotations, speed) {
         if ( this.active ) return;
 
@@ -69,10 +117,10 @@ export default class OrbitController {
 
         // Remember starting polar angle in the YZ plane.
         if ( mode === "polar" )
-            this.angle = Math.atan2(this.radial.z, this.radial.y);
+            this.angle = this.getAngle("z", "y");
 
         if ( mode === "equatorial" )
-            this.angle = Math.atan2(this.radial.z, this.radial.x);
+            this.angle = this.angle = this.getAngle("z", "x");
 
         this.startAngle = this.angle;
 
@@ -133,9 +181,13 @@ export default class OrbitController {
         // 2. Calculate new ship position.
         let pos = {};
         if ( this.mode === "polar" ) {
-            pos = this.getPos(0, Math.cos(this.angle) * this.radius, Math.sin(this.angle) * this.radius);
+            pos = this.getPos(
+                this.radial.x,
+                Math.cos(this.angle) * this.radius,
+                Math.sin(this.angle) * this.radius
+            );
         }
-        if (this.mode === "equatorial") {
+        if ( this.mode === "equatorial" ) {
             pos = this.getPos(
                 Math.cos(this.angle) * this.radius,
                 this.radial.y, 
