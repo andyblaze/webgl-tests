@@ -16,6 +16,7 @@ export default class OrbitController {
         this.startAngle = this.angle;
         this.travelledAngle = 0;
         this.targetAngle = 0;
+        this.mode = "";
 
         this.transitionDuration = 2.0;
         this.transitionElapsed = 0;
@@ -35,6 +36,7 @@ export default class OrbitController {
 
         if ( instructions.enterOrbit ) {
             this.enterOrbit(
+                instructions.enterOrbit.mode,
                 instructions.enterOrbit.rotations,
                 instructions.enterOrbit.speed?? 0.1
             );
@@ -46,8 +48,10 @@ export default class OrbitController {
         }
         return result;
     }
-    enterOrbit(rotations, speed) {
+    enterOrbit(mode, rotations, speed) {
         if ( this.active ) return;
+
+        this.mode = mode;
 
         this.targetAngle = rotations * Math.PI * 2;
         this.speed = speed;
@@ -56,10 +60,7 @@ export default class OrbitController {
 
         //polar
         // Establish the current orbital position.
-        this.radial.subVectors(
-            this.ship.position,
-            this.atom.position
-        );
+        this.radial.subVectors(this.ship.position, this.atom.position);
 
         // Calculate orbital radius.
         this.radius = this.radial.length();
@@ -67,10 +68,12 @@ export default class OrbitController {
         if (this.radius < 0.001) return;
 
         // Remember starting polar angle in the YZ plane.
-        this.angle = Math.atan2(
-            this.radial.z,
-            this.radial.y
-        );
+        if ( mode === "polar" )
+            this.angle = Math.atan2(this.radial.z, this.radial.y);
+
+        if ( mode === "equatorial" )
+            this.angle = Math.atan2(this.radial.z, this.radial.x);
+        
         this.startAngle = this.angle;
 
         // Capture the current gaze.
@@ -88,6 +91,17 @@ export default class OrbitController {
     leaveOrbit() {
         this.active = false;
         this.travelledAngle = 0;
+
+        const direction = new Vector3(0, 0, -1)
+            .applyQuaternion(
+                this.ship.orientation.clone().multiply(this.ship.gaze)
+            );
+
+        this.flightComputer.endOrbit(direction);
+    }
+    leaveOrbit0() {
+        this.active = false;
+        this.travelledAngle = 0;
         const direction = new Vector3()
             .subVectors(this.atom.position, this.ship.position)
             .normalize()
@@ -95,6 +109,14 @@ export default class OrbitController {
         
         //console.log("ORBIT EXIT GAZE:", this.ship.gaze.clone());
         this.flightComputer.endOrbit(direction);        
+    }
+    getPos(x, y, z) {
+        const pos = {
+            x: this.atom.position.x + x,
+            y: this.atom.position.y + y,
+            z: this.atom.position.z + z
+        };
+        return pos;    
     }
     update(dt) {
         if (!this.active) return;
@@ -109,11 +131,13 @@ export default class OrbitController {
         this.angle -= this.speed * this.direction * dt;
 
         // 2. Calculate new ship position.
-        const pos = {
-            x: this.atom.position.x,
-            y: this.atom.position.y + Math.cos(this.angle) * this.radius,
-            z: this.atom.position.z + Math.sin(this.angle) * this.radius
-        };
+        let pos = {};
+        if ( this.mode === "polar" ) {
+            pos = this.getPos(0, Math.cos(this.angle) * this.radius, Math.sin(this.angle) * this.radius);
+        }
+        if (this.mode === "equatorial") {
+            pos = this.getPos(Math.cos(this.angle) * this.radius, 0, Math.sin(this.angle) * this.radius);
+        }
         this.ship.setPosition(pos);
 
         // 3. Calculate change in orbital angle.

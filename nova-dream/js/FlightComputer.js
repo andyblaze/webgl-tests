@@ -30,8 +30,8 @@ export default class FlightComputer {
     get isBusy() {
         return (true === this.busy);
     }
-    endOrbit(direction) {
-        this.gazeController.setTarget(direction);
+    endOrbit(gaze) {
+        this.gazeController.setTarget(gaze);
     }
     execute(sequence) {
         this.sequence = sequence;

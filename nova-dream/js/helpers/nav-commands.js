@@ -20,10 +20,10 @@ export const navigationCommands = [
     [
         new Manoeuvre(2, { gaze: GazeDirection.FORWARD }),
         new Manoeuvre(5, { forward: 20, down: 2.4 }),
-        new Manoeuvre(1, { enterOrbit: { rotations: 1, speed: 0.2 } })
+        new Manoeuvre(1, { enterOrbit: { mode: "polar", rotations: 1, speed: 0.2 } })
     ],
     [
-        new Manoeuvre(2, { hold: true }),
+        //new Manoeuvre(2, { hold: true }),
         new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
     ],
     [
