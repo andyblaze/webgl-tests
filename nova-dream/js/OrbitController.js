@@ -1,16 +1,21 @@
 import { Vector3, Quaternion } from "three";
 
 class OrbitMode {
-    constructor(mode) {
-        this.mode = mode;
-        if ( mode === "polar" )
-            this.angle = this.getAngle("z", "y");
-
-        if ( mode === "equatorial" )
-            this.angle = this.getAngle("z", "x");
+    constructor() {
+        this.mode = "";
+        this.angle = 0;
     }
-    getAngle(r1, r2) {
-        return Math.atan2(this.radial[r1], this.radial[r2]);
+    oAngle(radial) {
+        if ( this.mode === "polar" )
+            this.angle = this.getAngle(radial, "z", "y");
+
+        if ( this.mode === "equatorial" )
+            this.angle = this.getAngle(radial, "z", "x");
+
+        return this.angle;
+    }
+    getAngle(radial, r1, r2) {
+        return Math.atan2(radial[r1], radial[r2]);
     }
     getVector() {
         if ( this.mode === "polar" ) 
@@ -19,27 +24,29 @@ class OrbitMode {
         if ( this.mode === "equatorial" )
             return new Vector3(0, -1, 0);
     }
-    getPos(x, y, z) {
+    getPos(atomPos, x, y, z) {
         const pos = {
-            x: this.atom.position.x + x,
-            y: this.atom.position.y + y,
-            z: this.atom.position.z + z
+            x: atomPos.x + x,
+            y: atomPos.y + y,
+            z: atomPos.z + z
         };
         return pos;    
     }
     getPosition(atomPos, radial, angle, radius) {
         if ( this.mode === "polar" ) {
-            pos = this.getPos(
-                this.radial.x,
-                Math.cos(this.angle) * this.radius,
-                Math.sin(this.angle) * this.radius
+            return this.getPos(
+                atomPos, 
+                radial.x,
+                Math.cos(angle) * radius,
+                Math.sin(angle) * radius
             );
         }
         if ( this.mode === "equatorial" ) {
-            pos = this.getPos(
-                Math.cos(this.angle) * this.radius,
-                this.radial.y, 
-                Math.sin(this.angle) * this.radius
+            return this.getPos(
+                atomPos, 
+                Math.cos(angle) * radius,
+                radial.y, 
+                Math.sin(angle) * radius
             );
         }
     }
@@ -61,7 +68,8 @@ export default class OrbitController {
         this.startAngle = this.angle;
         this.travelledAngle = 0;
         this.targetAngle = 0;
-        this.mode = "";
+
+        this.orbitMode = new OrbitMode();
 
         this.transitionDuration = 2.0;
         this.transitionElapsed = 0;
@@ -99,7 +107,7 @@ export default class OrbitController {
     enterOrbit(mode, rotations, speed) {
         if ( this.active ) return;
 
-        this.mode = mode;
+        this.orbitMode.mode = mode;
 
         this.targetAngle = rotations * Math.PI * 2;
         this.speed = speed;
@@ -115,12 +123,7 @@ export default class OrbitController {
 
         if (this.radius < 0.001) return;
 
-        // Remember starting polar angle in the YZ plane.
-        if ( mode === "polar" )
-            this.angle = this.getAngle("z", "y");
-
-        if ( mode === "equatorial" )
-            this.angle = this.angle = this.getAngle("z", "x");
+        this.angle = this.orbitMode.oAngle(this.radial);
 
         this.startAngle = this.angle;
 
@@ -179,35 +182,15 @@ export default class OrbitController {
         this.angle -= this.speed * this.direction * dt;
 
         // 2. Calculate new ship position.
-        let pos = {};
-        if ( this.mode === "polar" ) {
-            pos = this.getPos(
-                this.radial.x,
-                Math.cos(this.angle) * this.radius,
-                Math.sin(this.angle) * this.radius
-            );
-        }
-        if ( this.mode === "equatorial" ) {
-            pos = this.getPos(
-                Math.cos(this.angle) * this.radius,
-                this.radial.y, 
-                Math.sin(this.angle) * this.radius
-            );
-        }
+        const pos = this.orbitMode.getPosition(this.atom.position, this.radial, this.angle, this.radius);
         this.ship.setPosition(pos);
 
         // 3. Calculate change in orbital angle.
         const orbitRotation = this.angle - this.startAngle;
 
         // 4. Rotate the captured starting gaze.
-        let vec = {};
-        if ( this.mode === "polar" ) {
-            vec = new Vector3(1, 0, 0);
-        }
-        if ( this.mode === "equatorial" ) {
-            vec = new Vector3(0, -1, 0);
-        }
-        const orbitGaze = new Quaternion().setFromAxisAngle(vec, orbitRotation);
+        const vector = this.orbitMode.getVector();
+        const orbitGaze = new Quaternion().setFromAxisAngle(vector, orbitRotation);
 
         // 5. Apply orbital rotation to starting gaze.
         const desiredGaze = orbitGaze.clone().multiply(this.startingGaze);
