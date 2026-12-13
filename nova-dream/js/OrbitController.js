@@ -49,10 +49,10 @@ export default class OrbitController {
     enterOrbit(rotations, speed) {
         if ( this.active ) return;
 
-        this.travelledAngle = 0;
-
         this.targetAngle = rotations * Math.PI * 2;
         this.speed = speed;
+
+        this.travelledAngle = 0;
 
         //polar
         // Establish the current orbital position.
