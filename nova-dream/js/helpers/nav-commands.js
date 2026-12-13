@@ -19,12 +19,15 @@ import { Manoeuvre, GazeDirection } from "./nav-command-classes.js";
 export const navigationCommands = [
     [
         new Manoeuvre(2, { gaze: GazeDirection.FORWARD }),
-        new Manoeuvre(5, { forward: 20, down: 2.4 }),
-        new Manoeuvre(1, { enterOrbit: { mode: "polar", rotations: 1, speed: 0.2 } })
+        //new Manoeuvre(5, { forward: 20, down: 2.4 }),
+        //new Manoeuvre(1, { enterOrbit: { mode: "polar", rotations: 1, speed: 0.2 } })
+        new Manoeuvre(5, { forward: 20, right: 2.6 }),
+        new Manoeuvre(1, { enterOrbit: { mode: "equatorial", rotations: 1, speed: 0.2 } })
     ],
     [
         //new Manoeuvre(2, { hold: true }),
-        new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
+        //new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
+        new Manoeuvre(5, { back: 20, left: 2.6, gaze: GazeDirection.FORWARD })
     ],
     [
         new Manoeuvre(6, { yaw: -45 }),

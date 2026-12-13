@@ -73,7 +73,7 @@ export default class OrbitController {
 
         if ( mode === "equatorial" )
             this.angle = Math.atan2(this.radial.z, this.radial.x);
-        
+
         this.startAngle = this.angle;
 
         // Capture the current gaze.
@@ -136,7 +136,11 @@ export default class OrbitController {
             pos = this.getPos(0, Math.cos(this.angle) * this.radius, Math.sin(this.angle) * this.radius);
         }
         if (this.mode === "equatorial") {
-            pos = this.getPos(Math.cos(this.angle) * this.radius, 0, Math.sin(this.angle) * this.radius);
+            pos = this.getPos(
+                Math.cos(this.angle) * this.radius,
+                this.radial.y, 
+                Math.sin(this.angle) * this.radius
+            );
         }
         this.ship.setPosition(pos);
 
@@ -144,11 +148,14 @@ export default class OrbitController {
         const orbitRotation = this.angle - this.startAngle;
 
         // 4. Rotate the captured starting gaze.
-        const orbitGaze = new Quaternion()
-            .setFromAxisAngle(
-                new Vector3(1, 0, 0),
-                orbitRotation
-            );
+        let vec = {};
+        if ( this.mode === "polar" ) {
+            vec = new Vector3(1, 0, 0);
+        }
+        if ( this.mode === "equatorial" ) {
+            vec = new Vector3(0, -1, 0);
+        }
+        const orbitGaze = new Quaternion().setFromAxisAngle(vec, orbitRotation);
 
         // 5. Apply orbital rotation to starting gaze.
         const desiredGaze = orbitGaze.clone().multiply(this.startingGaze);
