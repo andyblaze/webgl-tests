@@ -23,6 +23,12 @@ export default class Orbiter {
     isEquatorial() {
         return this.equatorial.indexOf(this.mode) > -1;
     }
+    isNorthorEast() {
+        return (this.mode === "north" || this.mode === "east");
+    }
+    isSouthorWest() {
+        return (this.mode === "south" || this.mode === "west");
+    }
     getAngle(radial, r1, r2) {
         return Math.atan2(radial[r1], radial[r2]);
     }
@@ -34,9 +40,9 @@ export default class Orbiter {
             return new Vector3(0, -1, 0);
     }
     getDirection() {
-        if ( this.isPolar() )
+        if ( this.isNorthorEast() )
             return 1;
-        if ( this.isEquatorial() )
+        if ( this.isSouthorWest() )
             return -1;
     }
     getPos(atomPos, x, y, z) {
