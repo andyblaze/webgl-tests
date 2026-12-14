@@ -63,19 +63,15 @@ export default class FlightComputer {
         // Detect the start of a new manoeuvre.
         const newManoeuvre = this.manoeuvreInstructions === null;
 
-        let orbiting = false;
-
         if ( newManoeuvre ) {
             this.manoeuvreInstructions = manoeuvre.instructions;
             this.movementController.setInstructions(this.manoeuvreInstructions);            
             if ( manoeuvre.instructions.enterOrbit ) {
-                orbiting = this.orbitController.process(manoeuvre);
+                this.orbitController.process(manoeuvre);
             }
         }
-
-        orbiting = this.orbitController.active;
         
-        if ( orbiting ) {
+        if ( this.orbitController.active ) {
             this.orbitController.update(dt);
         }
         else {

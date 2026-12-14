@@ -5,25 +5,39 @@ class Orbiter {
         this.mode = "";
         this.radialAngle = 0;
         this.atomPosition = null;
+        this.polar = ["north", "south"];
+        this.equatorial = ["east", "west"];
     }
     angle(radial) {
-        if ( this.mode === "north" )
+        if ( this.isPolar() )
             this.radialAngle = this.getAngle(radial, "z", "y");
 
-        if ( this.mode === "east" )
+        if ( this.isEquatorial() )
             this.radialAngle = this.getAngle(radial, "z", "x");
 
         return this.radialAngle;
+    }
+    isPolar() {
+        return this.polar.indexOf(this.mode) > -1;
+    }
+    isEquatorial() {
+        return this.equatorial.indexOf(this.mode) > -1;
     }
     getAngle(radial, r1, r2) {
         return Math.atan2(radial[r1], radial[r2]);
     }
     getVector() {
-        if ( this.mode === "north" ) 
+        if ( this.isPolar() ) 
             return new Vector3(1, 0, 0);
 
-        if ( this.mode === "east" )
+        if ( this.isEquatorial() )
             return new Vector3(0, -1, 0);
+    }
+    getDirection() {
+        if ( this.isPolar() )
+            return 1;
+        if ( this.isEquatorial() )
+            return -1;
     }
     getPos(atomPos, x, y, z) {
         const pos = {
@@ -40,7 +54,7 @@ class Orbiter {
         this.atomPosition = ap;
     }
     getPosition(radial, angle, radius) {
-        if ( this.mode === "north" ) {
+        if ( this.isPolar() ) {
             return this.getPos(
                 this.atomPosition, 
                 radial.x,
@@ -48,7 +62,7 @@ class Orbiter {
                 Math.sin(angle) * radius
             );
         }
-        if ( this.mode === "east" ) {
+        if ( this.isEquatorial() ) {
             return this.getPos(
                 this.atomPosition, 
                 Math.cos(angle) * radius,
@@ -137,7 +151,7 @@ export default class OrbitController {
         this.transitionElapsed = 0;
 
         // Establish direction of travel.
-        this.direction = 1;
+        this.direction = this.orbiter.getDirection();
 
         // Orbit is now active.
         this.active = true;

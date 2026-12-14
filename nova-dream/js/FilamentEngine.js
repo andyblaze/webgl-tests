@@ -25,7 +25,7 @@ export default class FilamentEngine {
         this.params = {
             count: 5,
             segments: 180,
-            radialSegments: 8,
+            radialSegments: 32,
 
             minRadius: 4.0,
             maxRadius: 5,
