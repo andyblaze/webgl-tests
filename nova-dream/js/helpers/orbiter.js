@@ -1,22 +1,60 @@
-import { Vector3 } from "three";
+import { Vector3, MathUtils } from "three";
 
 export default class Orbiter {
     constructor() {
-        this.mode = "";
-
         this.radialAngle = 0;
         this.orbitCenter = null;
         this.orbitalRadius = 0;
         this.radialVector = new Vector3();
 
-        this.polar = ["north", "south"];
-        this.equatorial = ["east", "west"];
+        this.polar = [0, 180];
+        this.equatorial = [90, 270];
+
+        this.oAngle = 0;
+        this.geometry = {};
     }
     configure(cfg) {
-        this.mode = cfg.mode;
+        this.oAngle = cfg.angle;
         this.orbitCenter = cfg.center;
         this.orbitalRadius = cfg.radius;
-        this.radialVector = cfg.radial;
+        this.radialVector.copy(cfg.radial);
+        this.geometry = this.getGeometry(cfg.angle);
+    }
+getGeometry(angle) {
+    const radians = MathUtils.degToRad(angle);
+
+    const axis = new Vector3(
+        Math.cos(radians),
+        -Math.sin(radians),
+        0
+    );
+
+    return {
+        axis,
+        direction: Math.cos(radians) >= 0 ? 1 : -1
+    };
+}
+    getGeometry0(angle) {
+        const geometries = {
+            0: {
+                axis: new Vector3(1, 0, 0),
+                direction: 1
+            },
+            180: {
+                axis: new Vector3(1, 0, 0),
+                direction: -1
+            },
+            90: {
+                axis: new Vector3(0, -1, 0),
+                direction: 1
+            },
+            270: {
+                axis: new Vector3(0, -1, 0),
+                direction: -1
+            }
+        };
+
+        return geometries[angle];
     }
     angle() {
         if ( this.isPolar() )
@@ -28,55 +66,23 @@ export default class Orbiter {
         return this.radialAngle;
     }
     isPolar() {
-        return this.polar.indexOf(this.mode) > -1;
+        return this.polar.indexOf(this.oAngle) > -1;
     }
     isEquatorial() {
-        return this.equatorial.indexOf(this.mode) > -1;
-    }
-    isNorthorEast() {
-        return (this.mode === "north" || this.mode === "east");
-    }
-    isSouthorWest() {
-        return (this.mode === "south" || this.mode === "west");
+        return this.equatorial.indexOf(this.oAngle) > -1;
     }
     getAngle(r1, r2) {
         return Math.atan2(this.radialVector[r1], this.radialVector[r2]);
     }
-    getAxis() {
-        if ( this.isPolar() ) 
-            return new Vector3(1, 0, 0);
-
-        if ( this.isEquatorial() )
-            return new Vector3(0, -1, 0);
+    getAxis() { 
+        return this.geometry.axis;
     }
-    getDirection() {
-        if ( this.isNorthorEast() )
-            return 1;
-        if ( this.isSouthorWest() )
-            return -1;
+    getDirection() { 
+        return this.geometry.direction;
     }
-    getPos(x, y, z) {
-        const pos = {
-            x: this.orbitCenter.x + x,
-            y: this.orbitCenter.y + y,
-            z: this.orbitCenter.z + z
-        };
-        return pos;    
-    }
-    getPosition(angle) {
-        if ( this.isPolar() ) {
-            return this.getPos(
-                this.radialVector.x,
-                Math.cos(angle) * this.orbitalRadius,
-                Math.sin(angle) * this.orbitalRadius
-            );
-        }
-        if ( this.isEquatorial() ) {
-            return this.getPos(
-                Math.cos(angle) * this.orbitalRadius,
-                this.radialVector.y, 
-                Math.sin(angle) * this.orbitalRadius
-            );
-        }
+    getPosition(angleDelta) {
+        const radial = this.radialVector.clone();
+        radial.applyAxisAngle(this.geometry.axis, angleDelta);
+        return this.orbitCenter.clone().add(radial);
     }
 }

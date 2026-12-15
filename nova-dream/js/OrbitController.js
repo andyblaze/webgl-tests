@@ -34,7 +34,7 @@ export default class OrbitController {
 
         if ( instructions.enterOrbit ) {
             this.enterOrbit(
-                instructions.enterOrbit.mode,
+                instructions.enterOrbit.angle,
                 instructions.enterOrbit.rotations,
                 instructions.enterOrbit.speed?? 0.1
             );
@@ -46,7 +46,7 @@ export default class OrbitController {
         }
         return result;
     }
-    enterOrbit(mode, rotations, speed) {
+    enterOrbit(angle, rotations, speed) {
         if ( this.active ) return;
 
         this.startingOrbitalAngle = this.orbitalAngle;
@@ -64,7 +64,7 @@ export default class OrbitController {
         if ( radius < 0.001 ) return;
 
         this.orbiter.configure({ 
-            "mode": mode, "center": this.atom.position,
+            "angle": angle, "center": this.atom.position,
             "radius": radius, "radial": radialVector
         });
 
@@ -126,7 +126,8 @@ export default class OrbitController {
 
         this.orbitalAngle -= this.speed * this.orbitDirection * dt;
 
-        const pos = this.orbiter.getPosition(this.orbitalAngle);
+        //const pos = this.orbiter.getPosition(this.orbitalAngle);
+        const pos = this.orbiter.getPosition(this.orbitalAngle - this.startAngle);
         this.ship.setPosition(pos);
 
         const desiredGaze = this.getGaze();
