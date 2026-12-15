@@ -20,41 +20,19 @@ export default class Orbiter {
         this.radialVector.copy(cfg.radial);
         this.geometry = this.getGeometry(cfg.angle);
     }
-getGeometry(angle) {
-    const radians = MathUtils.degToRad(angle);
+    getGeometry(angle) {
+        const radians = MathUtils.degToRad(angle);
 
-    const axis = new Vector3(
-        Math.cos(radians),
-        -Math.sin(radians),
-        0
-    );
-
-    return {
-        axis,
-        direction: Math.cos(radians) >= 0 ? 1 : -1
-    };
-}
-    getGeometry0(angle) {
-        const geometries = {
-            0: {
-                axis: new Vector3(1, 0, 0),
-                direction: 1
-            },
-            180: {
-                axis: new Vector3(1, 0, 0),
-                direction: -1
-            },
-            90: {
-                axis: new Vector3(0, -1, 0),
-                direction: 1
-            },
-            270: {
-                axis: new Vector3(0, -1, 0),
-                direction: -1
-            }
+        const axis = new Vector3(
+            Math.cos(radians),
+            -Math.sin(radians),
+            0
+        );
+        // direction: 1 works for N,S, E, W
+        return {
+            axis,
+            direction: 1  //Math.cos(radians) >= 0 ? 1 : -1
         };
-
-        return geometries[angle];
     }
     angle() {
         if ( this.isPolar() )
