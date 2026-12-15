@@ -35,19 +35,16 @@ export default class Orbiter {
         };
     }
     angle() {
-        if ( this.isPolar() )
-            this.radialAngle = this.getAngle("z", "y");
+        const reference = new Vector3(0, 0, 1);
 
-        if ( this.isEquatorial() )
-            this.radialAngle = this.getAngle("z", "x");
+        const radial = this.radialVector.clone().normalize();
 
-        return this.radialAngle;
-    }
-    isPolar() {
-        return this.polar.indexOf(this.oAngle) > -1;
-    }
-    isEquatorial() {
-        return this.equatorial.indexOf(this.oAngle) > -1;
+        const cross = new Vector3().crossVectors(reference, radial);
+
+        const sin = this.geometry.axis.dot(cross);
+        const cos = reference.dot(radial);
+
+        return Math.atan2(sin, cos);
     }
     getAngle(r1, r2) {
         return Math.atan2(this.radialVector[r1], this.radialVector[r2]);
