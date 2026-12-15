@@ -36,9 +36,7 @@ export default class Orbiter {
     }
     angle() {
         const reference = new Vector3(0, 0, 1);
-
         const radial = this.radialVector.clone().normalize();
-
         const cross = new Vector3().crossVectors(reference, radial);
 
         const sin = this.geometry.axis.dot(cross);
