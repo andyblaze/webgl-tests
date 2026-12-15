@@ -7,14 +7,9 @@ export default class Orbiter {
         this.orbitalRadius = 0;
         this.radialVector = new Vector3();
 
-        this.polar = [0, 180];
-        this.equatorial = [90, 270];
-
-        this.oAngle = 0;
         this.geometry = {};
     }
     configure(cfg) {
-        this.oAngle = cfg.angle;
         this.orbitCenter = cfg.center;
         this.orbitalRadius = cfg.radius;
         this.radialVector.copy(cfg.radial);
