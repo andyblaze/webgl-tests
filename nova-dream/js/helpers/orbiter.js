@@ -3,17 +3,27 @@ import { Vector3 } from "three";
 export default class Orbiter {
     constructor() {
         this.mode = "";
+
         this.radialAngle = 0;
-        this.atomPosition = null;
+        this.orbitCenter = null;
+        this.orbitalRadius = 0;
+        this.radialVector = new Vector3();
+
         this.polar = ["north", "south"];
         this.equatorial = ["east", "west"];
     }
-    angle(radial) {
+    configure(cfg) {
+        this.mode = cfg.mode;
+        this.orbitCenter = cfg.center;
+        this.orbitalRadius = cfg.radius;
+        this.radialVector = cfg.radial;
+    }
+    angle() {
         if ( this.isPolar() )
-            this.radialAngle = this.getAngle(radial, "z", "y");
+            this.radialAngle = this.getAngle("z", "y");
 
         if ( this.isEquatorial() )
-            this.radialAngle = this.getAngle(radial, "z", "x");
+            this.radialAngle = this.getAngle("z", "x");
 
         return this.radialAngle;
     }
@@ -29,10 +39,10 @@ export default class Orbiter {
     isSouthorWest() {
         return (this.mode === "south" || this.mode === "west");
     }
-    getAngle(radial, r1, r2) {
-        return Math.atan2(radial[r1], radial[r2]);
+    getAngle(r1, r2) {
+        return Math.atan2(this.radialVector[r1], this.radialVector[r2]);
     }
-    getVector() {
+    getAxis() {
         if ( this.isPolar() ) 
             return new Vector3(1, 0, 0);
 
@@ -45,35 +55,27 @@ export default class Orbiter {
         if ( this.isSouthorWest() )
             return -1;
     }
-    getPos(atomPos, x, y, z) {
+    getPos(x, y, z) {
         const pos = {
-            x: atomPos.x + x,
-            y: atomPos.y + y,
-            z: atomPos.z + z
+            x: this.orbitCenter.x + x,
+            y: this.orbitCenter.y + y,
+            z: this.orbitCenter.z + z
         };
         return pos;    
     }
-    setMode(mode) {
-        this.mode = mode;
-    }
-    setAtomPostion(ap) {
-        this.atomPosition = ap;
-    }
-    getPosition(radial, angle, radius) {
+    getPosition(angle) {
         if ( this.isPolar() ) {
             return this.getPos(
-                this.atomPosition, 
-                radial.x,
-                Math.cos(angle) * radius,
-                Math.sin(angle) * radius
+                this.radialVector.x,
+                Math.cos(angle) * this.orbitalRadius,
+                Math.sin(angle) * this.orbitalRadius
             );
         }
         if ( this.isEquatorial() ) {
             return this.getPos(
-                this.atomPosition, 
-                Math.cos(angle) * radius,
-                radial.y, 
-                Math.sin(angle) * radius
+                Math.cos(angle) * this.orbitalRadius,
+                this.radialVector.y, 
+                Math.sin(angle) * this.orbitalRadius
             );
         }
     }

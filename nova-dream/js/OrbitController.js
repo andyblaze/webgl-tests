@@ -11,20 +11,18 @@ export default class OrbitController {
 
         this.active = false;
 
-        this.radius = 0;
-        this.angle = 0;
-        this.direction = 1;
-        this.startAngle = this.angle;
+        this.orbitalAngle = 0;
+        this.orbitDirection = 1;
+
+        this.startingOrbitalAngle = 0;
+        this.targetOrbitalAngle = 0;
         this.travelledAngle = 0;
-        this.targetAngle = 0;
 
         this.orbiter = new Orbiter();
 
         this.transitionDuration = 2.0;
         this.transitionElapsed = 0;
 
-        this.radial = new Vector3();
-        this.target = new Vector3();
         this.startingGaze = new Quaternion();
     }
     addComputer(fc) {
@@ -51,26 +49,28 @@ export default class OrbitController {
     enterOrbit(mode, rotations, speed) {
         if ( this.active ) return;
 
-        this.orbiter.setMode(mode);
-        this.orbiter.setAtomPostion(this.atom.position);
-
-        this.targetAngle = rotations * Math.PI * 2;
+        this.startingOrbitalAngle = this.orbitalAngle;
+        this.targetOrbitalAngle = rotations * Math.PI * 2;
         this.speed = speed;
 
         this.travelledAngle = 0;
 
-        //polar
         // Establish the current orbital position.
-        this.radial.subVectors(this.ship.position, this.atom.position);
+        const radialVector = new Vector3().subVectors(this.ship.position, this.atom.position);
 
         // Calculate orbital radius.
-        this.radius = this.radial.length();
+        const radius = radialVector.length();
 
-        if (this.radius < 0.001) return;
+        if ( radius < 0.001 ) return;
 
-        this.angle = this.orbiter.angle(this.radial);
+        this.orbiter.configure({ 
+            "mode": mode, "center": this.atom.position,
+            "radius": radius, "radial": radialVector
+        });
 
-        this.startAngle = this.angle;
+        this.orbitalAngle = this.orbiter.angle();
+
+        this.startAngle = this.orbitalAngle;
 
         // Capture the current gaze.
         this.startingGaze.copy(this.ship.gaze);
@@ -79,7 +79,7 @@ export default class OrbitController {
         this.transitionElapsed = 0;
 
         // Establish direction of travel.
-        this.direction = this.orbiter.getDirection();
+        this.orbitDirection = this.orbiter.getDirection();
 
         // Orbit is now active.
         this.active = true;
@@ -94,45 +94,46 @@ export default class OrbitController {
 
         this.flightComputer.endOrbit(direction);
     }
+    // NEW consolidate gaze stuff into methods
+    getGaze() {
+        // Calculate change in orbital angle.
+        const orbitRotation = this.orbitalAngle - this.startAngle;
+
+        // Rotate the captured starting gaze.
+        const axis = this.orbiter.getAxis();
+        const orbitalGaze = new Quaternion().setFromAxisAngle(axis, orbitRotation);
+
+        // Apply orbital rotation to starting gaze.
+        return orbitalGaze.clone().multiply(this.startingGaze);
+    }
+    getTransitionedGaze(dt, desiredGaze) {
+        this.transitionElapsed += dt;
+
+        const t = Math.min(this.transitionElapsed / this.transitionDuration, 1);
+
+        const eased = t * t * (3 - 2 * t);
+
+        this.gaze.slerpQuaternions(this.startingGaze, desiredGaze, eased);
+    }
     update(dt) {
         if (!this.active) return;
         
         this.travelledAngle += Math.abs(this.speed * dt);
-        if ( this.travelledAngle >= this.targetAngle ) {
+        if ( this.travelledAngle >= this.targetOrbitalAngle ) {
             this.leaveOrbit();
             return;
         }
 
-        // 1. Advance orbital position.
-        this.angle -= this.speed * this.direction * dt;
+        this.orbitalAngle -= this.speed * this.orbitDirection * dt;
 
-        // 2. Calculate new ship position.
-        const pos = this.orbiter.getPosition(this.radial, this.angle, this.radius);
+        const pos = this.orbiter.getPosition(this.orbitalAngle);
         this.ship.setPosition(pos);
 
-        // 3. Calculate change in orbital angle.
-        const orbitRotation = this.angle - this.startAngle;
+        const desiredGaze = this.getGaze();
 
-        // 4. Rotate the captured starting gaze.
-        const vector = this.orbiter.getVector();
-        const orbitGaze = new Quaternion().setFromAxisAngle(vector, orbitRotation);
-
-        // 5. Apply orbital rotation to starting gaze.
-        const desiredGaze = orbitGaze.clone().multiply(this.startingGaze);
-
-        // 6. Smoothly transition into orbital gaze.
         if ( this.transitionElapsed < this.transitionDuration ) {
-
-            this.transitionElapsed += dt;
-
-            const t = Math.min(this.transitionElapsed / this.transitionDuration, 1);
-
-            const eased = t * t * (3 - 2 * t);
-
-            this.gaze.slerpQuaternions(this.startingGaze, desiredGaze, eased);
-
+            this.getTransitionedGaze(dt, desiredGaze);
             this.ship.setGaze(this.gaze);
-
         }
         else {
             this.ship.setGaze(desiredGaze);
