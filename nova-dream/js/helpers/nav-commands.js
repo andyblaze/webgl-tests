@@ -21,7 +21,7 @@ export const navigationCommands = [
         new Manoeuvre(5, { forward: 20, down: 1.8, left: 1.5 }),
         //new Manoeuvre(9, { hold: true }),
         new Manoeuvre(1, { enterOrbit: { angle: 321, rotations: 1, speed: 0.2 } }),
-        new Manoeuvre(5, { back: 20, up: 1.7, right: 1.7, gaze: GazeDirection.FORWARD })
+        new Manoeuvre(5, { back: 20, up: 1.8, right: 1.5, gaze: GazeDirection.FORWARD })
 
     ],
     [
