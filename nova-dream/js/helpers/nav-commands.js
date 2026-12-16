@@ -2,6 +2,10 @@ import { Manoeuvre, GazeDirection } from "./nav-command-classes.js";
 
 export const navigationCommands = [
     [
+        new Manoeuvre(5, { forward: 12, yaw: 22, roll: 90, right: 6, up: 4, pitch: 6 }),
+        new Manoeuvre(5, { back: 12, yaw: -22, roll: -90, left: 6, down: 4, pitch: -6 }),
+    ],
+    [
         new Manoeuvre(5, { forward: 20 }),
         new Manoeuvre(5, { yaw: 90 }),
         new Manoeuvre(5, { yaw: 90 }),
@@ -10,7 +14,7 @@ export const navigationCommands = [
         new Manoeuvre(5, { pitch: 40 }),
         new Manoeuvre(15, { pitch: 280 }),
         new Manoeuvre(5, { pitch: 40 }),
-        new Manoeuvre(15, { roll: 360 }),
+        new Manoeuvre(24, { roll: 360 }),
         new Manoeuvre(5, { back: 20 })
     ],
     [
