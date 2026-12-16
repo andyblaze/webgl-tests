@@ -72,4 +72,3 @@ export const navigationCommands = [
         new Manoeuvre(12, { roll: 180 })
     ]
 ];
-
