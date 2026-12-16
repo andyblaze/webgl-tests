@@ -1,21 +1,5 @@
 import { Manoeuvre, GazeDirection } from "./nav-command-classes.js";
 
-    /*[
-        new Manoeuvre(5, { forward: 20, down: 2.4 }),
-        new Manoeuvre(1, { enterOrbit: { rotations: 1, speed: 0.2 } })
-    ],
-    [
-        new Manoeuvre(5, { hold: true }),
-        new Manoeuvre(5, { moveto: new Vector3(0, 0, 24) })
-        //new Manoeuvre(5, { back: 20 })
-    ],
-    [
-        //new Manoeuvre(1, { leaveOrbit: true }),
-        new Manoeuvre(5, { hold: true }),
-        new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
-    ],*/
-
-
 export const navigationCommands = [
     [
         new Manoeuvre(5, { forward: 20 }),
@@ -86,60 +70,6 @@ export const navigationCommands = [
         new Manoeuvre(3, { back: 12 }), 
         new Manoeuvre(6, { forward: 12, roll: 180 }),
         new Manoeuvre(12, { roll: 180 })
-    ]/*,
-    [
-        new Manoeuvre(6, { gaze: GazeDirection.angles(-45) }),
-        new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(6, { forward: 12, yaw: -31 }),
-        new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(6, { back: 12, yaw: 31 }),
-        new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(6, { gaze: GazeDirection.angles(45) }),
-        new Manoeuvre(1, { hold: true })
-    ],
-    [
-        new Manoeuvre(5, { gaze: GazeDirection.FORWARD }),
-        new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(8, { gaze: GazeDirection.angles(20, 0) }),
-        new Manoeuvre(1, { hold: true }),
-        new Manoeuvre(8, { gaze: GazeDirection.FORWARD })
-    ],
-    [
-        new Manoeuvre(4, { left: 12, yaw: -12, forward: 6 }),
-        new Manoeuvre(4, { right: 12, yaw: 12, back: 6 }),
-        new Manoeuvre(4, { right: 8, yaw: -8, forward: 6 }),
-        new Manoeuvre(4, { left: 8, yaw: 8, back: 6 }),
-        new Manoeuvre(4, { up: 6, pitch: -6, forward: 4 }),
-        new Manoeuvre(4, { down: 6, pitch: 6, back: 4 }),
-        new Manoeuvre(4, { down: 6, pitch: 6, forward: 4 }),
-        new Manoeuvre(4, { up: 6, pitch: -6, back: 4 }),
-        new Manoeuvre(4, { hold: true })
-    ],
-    [
-        new Manoeuvre(4, { up: 12, forward: 24 }),
-        new Manoeuvre(4, { down: 12, forward: 12 }),
-        new Manoeuvre(8, { yaw: 180 }),
-        new Manoeuvre(16, { roll: 360, back: 12 }),
-        new Manoeuvre(4, { forward: 12 }),
-        new Manoeuvre(4, { up: 2.5, forward: 12 }),
-        new Manoeuvre(4, { hold: true }),
-        new Manoeuvre(4, { down: 2.5, back: 12 }),
-        new Manoeuvre(2, { hold: true }),
-        new Manoeuvre(4, { left: 4, forward: 12 }),
-        new Manoeuvre(4, { hold: true }),
-        new Manoeuvre(4, { right: 4, back: 12 }),
-        new Manoeuvre(4, { hold: true })
-        // ends at 12 units behind atom, centred on it
-    ],
-    [
-        new Manoeuvre(8, { right: 4, back: 12 }),
-        new Manoeuvre(16, { left: 4, forward: 24, roll: 180 }),
-        new Manoeuvre(4, { right: 4, back: 12 }),
-        new Manoeuvre(4, { hold: true }),
-        new Manoeuvre(4, { roll: 180, back: 12 }),
-        new Manoeuvre(2, { hold: true }),
-        new Manoeuvre(4, { down: 2.5 })
-        // ends at 24 units in front of atom, centred on it ( starting pos )
-    ]*/
+    ]
 ];
 
