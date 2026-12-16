@@ -23,7 +23,7 @@ const renderer = makeRenderer(canvas);
 const scene = makeScene();
 const camera = makeCamera();
 scene.add(camera);
-const paletteManager = new PaletteManager();
+const paletteManager = new PaletteManager(20, 10);
 
 const sky = new SkyDome(new StarsDecor(2000));
 sky.addToScene(scene);
@@ -33,7 +33,7 @@ const particles = new ParticleEngine(
     scene,
     paletteManager, 
     new LissajouMotion(), 
-    { count: 2500 }
+    { count: 3000 }
 );
 
 const filaments = new FilamentEngine(scene, paletteManager);

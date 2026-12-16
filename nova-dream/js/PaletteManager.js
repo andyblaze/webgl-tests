@@ -12,6 +12,15 @@ export default class PaletteManager {
 
         // Each palette contains exactly six colours.
         this.palettes = [
+            // DEEP OCEAN
+            [
+                "#006994",
+                "#0096c7",
+                "#00b4d8",
+                "#48cae4",
+                "#023e8a",
+                "#90e0ef"
+            ],
             // SOLAR / RED
             [
                 "#ff1600",
@@ -21,14 +30,32 @@ export default class PaletteManager {
                 "#a80018",
                 "#ff3030"
             ],
-            // CYAN / BLUE
+            // NEBULA / COSMIC
             [
-                "#00f5ff",
-                "#008cff",
-                "#003cff",
-                "#80ffff",
-                "#1646a0",
-                "#00c9d8"
+                "#5a189a",
+                "#240046",
+                "#9d4edd",
+                "#e0aaff",
+                "#3c096c",
+                "#c77dff"
+            ],
+            // AMBER / GOLD
+            [
+                "#ffd000",
+                "#ff9900",
+                "#ffb000",
+                "#fff066",
+                "#c76b00",
+                "#ffe0a0"
+            ],
+            // MONOCHROME / PLASMA
+            [
+                "#f8f9fa",
+                "#adb5bd",
+                "#6c757d",
+                "#343a40",
+                "#dee2e6",
+                "#495057"
             ],
             // PURPLE / PINK
             [
@@ -39,14 +66,14 @@ export default class PaletteManager {
                 "#d8a0ff",
                 "#ff286e"
             ],
-            // AMBER / GOLD
+            // CYAN / BLUE
             [
-                "#ffd000",
-                "#ff9900",
-                "#ffb000",
-                "#fff066",
-                "#c76b00",
-                "#ffe0a0"
+                "#00f5ff",
+                "#008cff",
+                "#003cff",
+                "#80ffff",
+                "#1646a0",
+                "#00c9d8"
             ],
             // MAGENTA / CRIMSON
             [
