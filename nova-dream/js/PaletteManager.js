@@ -6,9 +6,9 @@ import { Color, MathUtils } from "three";
 
 export default class PaletteManager {
 
-    constructor(holdDuration = 15,transitionDuration = 5) {
-        this.holdDuration = holdDuration;
-        this.transitionDuration = transitionDuration;
+    constructor(cfg) {
+        this.holdDuration = cfg.hold;
+        this.transitionDuration = cfg.transition;
 
         // Each palette contains exactly six colours.
         this.palettes = [
