@@ -58,7 +58,7 @@ world.add([
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
-//monitor.setActive(false);
+monitor.setActive(false);
 
 function animate(timestamp) {
     requestAnimationFrame(animate);
