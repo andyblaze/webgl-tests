@@ -5,6 +5,7 @@ export default class Navigator {
         this.flightComputer = computer
         this.sequences = sequences;
         this.elapsed = 0;
+        this.firstRun = true;
         this.nextSequenceTime = 2; // seconds
         this.index = 0; 
     }
@@ -24,5 +25,8 @@ export default class Navigator {
         this.flightComputer.execute(sequence);
         this.index = (this.index + 1) % this.sequences.length;
         this.elapsed = 0;
+        this.firstRun = false;
+        if ( !this.firstRun )
+            this.nextSequenceTime = 0.25;
     }
 }
