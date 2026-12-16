@@ -2,8 +2,13 @@ import { Manoeuvre, GazeDirection } from "./nav-command-classes.js";
 
 export const navigationCommands = [
     [
-        new Manoeuvre(5, { forward: 12, yaw: 22, roll: 90, right: 6, up: 4, pitch: 6 }),
-        new Manoeuvre(5, { back: 12, yaw: -22, roll: -90, left: 6, down: 4, pitch: -6 }),
+        new Manoeuvre(5, { forward: 12, right: 2.6 }),
+        new Manoeuvre(1, { enterOrbit: { angle: 90, rotations: 1, speed: 0.2 } }),
+        new Manoeuvre(5, { back: 12, left: 2.6 })
+    ],
+    [
+        new Manoeuvre(10, { forward: 12, yaw: 22, roll: 90, right: 6, up: 4, pitch: 6 }),
+        new Manoeuvre(10, { back: 12, yaw: -22, roll: -90, left: 6, down: 4, pitch: -6 }),
     ],
     [
         new Manoeuvre(5, { forward: 20 }),
