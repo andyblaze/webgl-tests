@@ -6,10 +6,10 @@ export default class LissajouMotion {
         this.shader = shader;
         this.count = 0;
         this.amplitude = 4;
-        this.frequencyX = 3;
+        this.frequencyX = 7;
         this.frequencyY = 2;
         this.frequencyZ = 5;
-        this.spread = 0.4;
+        this.spread = 0.6;
     }
 
     init(count, amplitude) {
