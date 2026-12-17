@@ -22,6 +22,7 @@ export default class OrbitController {
 
         this.transitionDuration = 2.0;
         this.transitionElapsed = 0;
+        this.transitioningOut = false;
 
         this.startingGaze = new Quaternion();
     }
@@ -80,7 +81,25 @@ export default class OrbitController {
         // Orbit is now active.
         this.active = true;
     }
-    leaveOrbit() {
+leaveOrbit(direction) {
+    this.travelledAngle = 0;
+    this.transitionElapsed = 0;
+    this.active = false;
+
+    // Capture the current visible orbital gaze.
+    /*this.startingGaze.copy(this.gaze);
+
+    const direction = new Vector3(0, 0, -1).applyQuaternion(
+        this.ship.orientation.clone().multiply(this.ship.gaze)
+    );*/
+
+    this.flightComputer.endOrbit(direction);
+
+    /*this.transitioningOut = true;
+    if ( this.transitioningOut === false )
+        this.flightComputer.endOrbit(direction);*/
+}
+    leaveOrbit0() {
         this.active = false;
         this.travelledAngle = 0;
 
@@ -111,13 +130,40 @@ export default class OrbitController {
 
         this.gaze.slerpQuaternions(this.startingGaze, desiredGaze, eased);
     }
+    transitionOut(dt, startTransition) {
+        if ( startTransition === true )  {
+            this.transitioningOut = true;
+            this.transitionElapsed = 0;  
+        }    
+        this.startingGaze.copy(this.gaze);
+
+        const direction = new Vector3(0, 0, -1).applyQuaternion(
+            this.ship.orientation.clone().multiply(this.ship.gaze)
+        );
+
+        if ( this.transitioningOut ) {
+            this.getTransitionedGaze(dt, this.ship.gaze);
+            this.ship.setGaze(this.gaze);
+
+            if ( this.transitionElapsed >= this.transitionDuration ) {
+                this.transitioningOut = false;
+                //this.active = false;
+            }
+        }
+        return { done: !this.transitioningOut, gaze: direction };
+    }
     update(dt) {
         if (!this.active) return;
+
+        //let startTransition = true;
         
         this.travelledAngle += Math.abs(this.speed * dt);
         if ( this.travelledAngle >= this.targetOrbitalAngle ) {
-            this.leaveOrbit();
-            return;
+            //this.transitioningOut = true;
+            //const transition = this.transitionOut(dt, startTransition);
+            //startTransition = false;
+            //if ( transition.done )
+                this.leaveOrbit0();
         }
 
         this.orbitalAngle -= this.speed * this.orbitDirection * dt;
