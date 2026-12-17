@@ -23,6 +23,7 @@ export default class OrbitController {
         this.transitionDuration = 2.0;
         this.transitionElapsed = 0;
         this.transitioningOut = false;
+        this.transitionStarted = false;
 
         this.startingGaze = new Quaternion();
     }
@@ -152,18 +153,24 @@ leaveOrbit(direction) {
         }
         return { done: !this.transitioningOut, gaze: direction };
     }
+    transitionIn(dt, gaze) {
+        //if ( this.transitionElapsed < this.transitionDuration ) {
+            this.getTransitionedGaze(dt, gaze);
+            this.ship.setGaze(this.gaze);
+        //}
+    }
     update(dt) {
         if (!this.active) return;
 
-        //let startTransition = true;
+        //const startTransition = !this.transitioningOut;
         
         this.travelledAngle += Math.abs(this.speed * dt);
         if ( this.travelledAngle >= this.targetOrbitalAngle ) {
+            this.leaveOrbit0(); // original
             //this.transitioningOut = true;
             //const transition = this.transitionOut(dt, startTransition);
             //startTransition = false;
-            //if ( transition.done )
-                this.leaveOrbit0();
+            //if ( transition.done ) this.leaveOrbit(transition.gaze);
         }
 
         this.orbitalAngle -= this.speed * this.orbitDirection * dt;
@@ -173,9 +180,12 @@ leaveOrbit(direction) {
 
         const desiredGaze = this.getGaze();
 
-        if ( this.transitionElapsed < this.transitionDuration ) {
+        /*if ( this.transitionElapsed < this.transitionDuration ) {
             this.getTransitionedGaze(dt, desiredGaze);
             this.ship.setGaze(this.gaze);
+        }*/
+        if ( this.transitionElapsed < this.transitionDuration ) {
+            this.transitionIn(dt, desiredGaze);
         }
         else {
             this.ship.setGaze(desiredGaze);
