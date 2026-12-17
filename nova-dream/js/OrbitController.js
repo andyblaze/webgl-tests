@@ -32,12 +32,8 @@ export default class OrbitController {
         let result = false;
         const instructions = manoeuvre.instructions;
 
-        if ( instructions.enterOrbit ) {
-            this.enterOrbit(
-                instructions.enterOrbit.angle,
-                instructions.enterOrbit.rotations,
-                instructions.enterOrbit.speed?? 0.1
-            );
+        if ( instructions.orbit ) {
+            this.enterOrbit(instructions.orbit);
             result = true;
         }
 
@@ -46,12 +42,12 @@ export default class OrbitController {
         }
         return result;
     }
-    enterOrbit(angle, rotations, speed) {
+    enterOrbit(instructions) {
         if ( this.active ) return;
 
         this.startingOrbitalAngle = this.orbitalAngle;
-        this.targetOrbitalAngle = rotations * Math.PI * 2;
-        this.speed = speed;
+        this.targetOrbitalAngle = instructions.rotations * Math.PI * 2;
+        this.speed = instructions.speed;
 
         this.travelledAngle = 0;
 
@@ -64,7 +60,7 @@ export default class OrbitController {
         if ( radius < 0.001 ) return;
 
         this.orbiter.configure({ 
-            "angle": angle, "center": this.atom.position,
+            "angle": instructions.angle, "center": this.atom.position,
             "radius": radius, "radial": radialVector
         });
 
@@ -126,7 +122,6 @@ export default class OrbitController {
 
         this.orbitalAngle -= this.speed * this.orbitDirection * dt;
 
-        //const pos = this.orbiter.getPosition(this.orbitalAngle);
         const pos = this.orbiter.getPosition(this.orbitalAngle - this.startAngle);
         this.ship.setPosition(pos);
 

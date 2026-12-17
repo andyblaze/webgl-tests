@@ -66,7 +66,7 @@ export default class FlightComputer {
         if ( newManoeuvre ) {
             this.manoeuvreInstructions = manoeuvre.instructions;
             this.movementController.setInstructions(this.manoeuvreInstructions);            
-            if ( manoeuvre.instructions.enterOrbit ) {
+            if ( manoeuvre.instructions.orbit ) {
                 this.orbitController.process(manoeuvre);
             }
         }

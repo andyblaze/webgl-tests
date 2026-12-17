@@ -3,7 +3,7 @@ import { Manoeuvre, GazeDirection } from "./nav-command-classes.js";
 export const navigationCommands = [
     [
         new Manoeuvre(5, { forward: 12, right: 2.6 }),
-        new Manoeuvre(1, { enterOrbit: { angle: 90, rotations: 1, speed: 0.2 } }),
+        new Manoeuvre(1, { orbit: { angle: 90, rotations: 1, speed: 0.2 } }),
         new Manoeuvre(5, { back: 12, left: 2.6 })
     ],
     [
@@ -24,30 +24,30 @@ export const navigationCommands = [
     ],
     [
         new Manoeuvre(5, { forward: 20, down: 1.8, left: 1.5 }),
-        new Manoeuvre(1, { enterOrbit: { angle: 321, rotations: 1, speed: 0.2 } }),
+        new Manoeuvre(1, { orbit: { angle: 321, rotations: 1, speed: 0.2 } }),
         new Manoeuvre(5, { back: 20, up: 1.8, right: 1.5, gaze: GazeDirection.FORWARD })
 
     ],
     [
         new Manoeuvre(5, { forward: 20, down: 2.4 }),
-        new Manoeuvre(1, { enterOrbit: { angle: 0, rotations: 1, speed: 0.2 } }),
+        new Manoeuvre(1, { orbit: { angle: 0, rotations: 1, speed: 0.2 } }),
         new Manoeuvre(5, { back: 20, up: 2.4, gaze: GazeDirection.FORWARD })
 
     ],
     [
         new Manoeuvre(5, { forward: 20, right: 2.6 }),
-        new Manoeuvre(1, { enterOrbit: { angle: 90, rotations: 1, speed: 0.2 } }),
+        new Manoeuvre(1, { orbit: { angle: 90, rotations: 1, speed: 0.2 } }),
         new Manoeuvre(5, { back: 20, left: 2.6, gaze: GazeDirection.FORWARD })
     ],
     [
         new Manoeuvre(5, { forward: 20, up: 2.4 }),
-        new Manoeuvre(1, { enterOrbit: { angle: 180, rotations: 1, speed: 0.2 } }),
+        new Manoeuvre(1, { orbit: { angle: 180, rotations: 1, speed: 0.2 } }),
         new Manoeuvre(5, { back: 20, down: 2.4, gaze: GazeDirection.FORWARD })
 
     ],
     [
         new Manoeuvre(5, { forward: 20, left: 2.6 }),
-        new Manoeuvre(1, { enterOrbit: { angle: 270, rotations: 1, speed: 0.2 } }),
+        new Manoeuvre(1, { orbit: { angle: 270, rotations: 1, speed: 0.2 } }),
         new Manoeuvre(5, { back: 20, right: 2.6, gaze: GazeDirection.FORWARD })
     ],
     [
