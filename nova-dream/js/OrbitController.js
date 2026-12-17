@@ -154,10 +154,8 @@ leaveOrbit(direction) {
         return { done: !this.transitioningOut, gaze: direction };
     }
     transitionIn(dt, gaze) {
-        //if ( this.transitionElapsed < this.transitionDuration ) {
-            this.getTransitionedGaze(dt, gaze);
-            this.ship.setGaze(this.gaze);
-        //}
+        this.getTransitionedGaze(dt, gaze);
+        this.ship.setGaze(this.gaze);
     }
     update(dt) {
         if (!this.active) return;
@@ -180,10 +178,6 @@ leaveOrbit(direction) {
 
         const desiredGaze = this.getGaze();
 
-        /*if ( this.transitionElapsed < this.transitionDuration ) {
-            this.getTransitionedGaze(dt, desiredGaze);
-            this.ship.setGaze(this.gaze);
-        }*/
         if ( this.transitionElapsed < this.transitionDuration ) {
             this.transitionIn(dt, desiredGaze);
         }
