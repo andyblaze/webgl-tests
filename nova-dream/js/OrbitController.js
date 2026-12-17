@@ -25,6 +25,7 @@ export default class OrbitController {
         this.transitioningOut = false;
         this.transitionStarted = false;
 
+        this.targetGaze = new Quaternion();
         this.startingGaze = new Quaternion();
     }
     addComputer(fc) {
@@ -131,42 +132,43 @@ leaveOrbit(direction) {
 
         this.gaze.slerpQuaternions(this.startingGaze, desiredGaze, eased);
     }
-    transitionOut(dt, startTransition) {
-        if ( startTransition === true )  {
-            this.transitioningOut = true;
-            this.transitionElapsed = 0;  
-        }    
+    startTransitionOut() {
+        this.transitioningOut = true;
+        this.transitionElapsed = 0;
         this.startingGaze.copy(this.gaze);
-
-        const direction = new Vector3(0, 0, -1).applyQuaternion(
-            this.ship.orientation.clone().multiply(this.ship.gaze)
-        );
-
-        if ( this.transitioningOut ) {
-            this.getTransitionedGaze(dt, this.ship.gaze);
-            this.ship.setGaze(this.gaze);
-
-            if ( this.transitionElapsed >= this.transitionDuration ) {
-                this.transitioningOut = false;
-                //this.active = false;
-            }
-        }
-        return { done: !this.transitioningOut, gaze: direction };
+        // Snapshot the destination.
+        this.targetGaze.copy(this.ship.gaze);
     }
+transitionOut(dt) {
+    if (!this.transitioningOut)
+        return { done: false, gaze: false };
+
+    this.getTransitionedGaze(dt, this.targetGaze);
+    this.ship.setGaze(this.gaze);
+
+    if (this.transitionElapsed >= this.transitionDuration) {
+        this.transitioningOut = false;
+        this.transitionElapsed = 0;
+
+        return { done: true, gaze: this.gaze };
+    }
+
+    return { done: false, gaze: false };
+}
     transitionIn(dt, gaze) {
         this.getTransitionedGaze(dt, gaze);
         this.ship.setGaze(this.gaze);
     }
     update(dt) {
         if (!this.active) return;
-
-        //const startTransition = !this.transitioningOut;
         
         this.travelledAngle += Math.abs(this.speed * dt);
+
         if ( this.travelledAngle >= this.targetOrbitalAngle ) {
-            this.leaveOrbit0(); // original
-            //const transition = this.transitionOut(dt, startTransition);
-            //if ( transition.done ) this.leaveOrbit(transition.gaze);
+            //this.leaveOrbit0(); // original
+            this.startTransitionOut();
+            const transition = this.transitionOut(dt);
+            if ( transition.done ) this.leaveOrbit(transition.gaze);
         }
 
         this.orbitalAngle -= this.speed * this.orbitDirection * dt;
