@@ -165,9 +165,7 @@ leaveOrbit(direction) {
         this.travelledAngle += Math.abs(this.speed * dt);
         if ( this.travelledAngle >= this.targetOrbitalAngle ) {
             this.leaveOrbit0(); // original
-            //this.transitioningOut = true;
             //const transition = this.transitionOut(dt, startTransition);
-            //startTransition = false;
             //if ( transition.done ) this.leaveOrbit(transition.gaze);
         }
 
