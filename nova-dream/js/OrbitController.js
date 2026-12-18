@@ -42,6 +42,8 @@ export default class OrbitController {
         this.targetOrbitalAngle = instructions.rotations * Math.PI * 2;
         this.speed = instructions.speed;
 
+        this.duration = this.targetOrbitalAngle / Math.abs(this.speed);
+
         this.travelledAngle = 0;
         this.elapsed = 0;
 
@@ -69,8 +71,6 @@ export default class OrbitController {
         // Establish direction of travel.
         this.orbitDirection = this.orbiter.getDirection();
 
-        this.duration = this.targetOrbitalAngle / Math.abs(this.speed);
-
         this.active = true;
     }
     leaveOrbit() {
@@ -83,7 +83,6 @@ export default class OrbitController {
 
         this.flightComputer.endOrbit(direction);
     }
-    // NEW consolidate gaze stuff into methods
     getGaze() {
         // Calculate change in orbital angle.
         const orbitRotation = this.orbitalAngle - this.startAngle;
