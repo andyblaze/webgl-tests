@@ -17,30 +17,23 @@ export default class OrbitController {
         this.startingOrbitalAngle = 0;
         this.targetOrbitalAngle = 0;
         this.travelledAngle = 0;
+        this.elapsed = 0;
 
         this.orbiter = new Orbiter();
 
-        this.transitionDuration = 2.0;
-        this.transitionElapsed = 0;
-
         this.startingGaze = new Quaternion();
+
+        this.duration = 0;
     }
     addComputer(fc) {
         this.flightComputer = fc;
     }
     process(manoeuvre) {
-        let result = false;
         const instructions = manoeuvre.instructions;
 
         if ( instructions.orbit ) {
             this.enterOrbit(instructions.orbit);
-            result = true;
         }
-
-        if (instructions.leaveOrbit) {
-            this.leaveOrbit();
-        }
-        return result;
     }
     enterOrbit(instructions) {
         if ( this.active ) return;
@@ -50,6 +43,7 @@ export default class OrbitController {
         this.speed = instructions.speed;
 
         this.travelledAngle = 0;
+        this.elapsed = 0;
 
         // Establish the current orbital position.
         const radialVector = new Vector3().subVectors(this.ship.position, this.atom.position);
@@ -72,12 +66,11 @@ export default class OrbitController {
         this.startingGaze.copy(this.ship.gaze);
         this.gaze = new Quaternion();
 
-        this.transitionElapsed = 0;
-
         // Establish direction of travel.
         this.orbitDirection = this.orbiter.getDirection();
 
-        // Orbit is now active.
+        this.duration = this.targetOrbitalAngle / Math.abs(this.speed);
+
         this.active = true;
     }
     leaveOrbit() {
@@ -102,40 +95,30 @@ export default class OrbitController {
         // Apply orbital rotation to starting gaze.
         return orbitalGaze.clone().multiply(this.startingGaze);
     }
-    getTransitionedGaze(dt, desiredGaze) {
-        this.transitionElapsed += dt;
+    getEasing(dt) {
+        this.elapsed += dt;
 
-        const t = Math.min(this.transitionElapsed / this.transitionDuration, 1);
-
-        const eased = t * t * (3 - 2 * t);
-
-        this.gaze.slerpQuaternions(this.startingGaze, desiredGaze, eased);
-    }
-    transitionIn(dt, gaze) {
-        this.getTransitionedGaze(dt, gaze);
-        this.ship.setGaze(this.gaze);
+        const progress = Math.min(this.elapsed / this.duration, 1);
+        const easing = progress * progress * (3 - 2 * progress);  
+        return { "eased": easing, "progress": progress };      
     }
     update(dt) {
         if (!this.active) return;
-        
-        this.travelledAngle += Math.abs(this.speed * dt);
 
-        if ( this.travelledAngle >= this.targetOrbitalAngle ) {
+        const { eased, progress } = this.getEasing(dt);
+
+        this.travelledAngle = this.targetOrbitalAngle * eased;
+
+        this.orbitalAngle = this.startAngle - this.travelledAngle * this.orbitDirection;
+
+        if ( progress >= 1 ) {
             this.leaveOrbit();
         }
-
-        this.orbitalAngle -= this.speed * this.orbitDirection * dt;
 
         const pos = this.orbiter.getPosition(this.orbitalAngle - this.startAngle);
         this.ship.setPosition(pos);
 
         const desiredGaze = this.getGaze();
-
-        if ( this.transitionElapsed < this.transitionDuration ) {
-            this.transitionIn(dt, desiredGaze);
-        }
-        else {
-            this.ship.setGaze(desiredGaze);
-        }
+        this.ship.setGaze(desiredGaze);
     }
 }

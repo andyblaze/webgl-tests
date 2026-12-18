@@ -6,7 +6,7 @@ export const navigationCommands = [
         new Manoeuvre(1, { orbit: { angle: 90, rotations: 1, speed: 0.2 } }),
         new Manoeuvre(5, { back: 12, left: 2.6 })
     ],
-    [
+    /*[
         new Manoeuvre(10, { forward: 12, yaw: 22, roll: 90, right: 6, up: 4, pitch: 6 }),
         new Manoeuvre(10, { back: 12, yaw: -22, roll: -90, left: 6, down: 4, pitch: -6 }),
     ],
@@ -21,7 +21,7 @@ export const navigationCommands = [
         new Manoeuvre(5, { pitch: 40 }),
         new Manoeuvre(24, { roll: 360 }),
         new Manoeuvre(5, { back: 20 })
-    ],
+    ],*/
     [
         new Manoeuvre(5, { forward: 20, down: 1.8, left: 1.5 }),
         new Manoeuvre(1, { orbit: { angle: 321, rotations: 1, speed: 0.2 } }),
