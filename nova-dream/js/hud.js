@@ -17,14 +17,14 @@ class Arcs {
     }
     static data(radius) {
         return [
-            { start: 0,  length: 11.25, innerRadius: radius * 0.95, outerRadius: radius },
-            { start: 21,  length: 21.25, innerRadius: radius * 0.95, outerRadius: radius },
-            { start: 61,  length: 11.25, innerRadius: radius * 0.95, outerRadius: radius },
-            { start: 81,  length: 11.25, innerRadius: radius * 0.95, outerRadius: radius },
-            { start: 11,  length: 19.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
-            { start: 31,  length: 9.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
-            { start: 71,  length: 9.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
-            { start: 81,  length: 19.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }
+            { start: 0,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
+            { start: 25,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
+            { start: 50,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
+            { start: 75,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
+            { start: 12.5,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
+            { start: 45,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
+            { start: 80,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }/*,
+            { start: 81,  length: 19.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }*/
         ];
     }
 }
