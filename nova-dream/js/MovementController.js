@@ -7,12 +7,12 @@ export default class MovementController {
         this.ship = ship;
 
         this.axes = {
-            yaw: new Vector3(0, 1, 0),
+            yaw: new Vector3(0, -1, 0),
             pitch: new Vector3(1, 0, 0),
             roll: new Vector3(0, 0, 1),
             thrust: new Vector3(0, 0, -1),
             strafe: new Vector3(1, 0, 0),
-            vertical: new Vector3(0, -1, 0)
+            vertical: new Vector3(0, 1, 0)
         };
 
         this.instructions = {};

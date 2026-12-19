@@ -3,13 +3,13 @@ import {
     Group,
     RingGeometry,
     Mesh,
-    MeshBasicMaterial,
+    MeshPhysicalMaterial,
     BufferGeometry,
     LineSegments,
     LineBasicMaterial,
     Vector3,
     MathUtils
-} from 'three';
+} from "three";
 
 export default class HUD {
     constructor(camera) {
@@ -21,20 +21,22 @@ export default class HUD {
             MathUtils.degToRad(camera.fov / 2)
         ) * 0.035 * 3;
 
+        const arcsCfg = [
+            { start: 1,  length: 11.25, innerRadius: radius * 0.9, outerRadius: radius },
+            { start: 21,  length: 21.25, innerRadius: radius * 0.9, outerRadius: radius },
+            { start: 61,  length: 11.25, innerRadius: radius * 0.9, outerRadius: radius },
+            { start: 81,  length: 11.25, innerRadius: radius * 0.9, outerRadius: radius }
+        ];
+
+        for ( const cfg of arcsCfg ) {
+            const arc = this.createArc(cfg);
+            arc.renderOrder = 999;
+            this.group.add(arc);
+        }
+
         this.group.position.z = -distance;
 
-        const circle = new Mesh(
-            new RingGeometry(radius * 0.94, radius, 64),
-            new MeshBasicMaterial({
-                color: 0xffffff,
-                transparent: true,
-                opacity: 0.7,
-                depthTest: false,
-                depthWrite: false
-            })
-        );
-
-        const crosshairLength = radius * 0.7;
+        const crosshairLength = radius * 0.5;
 
         const crosshairGeometry = new BufferGeometry().setFromPoints([
             new Vector3(-crosshairLength, 0, 0),
@@ -46,16 +48,31 @@ export default class HUD {
         const crosshair = new LineSegments(
             crosshairGeometry,
             new LineBasicMaterial({
-                color: 0xffffff,
+                color: 0x00ffff,
                 transparent: true,
-                opacity: 0.7,
+                opacity: 0.4,
                 depthTest: false
             })
         );
-        circle.renderOrder = 999;
         crosshair.renderOrder = 999;
-
-        this.group.add(circle, crosshair);
+        this.group.add(crosshair);
         this.camera.add(this.group);
+    }
+    createArc(cfg) {
+        const start = MathUtils.degToRad(cfg.start * 3.6);
+        const length = MathUtils.degToRad(cfg.length * 3.6);
+        const innerR = cfg.innerRadius;
+        const outerR = cfg.outerRadius;
+        return new Mesh(
+            new RingGeometry(innerR, outerR, 64, 16, start, length),
+            new MeshPhysicalMaterial({
+                color: 0x00ffff,
+                transparent: true,
+                opacity: 0.5,
+                emissive: 0x00ffff, emissiveIntensity: 1,
+                depthTest: false,
+                depthWrite: false
+            })
+        );
     }
 }
