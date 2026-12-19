@@ -11,18 +11,13 @@ import {
     MathUtils
 } from "three";
 
-export default class HUD {
-    constructor(camera) {
-        this.camera = camera;
-        this.group = new Group();
+class Arcs {
+    constructor() {
 
-        const distance = 1;
-        const radius = Math.tan(
-            MathUtils.degToRad(camera.fov / 2)
-        ) * 0.035 * 3;
-
-        const arcsCfg = [
-            { start: 1,  length: 11.25, innerRadius: radius * 0.95, outerRadius: radius },
+    }
+    static data(radius) {
+        return [
+            { start: 0,  length: 11.25, innerRadius: radius * 0.95, outerRadius: radius },
             { start: 21,  length: 21.25, innerRadius: radius * 0.95, outerRadius: radius },
             { start: 61,  length: 11.25, innerRadius: radius * 0.95, outerRadius: radius },
             { start: 81,  length: 11.25, innerRadius: radius * 0.95, outerRadius: radius },
@@ -31,8 +26,20 @@ export default class HUD {
             { start: 71,  length: 9.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
             { start: 81,  length: 19.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }
         ];
+    }
+}
 
-        for ( const cfg of arcsCfg ) {
+export default class HUD {
+    constructor(camera) {
+        this.camera = camera;
+        this.group = new Group();
+
+        const distance = 1;
+        const radius = Math.tan(
+            MathUtils.degToRad(camera.fov / 2)
+        ) * 0.105;
+
+        for ( const cfg of Arcs.data(radius) ) {
             const arc = this.createArc(cfg);
             arc.renderOrder = 999;
             this.group.add(arc);
