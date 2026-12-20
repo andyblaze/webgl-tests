@@ -23,8 +23,7 @@ class Arcs {
             { start: 75,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
             { start: 12.5,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
             { start: 45,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
-            { start: 80,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }/*,
-            { start: 81,  length: 19.25, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }*/
+            { start: 80,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }
         ];
     }
 }
@@ -45,13 +44,6 @@ export default class HUD {
 
         this.group.position.z = -distance;
         this.camera.add(this.group);
-    }
-    createArcs(radius) {
-        for ( const cfg of Arcs.data(radius) ) {
-            const arc = this.createArc(cfg);
-            arc.renderOrder = 999;
-            this.group.add(arc);
-        }
     }
     createRangeMarks(radius) {
         const inner = radius * 0.55;
@@ -115,6 +107,13 @@ export default class HUD {
         ); 
         xHair.renderOrder = 999;
         this.group.add(xHair);       
+    }
+    createArcs(radius) {
+        for ( const cfg of Arcs.data(radius) ) {
+            const arc = this.createArc(cfg);
+            arc.renderOrder = 999;
+            this.group.add(arc);
+        }
     }
     createArc(cfg) {
         const start = MathUtils.degToRad(cfg.start * 3.6);
