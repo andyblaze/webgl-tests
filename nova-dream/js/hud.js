@@ -12,18 +12,15 @@ import {
 } from "three";
 
 class Arcs {
-    constructor() {
-
-    }
     static data(radius) {
         return [
-            { start: 0,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
-            { start: 25,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
-            { start: 50,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
-            { start: 75,  length: 20, innerRadius: radius * 0.92, outerRadius: radius },
-            { start: 12.5,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
-            { start: 45,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 },
-            { start: 80,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2 }
+            { start: 0,  length: 20, innerRadius: radius * 0.92, outerRadius: radius, color: 0x00ffff },
+            { start: 25,  length: 20, innerRadius: radius * 0.92, outerRadius: radius, color: 0x00ffff },
+            { start: 50,  length: 20, innerRadius: radius * 0.92, outerRadius: radius, color: 0x00ffff },
+            { start: 75,  length: 20, innerRadius: radius * 0.92, outerRadius: radius, color: 0x00ffff },
+            { start: 12.5,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2, color: 0xffffff },
+            { start: 45,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2, color: 0xffffff },
+            { start: 80,  length: 27, innerRadius: radius * 1.15, outerRadius: radius * 1.2, color: 0xffffff }
         ];
     }
 }
@@ -120,13 +117,14 @@ export default class HUD {
         const length = MathUtils.degToRad(cfg.length * 3.6);
         const innerR = cfg.innerRadius;
         const outerR = cfg.outerRadius;
+        const colour = cfg.color;
         return new Mesh(
             new RingGeometry(innerR, outerR, 64, 16, start, length),
             new MeshPhysicalMaterial({
-                color: 0x00ffff,
+                color: colour,
                 transparent: true,
                 opacity: 0.5,
-                emissive: 0x00ffff, emissiveIntensity: 1,
+                emissive: colour, emissiveIntensity: 1,
                 depthTest: false,
                 depthWrite: false
             })
