@@ -39,25 +39,50 @@ export default class HUD {
             MathUtils.degToRad(camera.fov / 2)
         ) * 0.105;
 
+        this.createArcs(radius);
+        this.createCrossHair(radius);
+        this.createRangeMarks(radius);
+
+        this.group.position.z = -distance;
+        this.camera.add(this.group);
+    }
+    createArcs(radius) {
         for ( const cfg of Arcs.data(radius) ) {
             const arc = this.createArc(cfg);
             arc.renderOrder = 999;
             this.group.add(arc);
         }
+    }
+    createRangeMarks(radius) {
+        const inner = radius * 0.55;
+        const outer = radius * 1.95;
+        const tickLength = radius * 0.35;
+        const majorTickLength = radius * 0.7;
+        const segments = [];
 
-        this.group.position.z = -distance;
+        const count = 12;
 
-        const crosshairLength = radius * 0.5;
+        for (let i = 0; i < count; i++) {
+            const x = inner + (outer - inner) * (i / (count - 1));
+            const length = i % 3 === 0 ? majorTickLength : tickLength;
 
-        const crosshairGeometry = new BufferGeometry().setFromPoints([
-            new Vector3(-crosshairLength, 0, 0),
-            new Vector3(crosshairLength, 0, 0),
-            new Vector3(0, -crosshairLength, 0),
-            new Vector3(0, crosshairLength, 0)
-        ]);
+            // Right-hand marks
+            segments.push(
+                new Vector3(x, -length / 2, 0),
+                new Vector3(x, length / 2, 0)
+            );
 
-        const crosshair = new LineSegments(
-            crosshairGeometry,
+            // Left-hand marks
+            segments.push(
+                new Vector3(-x, -length / 2, 0),
+                new Vector3(-x, length / 2, 0)
+            );
+        }
+
+        const geometry = new BufferGeometry().setFromPoints(segments);
+
+        const marks = new LineSegments(
+            geometry,
             new LineBasicMaterial({
                 color: 0x00ffff,
                 transparent: true,
@@ -65,9 +90,31 @@ export default class HUD {
                 depthTest: false
             })
         );
-        crosshair.renderOrder = 999;
-        this.group.add(crosshair);
-        this.camera.add(this.group);
+
+        marks.renderOrder = 999;
+        this.group.add(marks);
+    }
+    createCrossHair(radius) {
+        const xHairLength = radius * 0.5;
+
+        const xHairGeometry = new BufferGeometry().setFromPoints([
+            new Vector3(-xHairLength, 0, 0),
+            new Vector3(xHairLength, 0, 0),
+            new Vector3(0, -xHairLength, 0),
+            new Vector3(0, xHairLength, 0)
+        ]);
+
+        const xHair = new LineSegments(
+            xHairGeometry,
+            new LineBasicMaterial({
+                color: 0x00ffff,
+                transparent: true,
+                opacity: 0.4,
+                depthTest: false
+            })
+        ); 
+        xHair.renderOrder = 999;
+        this.group.add(xHair);       
     }
     createArc(cfg) {
         const start = MathUtils.degToRad(cfg.start * 3.6);
