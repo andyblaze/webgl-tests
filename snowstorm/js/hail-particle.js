@@ -34,23 +34,31 @@ export default class HailParticle {
         //const alpha = mt_randf(0.65, 1);
         return `hsla(${hue}, ${sat}%, ${light}%, ${this.alpha})`;         
     }
-    update(cfg, particlesSys, storm) {
+    update(cfg, particlesSys, storm, dt) {
+
+        const frameScale = dt * 60;
 
         if (this.sleeping) {
             if ( this.dead ) return; 
             this.sleepAge++;
-            this.alpha *= cfg.alphaFadeRate;
-            this.radius *= cfg.radiusShrinkRate;
+            //this.alpha *= cfg.alphaFadeRate;
+            //this.radius *= cfg.radiusShrinkRate;
+            this.alpha *= Math.pow(cfg.alphaFadeRate, frameScale);
+            this.radius *= Math.pow(cfg.radiusShrinkRate, frameScale);
             if ( this.dead === false && (this.radius <= 0.5 || this.alpha <= 0.1))
                 this.dead = true;
             return;
         }
         // gravity
-        this.vy += cfg.gravity * this.mass;
+        //this.vy += cfg.gravity * this.mass;
+        this.vy += cfg.gravity * this.mass * frameScale;
 
         // air resistance
-        this.vx *= (1 - cfg.airDrag);
-        this.vy *= (1 - cfg.airDrag); 
+        //this.vx *= (1 - cfg.airDrag);
+        //this.vy *= (1 - cfg.airDrag); 
+        const drag = Math.pow(1 - cfg.airDrag, frameScale);
+        this.vx *= drag;
+        this.vy *= drag;
 
         // wind, smaller particles are affected more
         const wind = storm.sampleWind(this.x, this.y);
@@ -59,17 +67,16 @@ export default class HailParticle {
         this.vy += wind.y / this.mass;
 
         // movement
-        this.x += this.vx;
-        this.y += this.vy;
+        //this.x += this.vx;
+        //this.y += this.vy;
+        this.x += this.vx * frameScale;
+        this.y += this.vy * frameScale;
         this.bottom = this.y + (this.radius / 2);
 
         // floor collision
         const t = this.radius / cfg.maxRadius;
 
-        const floorY =
-            cfg.canvasH -
-            this.radius -
-            ((1 - t) * 20);
+        const floorY = cfg.canvasH - this.radius - (Math.pow(1 - t, 2) * 400);
 
         if ( this.y >= floorY ) {
             this.y = floorY;

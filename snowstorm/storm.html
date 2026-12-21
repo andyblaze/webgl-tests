@@ -11,7 +11,7 @@
     }
     body {
         min-height: 100vh;
-        background: url(bg.jpg?k=0) center no-repeat;
+        background: url(bg3.jpg?k=0) center no-repeat;
         background-size: 100vw 100vh;
     }
     #wrap {
@@ -21,7 +21,7 @@
         height: 100vh;            
     }
 
-    #snow, #sky {
+    #snow, #sky, #circ, #ssg {
         display: block;
         background-color: transparent;
         position: absolute;
@@ -30,12 +30,19 @@
         height: 100%;
         pointer-events: none;
     }
+@media (orientation: portrait) {
+    body {
+        background-image: url("bg3-m.jpg?k=0");
+    }
+}
 </style>
 </head>
 <body>
 <div id="wrap">
+    <!--<img src="ssg.jpg" id="ssg" />-->
     <canvas id="snow"></canvas>
     <canvas id="sky"></canvas>
+    <!--<img src="circ.png" id="circ" />-->
 </div>
 <script type="text/javascript">
 const glConfig = {

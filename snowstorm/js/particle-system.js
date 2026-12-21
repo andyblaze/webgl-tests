@@ -29,12 +29,12 @@ export default class ParticleSystem {
         else 
             this.particles[idx] = new HailParticle(this.cfg, options);
     }
-    update(storm) {
+    update(storm, dt) {
         for (let i = this.particles.length - 1; i >= 0; i--) {
 
             const p = this.particles[i];
 
-            p.update(this.cfg, this, storm);
+            p.update(this.cfg, this, storm, dt);
             p.draw(this.cfg);
 
             // cleanup dead particles

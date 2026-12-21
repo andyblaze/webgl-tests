@@ -35,14 +35,26 @@ const gradient = config.ctx.createLinearGradient(0, 0, 0, 250);
 gradient.addColorStop(0.0, "rgba(255, 255, 255, 0.35)");
 gradient.addColorStop(1.0, "rgba(255, 255, 255, 0)");
 
+let lastTimestamp = 0;
+
+const TEST_HZ = 120;
+const dt = 1 / TEST_HZ;
+
 function animate(timestamp) {
 
     requestAnimationFrame(animate);
 
-    storm.update(timestamp); 
+        const tdt = lastTimestamp
+        ? Math.min((timestamp - lastTimestamp) / 1000, 0.05)
+        : 0;
+
+    lastTimestamp = timestamp;
+
+    storm.update(timestamp, dt); 
     drawGl(gl, timestamp);
 
     config.ctx.clearRect(0, 0, config.canvasW, config.canvasH);
+
     config.ctx.fillStyle = gradient;
     config.ctx.fillRect(0, 0, config.canvasW, 250);
 
@@ -51,8 +63,8 @@ function animate(timestamp) {
     for (let i = 0; i < toSpawn; i++) {
         particleSystem.spawn();
     }
-    config.update();
-    particleSystem.update(storm); // also draws
+    config.update(dt);
+    particleSystem.update(storm, dt); // also draws
     DeltaReport.log(timestamp);
 }
 

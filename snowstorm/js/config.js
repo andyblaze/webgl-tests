@@ -59,9 +59,12 @@ export default class Config {
         this.canvasW = this.canvas.width;
         this.canvasH = this.canvas.height; 
     }
-    update() {
-        if ( this.spawnRate >= this.maxSpawnRate ) return;
-        this.spawnRate += 0.5;
+    update(dt) {
+        if (this.spawnRate >= this.maxSpawnRate) return;
+        this.spawnRate = Math.min(
+            this.spawnRate + (30 * dt),
+            this.maxSpawnRate
+        );
     }
     initCanvas(canvasId) {
         this.canvas = document.getElementById(canvasId);

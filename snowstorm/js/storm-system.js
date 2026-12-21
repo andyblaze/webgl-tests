@@ -18,7 +18,7 @@ export default class StormSystem {
         if ( mt_rand(600, 3600) < 601 )
             this.targetIntensity = mt_randf(0.02, 0.93); 
     }
-    update(timestamp) {
+    update(timestamp, dt) {
         this.setIntensity();
         for ( const i of this.influences )
             i.reset();
