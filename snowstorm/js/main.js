@@ -50,52 +50,37 @@ function animate(timestamp) {
         return;
     }
 
-        const dt = lastTime
-        ? Math.min((timestamp - lastTime) / 1000, 0.05)
-        : 0;
+    const dt = lastTime
+    ? Math.min((timestamp - lastTime) / 1000, 0.05)
+    : 0;
 
     const elapsed = Math.min(timestamp - lastTime, 100);
     lastTime = timestamp;
     accumulator += elapsed;
 
-    if (accumulator >= STEP) {
+    if ( accumulator >= STEP ) {
 
         config.ctx.clearRect(0, 0, config.canvasW, config.canvasH);
         config.ctx.fillStyle = gradient;
         config.ctx.fillRect(0, 0, config.canvasW, 250);
 
-    while (accumulator >= STEP) { //console.log("in while accumulator:", accumulator);
-        storm.update(timestamp, dt);
-        config.update(dt);
-        particleSystem.update(storm, dt);
+        while ( accumulator >= STEP ) {
+            storm.update(timestamp, dt);
+            config.update(dt);
+            particleSystem.update(storm, dt);
 
-    const toSpawn = parseInt(storm.intensity * config.spawnRate);
+            const toSpawn = parseInt(storm.intensity * config.spawnRate);
 
-    for (let i = 0; i < toSpawn; i++) {
-        particleSystem.spawn();
+            for ( let i = 0; i < toSpawn; i++ ) {
+                particleSystem.spawn();
+            }
+
+            accumulator -= STEP;
+        }
     }
 
-        accumulator -= STEP;
-    }
-}
-    //console.log("after while accumulator:", accumulator);
-
-    //storm.update(timestamp, dt); 
     drawGl(gl, timestamp);
-
-    //config.ctx.clearRect(0, 0, config.canvasW, config.canvasH);
-
-    //config.ctx.fillStyle = gradient;
-    //config.ctx.fillRect(0, 0, config.canvasW, 250);
-
-    /*const toSpawn = parseInt(storm.intensity * config.spawnRate);
-
-    for (let i = 0; i < toSpawn; i++) {
-        particleSystem.spawn();
-    }*/
-    //config.update(dt);
-    //particleSystem.update(storm, dt); // also draws
-    DeltaReport.log(timestamp);
+    //DeltaReport.log(timestamp);
 }
 
 animate(performance.now());
