@@ -79,7 +79,7 @@ function animate(timestamp) {
         }
     }
 
-    drawGl(gl, timestamp);
+    drawGl(gl, timestamp, dt);
     //DeltaReport.log(timestamp);
 }
 

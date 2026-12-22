@@ -15,8 +15,8 @@ export function createOptions(px, py, r, pvx, pvy) {
     };
 }
 
-export function drawGl(gl, t) {
-    t *= 0.001;
+export function drawGl(gl, t, dt) {
+    t *= (0.07 * dt);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
 
