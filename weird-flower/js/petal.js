@@ -1,4 +1,7 @@
-import { PlaneGeometry, ShaderMaterial, DoubleSide, Mesh, Color } from "three";
+import { 
+    PlaneGeometry, ShaderMaterial, DoubleSide, Mesh, Color, 
+    TextureLoader, RepeatWrapping, Vector3 
+} from "three";
 import { shader } from "./shaders/petal.js";
 
 export default class Petal {
@@ -19,13 +22,20 @@ export default class Petal {
         const geometry = new PlaneGeometry(
             this.params.width,
             this.params.length,
-            64,
-            64
+            128,
+            128
         );
 
         // PlaneGeometry runs from -Y to +Y.
         // We want the base at Y=0 and tip at Y=length.
         geometry.translate(0, this.params.length * 0.5, 0);
+
+        const loader = new TextureLoader();
+
+        this.normalMap = loader.load("./blobs.png");
+        this.normalMap.wrapS = RepeatWrapping;
+        this.normalMap.wrapT = RepeatWrapping;
+        this.normalMap.repeat.set(2, 3);
 
         this.uniforms = {
             uTime:     { value: 0 },
@@ -38,14 +48,37 @@ export default class Petal {
             uAmplitude: { value: 0.7 + Math.random() * 0.6 },
             uColorBase: { value: new Color("#006994") },
             uColorMid:  { value: new Color("#00b4d8") },
-            uColorTip:  { value: new Color("#48cae4") }
+            uColorTip:  { value: new Color("#48cae4") },
+            uNormalMap: { value: this.normalMap },
+            uNormalStrength: { value: 0.5 },
+            // Warm key light
+            uKeyDirection: { value: new Vector3(-0.5, 0.8, 1.0).normalize() },
+            uKeyColor:     { value: new Color("#ffe1bd") },
+            uKeyIntensity: { value: 1.5 },
+
+            // Cool fill light
+            uFillDirection: { value: new Vector3(0.8, 0.2, 1.0).normalize() },
+            uFillColor:     { value: new Color("#39bfff") },
+            uFillIntensity: { value: 0.7 },
+
+            // Magenta rim light
+            uRimDirection: { value: new Vector3(0.0, -0.7, 1.0).normalize() },
+            uRimColor:     { value: new Color("#ff36c9") },
+            uRimIntensity: { value: 1.2 },
+
+            // Ambient illumination
+            uAmbient: { value: 0.25 },
+            uOpacity: { value: 0.8 },
+            uEdgeOpacity: { value: 0.625 }
         };
 
         const material = new ShaderMaterial({
             uniforms: this.uniforms,
             vertexShader: shader.vertex,
             fragmentShader: shader.fragment,
-            side: DoubleSide
+            side: DoubleSide,
+    transparent: true,
+    depthWrite: false
         });
 
         this.mesh = new Mesh(geometry, material);
