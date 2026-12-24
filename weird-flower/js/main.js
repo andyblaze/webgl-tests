@@ -1,4 +1,4 @@
-import { Timer } from "three";
+import { Timer, MathUtils, SphereGeometry, MeshBasicMaterial, Mesh } from "three";
 import { OrbitControls } from "/three/examples/jsm/controls/OrbitControls.js";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
@@ -22,25 +22,40 @@ const petals = [];
 
 const petalCount = 8;
 
+// Radius of the imaginary central hub
+const hubRadius = 0.8;
+const geometry = new SphereGeometry( hubRadius, 32, 16 );
+const material = new MeshBasicMaterial( { color: 0xffff00 } );
+const sphere = new Mesh( geometry, material );
+sphere.scale.z = 0.5;
+scene.add( sphere );
+
 for (let i = 0; i < petalCount; i++) {
     const petal = new Petal({
-        length: 8.5,
-        width: 5.0,
+        length: 7.5,
+        width: 3.0,
         curl: 2.6,
         cup: 0.4,
         twist: 0.2
     }, lightingManager);
 
     const angle = (360 / petalCount) * i;
+    const angleRad = MathUtils.degToRad(angle);
 
-    // Small differences in the height of each petal's base
+    // Position the petal base around the hub
+    const x = Math.cos(angleRad) * hubRadius;
+    const y = Math.sin(angleRad) * hubRadius;
+
+    // Slight variation in height
     const height = Math.sin(i * 1.7) * 0.35;
 
-    // Each petal rises at a slightly different angle
+    // Slight variation in elevation
     const elevation = 15 + Math.sin(i * 1.3) * 12;
 
-    petal.setPosition(0, 0, height);
-    petal.setRotation(elevation, 0, angle);
+    petal.setPosition(x, y, height);
+
+    // Rotate outward, with a little individual variation
+    petal.setRotation(elevation, 0, angle - 90);
 
     scene.add(petal.mesh);
     petals.push(petal);
@@ -64,14 +79,8 @@ function animate(timestamp) {
         petal.update(time.dt);
     }
 
-   // petal.setPalette(paletteManager.getSystemColors("filaments"));
-
-   // petal.update(time.dt);
-
     paletteManager.update(time.dt);
-
     controls.update();
-
     renderer.render(scene, camera);
     monitor.update(timestamp);
 }
