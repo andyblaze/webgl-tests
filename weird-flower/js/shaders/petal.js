@@ -162,7 +162,12 @@ export const shader =  {
 
             mat3 TBN = getTBN(vViewPosition, vUv);
 
-            vec3 N = normalize(TBN * mapNormal);
+            vec3 N = normalize(cross(
+                dFdx(vViewPosition),
+                dFdy(vViewPosition)
+            ));
+
+            if (!gl_FrontFacing) N = -N;
 
             vec3 V = normalize(-vViewPosition);
 

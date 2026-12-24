@@ -1,6 +1,6 @@
 import { 
     PlaneGeometry, ShaderMaterial, DoubleSide, Mesh, Color, 
-    TextureLoader, RepeatWrapping, Vector3 
+    TextureLoader, RepeatWrapping, Vector3, MathUtils 
 } from "three";
 
 import { shader } from "./shaders/petal.js";
@@ -90,6 +90,19 @@ export default class Petal {
         this.uniforms.uColorMid.value.copy(colors[1]);
         this.uniforms.uColorTip.value.copy(colors[2]);
 
+    }
+    setPosition(x = 0, y = 0, z = 0) {
+        this.mesh.position.set(x, y, z);
+    }
+    setRotation(x = 0, y = 0, z = 0) {
+        this.mesh.rotation.set(
+            MathUtils.degToRad(x),
+            MathUtils.degToRad(y),
+            MathUtils.degToRad(z)
+        );
+    }
+    setScale(x = 1, y = 1, z = 1) {
+        this.mesh.scale.set(x, y, z);
     }
     update(dt) {
         this.time += dt;

@@ -23,6 +23,9 @@ const petal = new Petal({
     twist: 0.2
 });
 
+petal.setPosition(0, -4, 0);
+petal.setScale(2, 1);
+
 scene.add(petal.mesh);
 
 const clock = new Timer();
