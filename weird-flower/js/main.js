@@ -2,6 +2,7 @@ import { Timer } from "three";
 import { OrbitControls } from "/three/examples/jsm/controls/OrbitControls.js";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
+import LightingManager from "../LightingManager.js";
 import PerformanceMonitor from "./perf-monitor.js";
 import Petal from "./petal.js";
 
@@ -10,10 +11,12 @@ const renderer = makeRenderer(canvas);
 const scene = makeScene();
 const camera = makeCamera();
 scene.add(camera);
-const paletteManager = new PaletteManager({ hold: 20, transition: 10 });
+const paletteManager = new PaletteManager({ hold: 5, transition: 3 });
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
+
+const lightingManager = new LightingManager();
 
 const petal = new Petal({
     length: 8.5,
@@ -21,11 +24,10 @@ const petal = new Petal({
     curl: 0.6,
     cup: 0.4,
     twist: 0.2
-});
+}, lightingManager);
 
-petal.setPosition(0, -4, 0);
-petal.setScale(2, 1);
-
+petal.setPosition(0, -8, 0);
+petal.setScale(2, 2, 2);
 scene.add(petal.mesh);
 
 const clock = new Timer();

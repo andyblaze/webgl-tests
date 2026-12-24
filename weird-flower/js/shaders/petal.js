@@ -154,18 +154,14 @@ export const shader =  {
             // NORMAL MAP
             // --------------------------------
 
-            vec3 mapNormal =
-                texture2D(uNormalMap, vUv).rgb * 2.0 - 1.0;
+            vec3 mapNormal = texture2D(uNormalMap, vUv).rgb * 2.0 - 1.0;
 
             mapNormal.xy *= uNormalStrength;
             mapNormal = normalize(mapNormal);
 
             mat3 TBN = getTBN(vViewPosition, vUv);
 
-            vec3 N = normalize(cross(
-                dFdx(vViewPosition),
-                dFdy(vViewPosition)
-            ));
+            vec3 N = normalize(TBN * mapNormal);
 
             if (!gl_FrontFacing) N = -N;
 
