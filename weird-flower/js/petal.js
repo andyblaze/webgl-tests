@@ -33,7 +33,7 @@ export default class Petal {
 
         const loader = new TextureLoader();
 
-        this.normalMap = loader.load("./shear.png");
+        this.normalMap = loader.load("./images/frosty.png");
         this.normalMap.wrapS = RepeatWrapping;
         this.normalMap.wrapT = RepeatWrapping;
         this.normalMap.repeat.set(2, 3);
@@ -56,9 +56,9 @@ export default class Petal {
             uColorTip: { value: new Color("#48cae4") },
 
             uNormalMap: { value: this.normalMap },
-            uNormalStrength: { value: 0.75 },
+            uNormalStrength: { value: 1 },
 
-            uOpacity: { value: 0.8 },
+            uOpacity: { value: 0.5 },
             uEdgeOpacity: { value: 0.625 }
         };
 

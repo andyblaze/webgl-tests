@@ -22,10 +22,7 @@ export const shader =  {
             float x = (uv.x - 0.5) * 2.0;
             float y = uv.y;
 
-            float width = pow(
-                max(0.0, sin(3.14159265 * y)),
-                0.7
-            );
+            float width = pow(max(0.0, sin(3.14159265 * y)), 0.7);
 
             vec3 p = position;
 
@@ -47,22 +44,13 @@ export const shader =  {
             // Organic edge ripple
             float ripple = sin(t * 1.5 + y * 8.0);
 
-            p.z += ripple
-                * pow(abs(x), 3.0)
-                * y
-                * uBreath * 4.0
-                * uAmplitude;
+            p.z += ripple * pow(abs(x), 3.0) * y * uBreath * 4.0 * uAmplitude;
 
             // Slow bending motion
-            p.z += sin(t * 0.8 + y * 2.5)
-                * y * y
-                * uBreath * 8.0
-                * uAmplitude;
+            p.z += sin(t * 0.8 + y * 2.5) * y * y * uBreath * 8.0 * uAmplitude; 
 
             // Slight lateral movement
-            p.x += sin(t * 0.6 + y * 3.0)
-                * y * 0.08
-                * uAmplitude;
+            p.x += sin(t * 0.6 + y * 3.0) * y * 0.08 * uAmplitude;
 
             vec4 mvPosition = modelViewMatrix * vec4(p, 1.0);
 
