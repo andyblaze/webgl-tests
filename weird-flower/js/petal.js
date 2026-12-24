@@ -2,6 +2,7 @@ import {
     PlaneGeometry, ShaderMaterial, DoubleSide, Mesh, Color, 
     TextureLoader, RepeatWrapping, Vector3 
 } from "three";
+
 import { shader } from "./shaders/petal.js";
 
 export default class Petal {
@@ -77,8 +78,8 @@ export default class Petal {
             vertexShader: shader.vertex,
             fragmentShader: shader.fragment,
             side: DoubleSide,
-    transparent: true,
-    depthWrite: false
+            transparent: true,
+            depthWrite: false
         });
 
         this.mesh = new Mesh(geometry, material);
