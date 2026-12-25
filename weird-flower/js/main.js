@@ -19,24 +19,26 @@ controls.enableDamping = true;
 
 const lightingManager = new LightingManager();
 
-const petalCfg = {
-    length: 7.5,
-    width: 2.4,
-    curl: 2.6,
-    cup: 0.004,
-    twist: 0.002,
-    breath: 0.04
+const flowerCfg = {
+    hubRadius: 0.8,
+    petalSets: [
+        {
+            count: 8,
+            length: 7.5,
+            width: 2.4,
+            curl: 2.6,
+            cup: 0.004,
+            twist: 0.002,
+            breath: 0.04
+        }
+    ]
 };
 
-const hubRadius = 0.8;
-
-
-
-
-const hub = new Hub(hubRadius);
-const flower = new Flower(hubRadius);
+const hub = new Hub(flowerCfg.hubRadius);
+const flower = new Flower(flowerCfg.hubRadius);
+flower.setPaletteManager(paletteManager);
 flower.addHub(hub.mesh);
-flower.addPetals(8, petalCfg, lightingManager);
+flower.addPetals(flowerCfg.petalSets[0], lightingManager);
 scene.add(flower.group);
 
 const clock = new Timer();

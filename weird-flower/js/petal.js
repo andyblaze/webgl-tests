@@ -14,8 +14,8 @@ export default class Petal {
         const geometry = new PlaneGeometry(
             options.width,
             options.length,
-            128,
-            128
+            32,
+            32
         );
 
         // PlaneGeometry runs from -Y to +Y.
