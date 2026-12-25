@@ -58,8 +58,8 @@ export default class Petal {
             uNormalMap: { value: this.normalMap },
             uNormalStrength: { value: 1 },
 
-            uOpacity: { value: 1 },
-            uEdgeOpacity: { value: 1 }
+            uOpacity: { value: 0.8 },
+            uEdgeOpacity: { value: 0.6 }
         };
 
         const material = new ShaderMaterial({
@@ -67,7 +67,7 @@ export default class Petal {
             vertexShader: shader.vertex,
             fragmentShader: shader.fragment,
             side: DoubleSide,
-            //transparent: true,
+            transparent: true,
             depthWrite: false
         });
 

@@ -1,4 +1,4 @@
-import { Timer, MathUtils, SphereGeometry, MeshBasicMaterial, Mesh } from "three";
+import { Timer, MathUtils, SphereGeometry, MeshBasicMaterial, Mesh, Group } from "three";
 import { OrbitControls } from "/three/examples/jsm/controls/OrbitControls.js";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
@@ -18,48 +18,64 @@ controls.enableDamping = true;
 
 const lightingManager = new LightingManager();
 
-const petals = [];
+const petalCfg = {
+    length: 7.5,
+    width: 2.4,
+    curl: 2.6,
+    cup: 0.4,
+    twist: 0.2
+};
 
-const petalCount = 8;
+class Flower {
+    constructor() {
+        this.petals = [];
+        this.hubRadius = 0.8;
+        this.group = new Group();
+    }
+    addHub() {
+        const geometry = new SphereGeometry(this.hubRadius, 32, 16);
+        const material = new MeshBasicMaterial({ color: 0xffff00 });
+        const sphere = new Mesh(geometry, material);
+        sphere.scale.set(1, 1, 0.5);
+        this.group.add(sphere);
+    }
+    addPetals(count, cfg) {
+        for ( let i = 0; i < count; i++ ) {
+            const petal = new Petal(cfg, lightingManager);
 
-// Radius of the imaginary central hub
-const hubRadius = 0.8;
-const geometry = new SphereGeometry( hubRadius, 32, 16 );
-const material = new MeshBasicMaterial( { color: 0xffff00 } );
-const sphere = new Mesh( geometry, material );
-sphere.scale.z = 0.5;
-scene.add( sphere );
+            const angle = (360 / count) * i;
+            const angleRad = MathUtils.degToRad(angle);
 
-for (let i = 0; i < petalCount; i++) {
-    const petal = new Petal({
-        length: 7.5,
-        width: 3.0,
-        curl: 2.6,
-        cup: 0.4,
-        twist: 0.2
-    }, lightingManager);
+            // Position the petal base around the hub
+            const x = Math.cos(angleRad) * this.hubRadius;
+            const y = Math.sin(angleRad) * this.hubRadius;
 
-    const angle = (360 / petalCount) * i;
-    const angleRad = MathUtils.degToRad(angle);
+            // Slight variation in height
+            const height = Math.sin(i * 1.7) * 0.35;
 
-    // Position the petal base around the hub
-    const x = Math.cos(angleRad) * hubRadius;
-    const y = Math.sin(angleRad) * hubRadius;
+            // Slight variation in elevation
+            const elevation = 15 + Math.sin(i * 1.3) * 12;
 
-    // Slight variation in height
-    const height = Math.sin(i * 1.7) * 0.35;
+            petal.setPosition(x, y, height);
 
-    // Slight variation in elevation
-    const elevation = 15 + Math.sin(i * 1.3) * 12;
-
-    petal.setPosition(x, y, height);
-
-    // Rotate outward, with a little individual variation
-    petal.setRotation(elevation, 0, angle - 90);
-
-    scene.add(petal.mesh);
-    petals.push(petal);
+            // Rotate outward, with a little individual variation
+            petal.setRotation(elevation, 0, angle - 90);
+            this.group.add(petal.mesh);
+            this.petals.push(petal);
+        }
+    }
+    update(dt) {
+        for ( const petal of this.petals ) {
+            petal.setPalette(paletteManager.getSystemColors("filaments"));
+            petal.update(dt);
+        }        
+    }
 }
+
+const flower = new Flower();
+flower.addHub();
+flower.addPetals(8, petalCfg);
+scene.add(flower.group);
 
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
@@ -74,10 +90,7 @@ function animate(timestamp) {
     time.elapsed = clock.getElapsed();
     time.timestamp = timestamp;
 
-    for (const petal of petals) {
-        petal.setPalette(paletteManager.getSystemColors("filaments"));
-        petal.update(time.dt);
-    }
+    flower.update(time.dt);
 
     paletteManager.update(time.dt);
     controls.update();
