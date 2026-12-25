@@ -4,7 +4,8 @@ import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
 import LightingManager from "../LightingManager.js";
 import PerformanceMonitor from "./perf-monitor.js";
-import Petal from "./petal.js";
+import Hub from "./hub.js";
+import Flower from "./flower.js";
 
 const canvas = byId("universe");
 const renderer = makeRenderer(canvas);
@@ -29,61 +30,13 @@ const petalCfg = {
 
 const hubRadius = 0.8;
 
-class Hub {
-    constructor(radius) {
-        const geometry = new CapsuleGeometry(radius, 0.5, 32, 16, 8);
-        const material = new MeshBasicMaterial({ color: 0xffff00 });
-        this.mesh = new Mesh(geometry, material);
-        this.mesh.rotation.x = MathUtils.degToRad(90);
-        this.mesh.scale.set(1, 0.5, 1);        
-    }
-}
 
-class Flower {
-    constructor(radius) {
-        this.petals = [];
-        this.hubRadius = radius;
-        this.group = new Group();
-    }
-    addHub(hub) {
-        this.group.add(hub);
-    }
-    addPetals(count, cfg) {
-        for ( let i = 0; i < count; i++ ) {
-            const petal = new Petal(cfg, lightingManager);
 
-            const angle = (360 / count) * i;
-            const angleRad = MathUtils.degToRad(angle);
 
-            // Position the petal base around the hub
-            const x = Math.cos(angleRad) * this.hubRadius;
-            const y = Math.sin(angleRad) * this.hubRadius;
-
-            // Slight variation in height
-            const height = Math.sin(i * 1.7) * 0.35;
-
-            // Slight variation in elevation
-            const elevation = 15 + Math.sin(i * 1.3) * 12;
-
-            petal.setPosition(x, y, height);
-
-            // Rotate outward, with a little individual variation
-            petal.setRotation(elevation, 0, angle - 90);
-            this.group.add(petal.mesh);
-            this.petals.push(petal);
-        }
-    }
-    update(dt) {
-        for ( const petal of this.petals ) {
-            petal.setPalette(paletteManager.getSystemColors("filaments"));
-            petal.update(dt);
-        }        
-    }
-}
 const hub = new Hub(hubRadius);
 const flower = new Flower(hubRadius);
 flower.addHub(hub.mesh);
-flower.addPetals(8, petalCfg);
+flower.addPetals(8, petalCfg, lightingManager);
 scene.add(flower.group);
 
 const clock = new Timer();
@@ -99,7 +52,7 @@ function animate(timestamp) {
     time.elapsed = clock.getElapsed();
     time.timestamp = timestamp;
 
-    flower.update(time.dt);
+    flower.update(time.dt, paletteManager);
 
     paletteManager.update(time.dt);
     controls.update();
