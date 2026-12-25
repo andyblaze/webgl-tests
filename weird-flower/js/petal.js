@@ -6,30 +6,21 @@ import {
 import { shader } from "./shaders/petal.js";
 
 export default class Petal {
-    constructor(options = {}, lightingManager) {
+    constructor(options, lightingManager) {
         this.time = 0;
-
-        this.params = {
-            length: options.length ?? 2.0,
-            width: options.width ?? 0.8,
-            curl: options.curl ?? 0.5,
-            cup: options.cup ?? 0.35,
-            twist: options.twist ?? 0.2,
-            breath: options.breath ?? 0.08
-        };
 
         // A subdivided plane gives the shader enough vertices
         // to create smooth curves.
         const geometry = new PlaneGeometry(
-            this.params.width,
-            this.params.length,
+            options.width,
+            options.length,
             128,
             128
         );
 
         // PlaneGeometry runs from -Y to +Y.
         // We want the base at Y=0 and tip at Y=length.
-        geometry.translate(0, this.params.length * 0.5, 0);
+        geometry.translate(0, options.length * 0.5, 0);
 
         const loader = new TextureLoader();
 
@@ -42,10 +33,10 @@ export default class Petal {
             ...lightingManager.getUniforms(),
 
             uTime: { value: 0 },
-            uCurl: { value: this.params.curl },
-            uCup: { value: this.params.cup },
-            uTwist: { value: this.params.twist },
-            uBreath: { value: this.params.breath },
+            uCurl: { value: options.curl },
+            uCup: { value: options.cup },
+            uTwist: { value: options.twist },
+            uBreath: { value: options.breath },
 
             uPhase: { value: Math.random() * Math.PI * 2 },
             uSpeed: { value: 0.7 + Math.random() * 0.6 },
@@ -58,8 +49,8 @@ export default class Petal {
             uNormalMap: { value: this.normalMap },
             uNormalStrength: { value: 1 },
 
-            uOpacity: { value: 0.8 },
-            uEdgeOpacity: { value: 0.6 }
+            uOpacity: { value: 1 },
+            uEdgeOpacity: { value: 1 }
         };
 
         const material = new ShaderMaterial({
@@ -67,7 +58,7 @@ export default class Petal {
             vertexShader: shader.vertex,
             fragmentShader: shader.fragment,
             side: DoubleSide,
-            transparent: true,
+            //transparent: true,
             depthWrite: false
         });
 

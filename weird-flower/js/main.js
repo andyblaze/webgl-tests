@@ -1,4 +1,4 @@
-import { Timer, MathUtils, SphereGeometry, MeshBasicMaterial, Mesh, Group } from "three";
+import { Timer, MathUtils, CapsuleGeometry, MeshBasicMaterial, Mesh, Group } from "three";
 import { OrbitControls } from "/three/examples/jsm/controls/OrbitControls.js";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
@@ -22,22 +22,31 @@ const petalCfg = {
     length: 7.5,
     width: 2.4,
     curl: 2.6,
-    cup: 0.4,
-    twist: 0.2
+    cup: 0.004,
+    twist: 0.002,
+    breath: 0.04
 };
 
+const hubRadius = 0.8;
+
+class Hub {
+    constructor(radius) {
+        const geometry = new CapsuleGeometry(radius, 0.5, 32, 16, 8);
+        const material = new MeshBasicMaterial({ color: 0xffff00 });
+        this.mesh = new Mesh(geometry, material);
+        this.mesh.rotation.x = MathUtils.degToRad(90);
+        this.mesh.scale.set(1, 0.5, 1);        
+    }
+}
+
 class Flower {
-    constructor() {
+    constructor(radius) {
         this.petals = [];
-        this.hubRadius = 0.8;
+        this.hubRadius = radius;
         this.group = new Group();
     }
-    addHub() {
-        const geometry = new SphereGeometry(this.hubRadius, 32, 16);
-        const material = new MeshBasicMaterial({ color: 0xffff00 });
-        const sphere = new Mesh(geometry, material);
-        sphere.scale.set(1, 1, 0.5);
-        this.group.add(sphere);
+    addHub(hub) {
+        this.group.add(hub);
     }
     addPetals(count, cfg) {
         for ( let i = 0; i < count; i++ ) {
@@ -71,9 +80,9 @@ class Flower {
         }        
     }
 }
-
-const flower = new Flower();
-flower.addHub();
+const hub = new Hub(hubRadius);
+const flower = new Flower(hubRadius);
+flower.addHub(hub.mesh);
 flower.addPetals(8, petalCfg);
 scene.add(flower.group);
 

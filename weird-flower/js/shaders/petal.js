@@ -24,6 +24,13 @@ export const shader =  {
 
             float width = pow(max(0.0, sin(3.14159265 * y)), 0.7);
 
+            // Irregular petal edges
+            float edgeNoise =
+                sin(y * 38.0 + uPhase) * 0.025 +
+                sin(y * 67.0 + uPhase * 2.3) * 0.012;
+
+            width += edgeNoise * smoothstep(0.0, 0.15, y);
+
             vec3 p = position;
 
             // Narrow the base and tip
