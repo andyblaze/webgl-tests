@@ -14,8 +14,8 @@ export default class PaletteManager {
         this.palettes = [
             // DEEP OCEAN
             [
-                "#006994",
                 "#0096c7",
+                "#006994",
                 "#00b4d8",
                 "#48cae4",
                 "#023e8a",
@@ -42,10 +42,10 @@ export default class PaletteManager {
             // AMBER / GOLD
             [
                 "#ffd000",
+                "#9e5809",
                 "#ff9900",
                 "#ffb000",
                 "#fff066",
-                "#c76b00",
                 "#ffe0a0"
             ],
             // PURPLE / PINK
@@ -60,8 +60,8 @@ export default class PaletteManager {
             // CYAN / BLUE
             [
                 "#00f5ff",
-                "#008cff",
                 "#003cff",
+                "#008cff",
                 "#80ffff",
                 "#1646a0",
                 "#00c9d8"
@@ -78,7 +78,7 @@ export default class PaletteManager {
             // ICE / SILVER
             [
                 "#ffffff",
-                "#c8e6ff",
+                "#1562a1",
                 "#91bfff",
                 "#e0e0e0",
                 "#78909c",
@@ -94,7 +94,7 @@ export default class PaletteManager {
             particles: [0, 1, 2, 3, 4, 5],
             core:      [0, 2, 4],
             shell:     [0, 2, 4],
-            filaments: [1, 3, 5],
+            filaments: [0, 1, 2], //[1, 3, 5],
             trail:     [0, 2],
             marker:    [1]
         };
