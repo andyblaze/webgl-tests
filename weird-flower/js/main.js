@@ -4,7 +4,6 @@ import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
 import LightingManager from "../LightingManager.js";
 import PerformanceMonitor from "./perf-monitor.js";
-import Hub from "./hub.js";
 import Flower from "./flower.js";
 
 const canvas = byId("universe");
@@ -34,11 +33,8 @@ const flowerCfg = {
     ]
 };
 
-const hub = new Hub(flowerCfg.hubRadius);
-const flower = new Flower(flowerCfg.hubRadius);
+const flower = new Flower(flowerCfg, lightingManager);
 flower.setPaletteManager(paletteManager);
-flower.addHub(hub.mesh);
-flower.addPetals(flowerCfg.petalSets[0], lightingManager);
 scene.add(flower.group);
 
 const clock = new Timer();

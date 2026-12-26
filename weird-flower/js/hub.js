@@ -8,4 +8,7 @@ export default class Hub {
         this.mesh.rotation.x = MathUtils.degToRad(90);
         this.mesh.scale.set(1, 0.5, 1);        
     }
+    update(dt) {
+        
+    }
 }

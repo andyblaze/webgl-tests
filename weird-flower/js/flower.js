@@ -1,11 +1,17 @@
 import { Group, MathUtils } from "three";
+import Hub from "./hub.js";
 import Petal from "./petal.js";
 
 export default class Flower {
-    constructor(radius) {
+    constructor(cfg, lightingManager) {
         this.petals = [];
-        this.hubRadius = radius;
+        this.hubRadius = cfg.hubRadius;
         this.group = new Group();
+        this.hub = new Hub(cfg.hubRadius);
+        this.addHub(this.hub.mesh);
+        for ( const petalSet of cfg.petalSets ) {
+            this.addPetals(petalSet, lightingManager);
+        }
     }
     addHub(hub) {
         this.group.add(hub);
@@ -39,6 +45,7 @@ export default class Flower {
         this.paletteManager = pm;
     }
     update(dt) {
+        this.hub.update(dt);
         for ( const petal of this.petals ) {
             petal.setPalette(this.paletteManager.getSystemColors("filaments"));
             petal.update(dt);
