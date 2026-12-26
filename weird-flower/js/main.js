@@ -1,4 +1,14 @@
-import { Timer, MathUtils, CapsuleGeometry, MeshBasicMaterial, Mesh, Group } from "three";
+import {
+    Timer,
+    TubeGeometry,
+    CatmullRomCurve3,
+    Vector3,
+    Mesh,
+    MeshStandardMaterial,
+    MathUtils,
+    AmbientLight
+} from "three";
+
 import { OrbitControls } from "/three/examples/jsm/controls/OrbitControls.js";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
@@ -11,6 +21,10 @@ const renderer = makeRenderer(canvas);
 const scene = makeScene();
 const camera = makeCamera();
 scene.add(camera);
+
+const ambientLight = new AmbientLight("#ffffff", 0.6);
+scene.add(ambientLight);
+
 const paletteManager = new PaletteManager({ hold: 5, transition: 3 });
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -36,6 +50,34 @@ const flowerCfg = {
 const flower = new Flower(flowerCfg, lightingManager);
 flower.setPaletteManager(paletteManager);
 scene.add(flower.group);
+
+const stemPoints = [
+    new Vector3(0, 0, 0),
+    new Vector3(-0.1, 0, -2),
+    new Vector3(-0.3, 0, -4),
+    new Vector3(-0.2, 0, -6),
+    new Vector3(0.1, 0, -8)
+];
+
+const stemCurve = new CatmullRomCurve3(stemPoints);
+
+const stemGeometry = new TubeGeometry(
+    stemCurve,
+    64,     // Segments along curve
+    0.18,   // Radius
+    16,      // Radial segments
+    false   // Not closed
+);
+
+const stemMaterial = new MeshStandardMaterial({
+    color: "#36eb66",
+    roughness: 0.8
+});
+
+const stem = new Mesh(stemGeometry, stemMaterial);
+//stem.rotation.x = MathUtils.degToRad(90);
+
+scene.add(stem);
 
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };

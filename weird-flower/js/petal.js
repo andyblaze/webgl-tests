@@ -57,9 +57,9 @@ export default class Petal {
             uniforms: this.uniforms,
             vertexShader: shader.vertex,
             fragmentShader: shader.fragment,
-            side: DoubleSide,
+            side: DoubleSide//,
             //transparent: true,
-            depthWrite: false
+            //depthWrite: false
         });
 
         this.mesh = new Mesh(geometry, material);
