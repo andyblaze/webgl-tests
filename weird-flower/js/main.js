@@ -55,7 +55,7 @@ scene.add(flower.group);
 // STEM CONFIGURATION
 // ==========================================
 
-const stemLength = 10;       // Total length of the stem
+const stemLength = 12;       // Total length of the stem
 const stemAmplitude = 6.4;   // How far the stem curves sideways
 const stemCycles = 0.5;       // Fraction of a sine wave (0.5 = half wave)
 const stemSegments = 12;      // Number of points defining the curve
