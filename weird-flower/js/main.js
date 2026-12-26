@@ -51,13 +51,33 @@ const flower = new Flower(flowerCfg, lightingManager);
 flower.setPaletteManager(paletteManager);
 scene.add(flower.group);
 
-const stemPoints = [
-    new Vector3(0, 0, 0),
-    new Vector3(-0.1, 0, -2),
-    new Vector3(-0.3, 0, -4),
-    new Vector3(-0.2, 0, -6),
-    new Vector3(0.1, 0, -8)
-];
+// ==========================================
+// STEM CONFIGURATION
+// ==========================================
+
+const stemLength = 10;       // Total length of the stem
+const stemAmplitude = 6.4;   // How far the stem curves sideways
+const stemCycles = 0.5;       // Fraction of a sine wave (0.5 = half wave)
+const stemSegments = 12;      // Number of points defining the curve
+
+const stemPoints = [];
+
+for (let i = 0; i <= stemSegments; i++) {
+    const t = i / stemSegments;
+
+    // Stem extends backwards along negative Z
+    const z = -t * stemLength;
+
+    // Curve is strongest near the top and fades towards the bottom
+    const curveT = 1 - t;
+
+    // Offset is zero at the top, increasing below it
+    const x = stemAmplitude *
+        (Math.sin(curveT * Math.PI * 0.5) -
+         Math.sin(Math.PI * 0.5));
+
+    stemPoints.push(new Vector3(x, 0, z));
+}
 
 const stemCurve = new CatmullRomCurve3(stemPoints);
 
