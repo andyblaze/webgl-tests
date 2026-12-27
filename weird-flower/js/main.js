@@ -48,9 +48,15 @@ const flowerCfg = {
     }
 };
 
-const flower = new Flower(flowerCfg, lightingManager);
-flower.setPaletteManager(paletteManager);
-scene.add(flower.group);
+const flower0 = new Flower(flowerCfg, lightingManager);
+flower0.setPaletteManager(paletteManager);
+flower0.setRotation(-85, -35);
+scene.add(flower0.group);
+
+const flower1 = new Flower(flowerCfg, lightingManager);
+flower1.setPaletteManager(paletteManager);
+flower1.setRotation(-85, -35).setPosition(12);
+scene.add(flower1.group);
 
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
@@ -65,7 +71,8 @@ function animate(timestamp) {
     time.elapsed = clock.getElapsed();
     time.timestamp = timestamp;
 
-    flower.update(time.dt);
+    flower0.update(time.dt);
+    flower1.update(time.dt);
 
     paletteManager.update(time.dt);
     controls.update();

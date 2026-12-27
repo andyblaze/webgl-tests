@@ -50,17 +50,20 @@ export default class Flower {
         }
     }
     setPosition(x = 0, y = 0, z = 0) {
-        this.mesh.position.set(x, y, z);
+        this.group.position.set(x, y, z);
+        return this;
     }
     setRotation(x = 0, y = 0, z = 0) {
-        this.mesh.rotation.set(
+        this.group.rotation.set(
             MathUtils.degToRad(x),
             MathUtils.degToRad(y),
             MathUtils.degToRad(z)
         );
+        return this;
     }
     setScale(x = 1, y = 1, z = 1) {
-        this.mesh.scale.set(x, y, z);
+        this.group.scale.set(x, y, z);
+        return this;
     }
     setPaletteManager(pm) {
         this.paletteManager = pm;
