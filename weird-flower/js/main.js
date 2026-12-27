@@ -1,6 +1,6 @@
 import {
     Timer,
-    AmbientLight
+    AmbientLight, DirectionalLight
 } from "three";
 
 import { OrbitControls } from "/three/examples/jsm/controls/OrbitControls.js";
@@ -20,6 +20,10 @@ scene.add(camera);
 const ambientLight = new AmbientLight("#ffffff", 0.6);
 scene.add(ambientLight);
 
+const keyLight = new DirectionalLight("#ffffff", 3);
+keyLight.position.set(3, 4, 5);
+scene.add(keyLight);
+
 const paletteManager = new PaletteManager({ hold: 5, transition: 3 });
 
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -29,6 +33,7 @@ const lightingManager = new LightingManager();
 
 const flowerCfg = {
     hubRadius: 0.8,
+    petalSegments: 24,
     petalSets: [
         {
             count: 8,
@@ -61,7 +66,7 @@ scene.add(flower1.group);
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
-monitor.setActive(false);
+//monitor.setActive(false);
 
 function animate(timestamp) {
     requestAnimationFrame(animate);

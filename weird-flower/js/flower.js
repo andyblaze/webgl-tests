@@ -69,7 +69,7 @@ export default class Flower {
         this.paletteManager = pm;
     }
     update(dt) {
-        this.hub.update(dt);
+        this.hub.update(dt, this.paletteManager);
         this.stem.update(dt);
         for ( const petal of this.petals ) {
             petal.setPalette(this.paletteManager.getSystemColors("filaments"));

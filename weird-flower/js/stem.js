@@ -3,7 +3,7 @@ import {
     CatmullRomCurve3,
     Vector3,
     Mesh,
-    MeshStandardMaterial
+    MeshPhysicalMaterial
 } from "three";
 
 export default class Stem {
@@ -32,20 +32,20 @@ export default class Stem {
 
         const geometry = new TubeGeometry(
             curve,
-            64,     // Segments along curve
+            32,     // Segments along curve
             0.18,   // Radius
             16,      // Radial segments
             false   // Not closed
         );
 
-        const material = new MeshStandardMaterial({
-            color: "#36eb66",
+        const material = new MeshPhysicalMaterial({
+            color: "#0ca033",
             roughness: 0.8
         });
 
         this.mesh = new Mesh(geometry, material);
     }
     update(dt) {
-        
+
     }
 }
