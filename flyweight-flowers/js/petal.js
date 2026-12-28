@@ -6,12 +6,12 @@ import {
 import { shader } from "./shaders/petal.js";
 
 export default class Petal {
-    constructor(options, lightingManager) {
+    constructor(options, mesh, material, geometry) {
         this.time = 0;
 
         // A subdivided plane gives the shader enough vertices
         // to create smooth curves.
-        const geometry = new PlaneGeometry(
+        /*const geometry = new PlaneGeometry(
             options.width,
             options.length,
             20,
@@ -20,9 +20,9 @@ export default class Petal {
 
         // PlaneGeometry runs from -Y to +Y.
         // We want the base at Y=0 and tip at Y=length.
-        geometry.translate(0, options.length * 0.5, 0);
+        geometry.translate(0, options.length * 0.5, 0);*/
 
-        const loader = new TextureLoader();
+        /*const loader = new TextureLoader();
 
         this.normalMap = loader.load("./images/frosty.png");
         this.normalMap.wrapS = RepeatWrapping;
@@ -60,15 +60,15 @@ export default class Petal {
             side: DoubleSide//,
             //transparent: true,
             //depthWrite: false
-        });
+        });*/
 
         this.mesh = new Mesh(geometry, material);
         this.mesh.frustumCulled = false;
     }
     setPalette(colors) {
-        this.uniforms.uColorBase.value.copy(colors[0]);
-        this.uniforms.uColorMid.value.copy(colors[1]);
-        this.uniforms.uColorTip.value.copy(colors[2]);
+        this.mesh.material.uniforms.uColorBase.value.copy(colors[0]);
+        this.mesh.material.uniforms.uColorMid.value.copy(colors[1]);
+        this.mesh.material.uniforms.uColorTip.value.copy(colors[2]);
 
     }
     setPosition(x = 0, y = 0, z = 0) {
@@ -86,7 +86,7 @@ export default class Petal {
     }
     update(dt) {
         this.time += dt;
-        this.uniforms.uTime.value = this.time;
+        this.mesh.material.uniforms.uTime.value = this.time;
     }
     setCurl(value) {
         this.uniforms.uCurl.value = value;

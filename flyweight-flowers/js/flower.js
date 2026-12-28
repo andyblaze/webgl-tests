@@ -1,10 +1,10 @@
-import { Group, MathUtils } from "three";
+import { Group, MathUtils, PlaneGeometry } from "three";
 import Hub from "./hub.js";
 import Petal from "./petal.js";
 import Stem from "./stem.js";
 
 export default class Flower {
-    constructor(cfg, lightingManager) {
+    constructor(cfg, mesh, petalMaterial, geometry) {
         this.petals = [];
         this.hubRadius = cfg.hubRadius;
         this.group = new Group();
@@ -13,7 +13,7 @@ export default class Flower {
         this.addHub(this.hub.mesh);
 
         for ( const petalSet of cfg.petalSets ) {
-            this.addPetals(petalSet, lightingManager);
+            this.addPetals(petalSet, mesh, petalMaterial.material, geometry);
         }
         this.stem = new Stem(cfg.stem);
         this.addStem(this.stem.mesh);
@@ -24,9 +24,20 @@ export default class Flower {
     addHub(hub) {
         this.group.add(hub);
     }
-    addPetals(cfg, lightingManager) {
+    addPetals(cfg, mesh, material, geometry) {
+        /*const geometry = new PlaneGeometry(
+            cfg.width,
+            cfg.length,
+            20,
+            20
+        );
+
+        // PlaneGeometry runs from -Y to +Y.
+        // We want the base at Y=0 and tip at Y=length.
+        geometry.translate(0, cfg.length * 0.5, 0);*/
+
         for ( let i = 0; i < cfg.count; i++ ) {
-            const petal = new Petal(cfg, lightingManager);
+            const petal = new Petal(cfg, mesh, material, geometry);
 
             const angle = (360 / cfg.count) * i;
             const angleRad = MathUtils.degToRad(angle);

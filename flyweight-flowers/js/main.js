@@ -1,5 +1,5 @@
 import {
-    Timer,
+    Timer, PlaneGeometry, Mesh,
     AmbientLight, DirectionalLight
 } from "three";
 
@@ -8,6 +8,7 @@ import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
 import PaletteManager from "./PaletteManager.js";
 import LightingManager from "../LightingManager.js";
 import PerformanceMonitor from "./perf-monitor.js";
+import PetalMaterial from "./PetalMaterial.js";
 import Flower from "./flower.js";
 
 
@@ -55,10 +56,20 @@ const flowerCfg = {
 
 const flowers = [];
 
-for ( let i = 0; i < 2; i++ ) {
-    const flower = new Flower(flowerCfg, lightingManager);
+const petalMaterial = new PetalMaterial(lightingManager);
+
+const geometry = new PlaneGeometry(2.4, 7.5, 20, 20);
+// PlaneGeometry runs from -Y to +Y.
+// We want the base at Y=0 and tip at Y=length.
+geometry.translate(0, 7.5 * 0.5, 0);
+
+const mesh = new Mesh(geometry, petalMaterial.material);
+mesh.frustumCulled = false;
+
+for ( let i = 0; i < 3; i++ ) {
+    const flower = new Flower(flowerCfg, mesh, petalMaterial, geometry);
     flower.setPaletteManager(paletteManager);
-    flower.setRotation(-85, -35).setPosition(i * 12);
+    flower.setRotation(-85, -35).setPosition(i * 6);
     flowers.push(flower);
     scene.add(flower.group);
 }
@@ -66,7 +77,7 @@ for ( let i = 0; i < 2; i++ ) {
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
 const monitor = new PerformanceMonitor(renderer);
-monitor.setActive(false);
+//monitor.setActive(false);
 
 function animate(timestamp) {
     requestAnimationFrame(animate);
