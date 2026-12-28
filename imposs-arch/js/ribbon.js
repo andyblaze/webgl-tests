@@ -4,60 +4,54 @@ import {
     Float32BufferAttribute,
     CatmullRomCurve3,
     Vector3,
-    Group,
     Mesh
 } from "three";
 
-export default function createRibbon(material, options = {}) {
+export default class Ribbon {
 
-    const {
-        segments = 700,
-        widthSegments = 16,
-        width = 1.5,
-        scale = 1
-    } = options;
+    constructor(material, options = {}) {
 
-    const group = new Group();
+        this.material = material;
 
-    // Three different ribbon personalities
-    const designs = [
-        {
+        this.options = {
+            segments: 700,
+            widthSegments: 16,
+            width: 1.5,
+            scale: 1,
             loops: 2,
             vertical: 2.8,
             depth: 2.5,
             phase: 0,
-            twist: 4
-        },
-        {
-            loops: 3,
-            vertical: 3.5,
-            depth: 2.0,
-            phase: 2.1,
-            twist: -5
-        },
-        {
-            loops: 2.5,
-            vertical: 2.2,
-            depth: 3.5,
-            phase: 4.2,
-            twist: 6
-        }
-    ];
+            twist: 4,
+            ...options
+        }; console.log(this.options);
 
-    // Build each ribbon
-    for (const design of designs) {
+        this.mesh = this.createMesh();
+        this.mesh.position.set(...this.options.offset);
+    }
+
+    createMesh() {
+
+        const {
+            segments,
+            widthSegments,
+            width,
+            scale,
+            loops,
+            vertical,
+            depth,
+            phase,
+            twist
+        } = this.options;
 
         const points = [];
         const pathSegments = 400;
 
-        // -----------------------------------------
         // 1. Construct the centreline
-        // -----------------------------------------
 
         for (let i = 0; i <= pathSegments; i++) {
 
             const t = (i / pathSegments) * Math.PI * 2;
-            const phase = design.phase;
 
             const radius =
                 4.0 +
@@ -65,15 +59,15 @@ export default function createRibbon(material, options = {}) {
                 Math.cos(t * 5 + phase) * 0.5;
 
             const x =
-                radius * Math.cos(t * design.loops + phase);
+                radius * Math.cos(t * loops + phase);
 
             const y =
-                Math.sin(t * 2 + phase) * design.vertical +
+                Math.sin(t * 2 + phase) * vertical +
                 Math.cos(t * 3 + phase) * 1.2;
 
             const z =
-                radius * Math.sin(t * design.loops + phase) +
-                Math.sin(t * 3 + phase) * design.depth;
+                radius * Math.sin(t * loops + phase) +
+                Math.sin(t * 3 + phase) * depth;
 
             points.push(
                 new Vector3(
@@ -91,18 +85,14 @@ export default function createRibbon(material, options = {}) {
             0.5
         );
 
-        // -----------------------------------------
         // 2. Calculate frames
-        // -----------------------------------------
 
         const frames = curve.computeFrenetFrames(
             segments,
             true
         );
 
-        // -----------------------------------------
         // 3. Generate ribbon surface
-        // -----------------------------------------
 
         const positions = [];
         const uvs = [];
@@ -111,15 +101,14 @@ export default function createRibbon(material, options = {}) {
         for (let i = 0; i <= segments; i++) {
 
             const t = i / segments;
-
             const point = curve.getPointAt(t);
 
             const normal = frames.normals[i];
             const binormal = frames.binormals[i];
 
             const angle =
-                t * Math.PI * 2 * design.twist +
-                Math.sin(t * Math.PI * 4 + design.phase) * 0.7;
+                t * Math.PI * 2 * twist +
+                Math.sin(t * Math.PI * 4 + phase) * 0.7;
 
             const across = normal.clone()
                 .multiplyScalar(Math.cos(angle))
@@ -133,10 +122,9 @@ export default function createRibbon(material, options = {}) {
                     binormal.clone().multiplyScalar(Math.cos(angle))
                 );
 
-            // Each ribbon has its own width rhythm
             const widthVariation =
                 0.65 +
-                0.35 * Math.sin(t * Math.PI * 6 + design.phase) +
+                0.35 * Math.sin(t * Math.PI * 6 + phase) +
                 0.2 * Math.sin(t * Math.PI * 13);
 
             const halfWidth =
@@ -169,9 +157,7 @@ export default function createRibbon(material, options = {}) {
             }
         }
 
-        // -----------------------------------------
         // 4. Build triangle indices
-        // -----------------------------------------
 
         for (let i = 0; i < segments; i++) {
 
@@ -203,10 +189,11 @@ export default function createRibbon(material, options = {}) {
         geometry.computeVertexNormals();
         geometry.computeBoundingSphere();
 
-        const mesh = new Mesh(geometry, material);
-
-        group.add(mesh);
+        return new Mesh(geometry, this.material);
+        
     }
 
-    return group;
+    dispose() {
+        this.mesh.geometry.dispose();
+    }
 }

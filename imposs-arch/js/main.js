@@ -1,9 +1,9 @@
 import {
     Timer, Mesh, MeshPhysicalMaterial, DoubleSide, TextureLoader,
-    AmbientLight, DirectionalLight
+    AmbientLight, DirectionalLight, Group
 } from "three";
 
-import createRibbon from "./ribbon.js";
+import Ribbon from "./ribbon.js";
 
 import { OrbitControls } from "/three/examples/jsm/controls/OrbitControls.js";
 import { byId, makeCamera, makeRenderer, makeScene } from "./functions.js";
@@ -28,16 +28,7 @@ const paletteManager = new PaletteManager({ hold: 5, transition: 3 });
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 
-
-
-const geometry = createRibbon({
-    segments: 600,
-    widthSegments: 12,
-    width: 1.5,
-    twist: 5
-});
-
-const tex = new TextureLoader().load("./images/blobs.png");
+const tex = new TextureLoader().load("./images/shear.png");
 
 const material = new MeshPhysicalMaterial({
     color: "#eb1580",
@@ -49,14 +40,70 @@ const material = new MeshPhysicalMaterial({
     clearcoat: 1, clearcoatRoughness: 0.75
 });
 
-const sculpture = createRibbon(material, {
-    segments: 700,
-    widthSegments: 16,
-    width: 1.5,
-    scale: 1
+const sculpture = new Group();
+
+const designs = [
+    {
+        loops: 2,
+        vertical: 2.8,
+        depth: 2.5,
+        phase: 0,
+        twist: 4,
+        offset: [0, 2, 0],
+        material: {
+            color: "#eb1580",
+            roughness: 0.3,
+            metalness: 0.4,
+            side: DoubleSide,
+            normalMap: tex,
+            anisotropy: 0.25,
+            clearcoat: 1, clearcoatRoughness: 0.75
+        }
+    },
+    {
+        loops: 3,
+        vertical: 3.5,
+        depth: 2.0,
+        phase: 2.1,
+        twist: -5,
+        offset: [2, 0, 0],
+        material: {
+            color: "#159211",
+            roughness: 0.3,
+            metalness: 0.4,
+            side: DoubleSide,
+            normalMap: tex,
+            anisotropy: 0.25,
+            clearcoat: 1, clearcoatRoughness: 0.75
+        }
+    },
+    {
+        loops: 2.5,
+        vertical: 2.2,
+        depth: 3.5,
+        phase: 4.2,
+        twist: 6,
+        offset: [-2, 0, 0],
+        material: {
+            color: "#3515eb",
+            roughness: 0.3,
+            metalness: 0.4,
+            side: DoubleSide,
+            normalMap: tex,
+            anisotropy: 0.25,
+            clearcoat: 1, clearcoatRoughness: 0.75
+        }
+    }
+];
+
+const ribbons = designs.map(design => {
+    const ribbon = new Ribbon(new MeshPhysicalMaterial(design.material), design);
+    sculpture.add(ribbon.mesh);
+    return ribbon;
 });
 
 scene.add(sculpture);
+
 
 const clock = new Timer();
 const time = { "dt": 0, "elapsed": 0, "timestamp": 0 };
