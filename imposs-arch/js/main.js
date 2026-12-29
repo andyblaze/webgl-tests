@@ -119,7 +119,7 @@ const ribbons = designs.map(design => {
     //[0, 0] // end if needed - NOT NEEDED
 ];*/
 
-const points = [
+/*const points = [
     [0,  0],  // start
     [1, -1],  // loop 1 lower
     [2,  0],  // crossing 1
@@ -139,6 +139,37 @@ const crossings = [
     { point: [2, 0], visit: 2, weave: "under" },
     { point: [4, 0], visit: 1, weave: "under" },
     { point: [4, 0], visit: 2, weave: "over" }
+];*/
+
+const points = [
+    [0,  1],    // crossing A, first visit
+    [0,  2.5],  // top lobe edge
+    [1, -0.2],  // crossing B, first visit
+
+    [2.5, -1.4], // right lobe edge
+    [-1, -0.2],  // crossing C, first visit
+
+    [-2.5, -1.4], // lower-left lobe edge
+    [0,  1],      // crossing A, second visit
+
+    [-2.5, 1.4],  // left lobe edge
+    [-1, -0.2],   // crossing C, second visit
+
+    [0, -2.5],   // bottom lobe edge
+    [1, -0.2],   // crossing B, second visit
+
+    [2.5, 1.4]   // upper-right lobe edge
+];
+
+const crossings = [
+    { point: [0, 1],   visit: 1, weave: "over" },
+    { point: [0, 1],   visit: 2, weave: "under" },
+
+    { point: [1, -0.2], visit: 1, weave: "under" },
+    { point: [1, -0.2], visit: 2, weave: "over" },
+
+    { point: [-1, -0.2], visit: 1, weave: "over" },
+    { point: [-1, -0.2], visit: 2, weave: "under" }
 ];
 
 // Find where each crossing occurs along the curve
