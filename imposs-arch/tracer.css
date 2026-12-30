@@ -1,0 +1,39 @@
+    body {
+      margin: 24px;
+      background: #f3f3f3;
+      font-family: sans-serif;
+    }
+
+    #toolbar {
+      width: 288px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 6px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    #imageArea, #referenceImage, #drawingCanvas {
+      width: 576px;
+      height: 434px;
+    }
+
+    #imageArea {
+      position: relative;
+      line-height: 0;
+    }
+
+    #referenceImage {
+      display: block;
+    }
+
+    #drawingCanvas {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+    }
+    #drawingCanvas {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 0V64 M0 32H64' stroke='black' stroke-width='1.5'/%3E%3Ccircle cx='32' cy='32' r='4' fill='none' stroke='red' stroke-width='1.5'/%3E%3C/svg%3E") 32 32, crosshair;
+    }
