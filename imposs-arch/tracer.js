@@ -5,6 +5,7 @@
 
     // Keep the clicks so we can redraw the canvas after an undo.
     const dots = [];
+let dotColor = "#ff0000";
 
     function redraw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -13,7 +14,7 @@
       for (const dot of dots) {
         ctx.beginPath();
         ctx.arc(dot.x, dot.y, 8, 0, Math.PI * 2);
-        ctx.fillStyle = "#e53935";
+        ctx.fillStyle = dot.color;
         ctx.fill();
       }
 
@@ -45,13 +46,19 @@ function drawGrid() {
       redraw();
     }
 
+document.querySelectorAll('input[name="paintColor"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+        dotColor = radio.value;
+    });
+});
+
     canvas.addEventListener("click", (event) => {
       const bounds = canvas.getBoundingClientRect();
 
       const x = (event.clientX - bounds.left) * (canvas.width / bounds.width);
       const y = (event.clientY - bounds.top) * (canvas.height / bounds.height);
 
-      dots.push({ x, y });
+      dots.push({ x, y, color: dotColor });
       redraw();
     });
 
