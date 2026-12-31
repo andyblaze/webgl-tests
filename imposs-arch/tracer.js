@@ -1,73 +1,131 @@
-    const canvas = document.getElementById("drawingCanvas");
-    const ctx = canvas.getContext("2d");
-    const undoButton = document.getElementById("undoButton");
-    drawGrid();
+const canvas = document.getElementById("drawingCanvas");
+const ctx = canvas.getContext("2d");
+const undoButton = document.getElementById("undoButton");
 
-    // Keep the clicks so we can redraw the canvas after an undo.
-    const dots = [];
-let dotColor = "#ff0000";
-
-    function redraw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      drawGrid();
-
-      for (const dot of dots) {
-        ctx.beginPath();
-        ctx.arc(dot.x, dot.y, 8, 0, Math.PI * 2);
-        ctx.fillStyle = dot.color;
-        ctx.fill();
-      }
-
-      undoButton.disabled = dots.length === 0;
+class Grid {
+    constructor(ctx) {
+        this.spacing = 32;
+        this.ctx = ctx;
+        this.width = ctx.canvas.width;
+        this.height = ctx.canvas.height;
     }
-
-function drawGrid() {
-    const spacing = 32;
-
-    ctx.beginPath();
-    ctx.strokeStyle = "rgba(0, 0, 0, 0.6)";
-    ctx.lineWidth = 0.5;
-
-    for (let x = 0; x <= canvas.width; x += spacing) {
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
+    get size() {
+        return { gridWidth: this.width, gridHeight: this.height };
     }
-
-    for (let y = 0; y <= canvas.height; y += spacing) {
-        ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
+    get bounds() {
+        return this.ctx.canvas.getBoundingClientRect();
     }
+    draw() {
+        this.ctx.beginPath();
+        this.ctx.strokeStyle = "rgba(0, 0, 0, 0.6)";
+        this.ctx.lineWidth = 0.5;
 
-    ctx.stroke();
+        for (let x = 0; x <= this.width; x += this.spacing) {
+            this.ctx.moveTo(x, 0);
+            this.ctx.lineTo(x, this.height);
+        }
+        for (let y = 0; y <= this.height; y += this.spacing) {
+            this.ctx.moveTo(0, y);
+            this.ctx.lineTo(this.width, y);
+        }
+        this.ctx.stroke();        
+    }
+    clear() {
+        this.ctx.clearRect(0, 0, this.width, this.height);
+    }
 }
 
-    function undo() {
-      dots.pop();
-      redraw();
+class Markers {
+    constructor(ctx) {
+        this.ctx = ctx;
+        this.dots = [];
+        this.dotColor = "#ff0000";
+        this.radius = 8;
     }
+    draw() {
+        for (const dot of this.dots) {
+            this.ctx.beginPath();
+            this.ctx.arc(dot.x, dot.y, this.radius, 0, Math.PI * 2);
+            this.ctx.fillStyle = dot.color;
+            this.ctx.fill();
+        }
+    }
+    setColor(dc) {
+        this.dotColor = dc;
+    }
+    addDot(x, y) {
+        this.dots.push({ x, y, color: this.dotColor });
+    }
+    undo() {
+        this.dots.pop();
+        //redraw();
+    }
+    get dotCount() {
+        return this.dots.length;
+    }
+}
+
+class KnotCanvas {
+    constructor(grid, markers, undoBtn) {
+        this.grid = grid;
+        this.markers = markers;
+        this.undoBtn = undoBtn;
+    }
+    drawGrid() {
+        this.grid.draw();
+    }
+    redraw() {
+        this.grid.clear();
+        this.grid.draw();
+        this.markers.draw();
+        this.setButtonDisabledState();
+    }
+    undoMarker() {
+        this.markers.undo();
+        this.redraw();
+        this.setButtonDisabledState();
+    }
+    setButtonDisabledState() {
+        this.undoBtn.disabled = this.markerCount === 0;
+    }
+    addDot(event) {
+        const bounds = this.grid.bounds;
+        const { gridWidth, gridHeight } = this.grid.size;
+
+        const x = (event.clientX - bounds.left) * (gridWidth / bounds.width);
+        const y = (event.clientY - bounds.top) * (gridHeight / bounds.height);
+        this.markers.addDot(x, y);
+        this.redraw();
+    }
+    setColor(c) {
+        this.markers.setColor(c);
+    }
+    get markerCount() {
+        return this.markers.dotCount;
+    }
+}
+const knot = new KnotCanvas(new Grid(ctx), new Markers(ctx), undoButton);
+
+knot.drawGrid();
 
 document.querySelectorAll('input[name="paintColor"]').forEach(radio => {
     radio.addEventListener("change", () => {
-        dotColor = radio.value;
+        knot.setColor(radio.value);
     });
 });
 
-    canvas.addEventListener("click", (event) => {
-      const bounds = canvas.getBoundingClientRect();
+canvas.addEventListener("click", (event) => {
+    knot.addDot(event);
+});
 
-      const x = (event.clientX - bounds.left) * (canvas.width / bounds.width);
-      const y = (event.clientY - bounds.top) * (canvas.height / bounds.height);
+undoButton.addEventListener("click", () => {
+    knot.undoMarker();
+});
 
-      dots.push({ x, y, color: dotColor });
-      redraw();
-    });
-
-    undoButton.addEventListener("click", undo);
-
-    // Ctrl+Z (or Cmd+Z on a Mac) also undoes the last dot.
-    document.addEventListener("keydown", (event) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
+// Ctrl+Z (or Cmd+Z on a Mac) also undoes the last dot.
+document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {
         event.preventDefault();
-        undo();
-      }
-    });
+        knot.undoMarker();
+    }
+});
