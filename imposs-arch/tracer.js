@@ -83,6 +83,7 @@ class KnotCanvas {
         this.markers = markers;
         this.undoBtn = undoBtn;
         this.reporter = null;
+        this.routePoints = [];
     }
     drawGrid() {
         this.grid.draw();
@@ -109,8 +110,14 @@ class KnotCanvas {
         const x = (event.clientX - bounds.left) * (gridWidth / bounds.width);
         const y = (event.clientY - bounds.top) * (gridHeight / bounds.height);
         this.markers.addDot(x, y);
+        const routePoint = {
+            "x": x / gridWidth,
+            "y": y / gridHeight
+        };
+        this.routePoints.push(routePoint);
         this.redraw();
         this.reporter.update(this.markers.dots);
+        console.log(this.routePoints);
     }
     setColor(c) {
         this.markers.setColor(c);
