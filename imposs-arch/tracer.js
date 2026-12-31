@@ -110,7 +110,9 @@ knot.drawGrid();
 
 document.querySelectorAll('input[name="weave"]').forEach(radio => {
     radio.addEventListener("change", () => {
-        document.getElementById("weaveColor").value = radio.value;
+        const wc = document.getElementById("weaveColor");
+        wc.value = radio.value;
+        knot.setColor(wc.value);
     });
 });
 
