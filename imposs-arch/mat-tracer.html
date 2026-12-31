@@ -29,9 +29,15 @@
     </label>
   </form>
 
-  <div id="imageArea">
-    <img id="referenceImage" src="mat.jpg" width="576" height="434" alt="Mat reference">
-    <canvas id="drawingCanvas" width="576" height="434"></canvas>
+  <div id="mainArea">
+    <div id="imageArea">
+      <img id="referenceImage" src="mat.jpg" width="576" height="434" alt="Mat reference">
+      <canvas id="drawingCanvas" width="576" height="434"></canvas>
+    </div>
+
+    <div id="reportingArea">
+        <textarea id="dotReport" rows="10" cols="40" autocomplete="off" readonly></textarea>
+    </div>
   </div>
 
   <script src="tracer.js"></script>

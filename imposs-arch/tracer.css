@@ -4,26 +4,47 @@
       font-family: sans-serif;
     }
 
-    #toolbar {
-      width: 588px;
-      margin-bottom: 10px;
-    }
-
     button {
       padding: 6px 12px;
       font: inherit;
       cursor: pointer;
     }
+#toolbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 10px;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+    background: #eee;
+}
 
-    #imageArea, #referenceImage, #drawingCanvas {
-      width: 576px;
-      height: 434px;
-    }
+#mainArea {
+    position: relative;
+    display: flex;
+    gap: 20px;
+}
 
-    #imageArea {
-      position: relative;
-      line-height: 0;
-    }
+#mainArea {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+#reportingArea {
+    flex: 1;
+}
+
+#dotReport {
+    width: 100%;
+    height: 434px;
+    box-sizing: border-box;
+    resize: vertical;
+    font-size: 1.2rem;
+}
 
     #referenceImage {
       display: block;

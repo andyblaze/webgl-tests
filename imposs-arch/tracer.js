@@ -65,11 +65,24 @@ class Markers {
     }
 }
 
+class Reporter {
+    constructor() {
+        this.output = document.getElementById("dotReport");
+    }
+
+    update(dots) {
+        this.output.value = dots.map((dot, index) => {
+            return `${index + 1}: x=${dot.x.toFixed(1)}, y=${dot.y.toFixed(1)}, color=${dot.color}`;
+        }).join("\n");
+    }
+}
+
 class KnotCanvas {
     constructor(grid, markers, undoBtn) {
         this.grid = grid;
         this.markers = markers;
         this.undoBtn = undoBtn;
+        this.reporter = null;
     }
     drawGrid() {
         this.grid.draw();
@@ -83,6 +96,7 @@ class KnotCanvas {
     undoMarker() {
         this.markers.undo();
         this.redraw();
+        this.reporter.update(this.markers.dots);
         this.setButtonDisabledState();
     }
     setButtonDisabledState() {
@@ -96,15 +110,21 @@ class KnotCanvas {
         const y = (event.clientY - bounds.top) * (gridHeight / bounds.height);
         this.markers.addDot(x, y);
         this.redraw();
+        this.reporter.update(this.markers.dots);
     }
     setColor(c) {
         this.markers.setColor(c);
+    }
+    addReporter(reporter) {
+        this.reporter = reporter;
     }
     get markerCount() {
         return this.markers.dotCount;
     }
 }
+
 const knot = new KnotCanvas(new Grid(ctx), new Markers(ctx), undoButton);
+knot.addReporter(new Reporter());
 
 knot.drawGrid();
 
