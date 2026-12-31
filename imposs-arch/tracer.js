@@ -108,6 +108,12 @@ const knot = new KnotCanvas(new Grid(ctx), new Markers(ctx), undoButton);
 
 knot.drawGrid();
 
+document.querySelectorAll('input[name="weave"]').forEach(radio => {
+    radio.addEventListener("change", () => {
+        document.getElementById("weaveColor").value = radio.value;
+    });
+});
+
 document.querySelectorAll('input[name="paintColor"]').forEach(radio => {
     radio.addEventListener("change", () => {
         knot.setColor(radio.value);
@@ -115,6 +121,17 @@ document.querySelectorAll('input[name="paintColor"]').forEach(radio => {
 });
 
 canvas.addEventListener("click", (event) => {
+    if ( document.getElementById("weaveColor").checked ) {
+        const weaveRadios = document.querySelectorAll('input[name="weave"]');
+
+        const current = document.querySelector('input[name="weave"]:checked');
+        const next = [...weaveRadios].find(radio => radio !== current);
+
+        if (next) {
+            next.checked = true;
+            next.dispatchEvent(new Event("change"));
+        }
+    }
     knot.addDot(event);
 });
 

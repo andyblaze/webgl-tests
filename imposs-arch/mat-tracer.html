@@ -7,18 +7,27 @@
 <link href="tracer.css" rel="stylesheet" type="text/css">
 </head>
 <body>
-  <div id="toolbar">
+  <form id="toolbar" autocomplete="off">
     <button id="undoButton" type="button" disabled>Undo</button>
-  <label>
-      <input type="radio" name="paintColor" value="#ff0000" checked>
+    <label>
+      <input type="radio" name="paintColor" value="#ff0000" checked autocomplete="off">
       <span style="color: #ff0000;">● Point</span>
-  </label>
+    </label>
 
-  <label>
-      <input type="radio" name="paintColor" id="weaveColor" value="#0000ff">
+    <label>
+      <input type="radio" name="paintColor" id="weaveColor" value="#0000ff" autocomplete="off">
       <span style="color: #0000ff;">● Weave</span>
-  </label>
-  </div>
+    </label>
+    <label>
+        <input type="radio" name="weave" value="#0000ff" checked autocomplete="off">
+        <span style="color: blue;">● Over</span>
+    </label>
+
+    <label>
+        <input type="radio" name="weave" value="#00aa00" autocomplete="off">
+        <span style="color: green;">● Under</span>
+    </label>
+  </form>
 
   <div id="imageArea">
     <img id="referenceImage" src="mat.jpg" width="576" height="434" alt="Mat reference">
