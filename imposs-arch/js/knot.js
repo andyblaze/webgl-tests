@@ -35,8 +35,8 @@ export default class KnotCanvas {
 
         const key = `${x.toFixed(1)}-${y.toFixed(1)}`;
         const routePoint = {
-            "x": Number((x / gridWidth).toFixed(6)),
-            "y": Number((y / gridHeight).toFixed(6)),
+            "x": (x / gridWidth).toFixed(6),
+            "y": (y / gridHeight).toFixed(6),
             "type": pointType
         };
         this.routePoints.set(key, routePoint);

@@ -14,6 +14,41 @@ knot.addReporter(new DotReporter(byId("dotReport")));
 knot.addReporter(new RouteReporter(byId("routeReport")));
 knot.drawGrid();
 
+class ToolSettings {
+    constructor() {
+        this.mode = "point",
+
+        this.point = {
+            color: "#ff0000"
+        };
+
+        this.weave = {
+            overColor: "#0000ff",
+            underColor: "#00aa00",
+            current: "over",
+            autoSwap: true
+        };
+    }
+    swap() {
+        if ( this.weave.current === "over" )
+            this.weave.current = "under";
+        else
+            this.weave.current = "over";
+    }
+    setMode(m) {
+        this.mode = m;
+    }
+    getMode() {
+        return (this.mode === "point" ? { type: "point" } : { type: "weave", weave: this.weave.current })
+    }
+    get weaveColor() {
+        return (this.weave.current === "over" ? this.weave.overColor : this.weave.underColor);
+    }
+    get color() {
+        return (this.mode === "point" ? this.point.color : this.weaveColor);
+    }
+}
+
 qsAll('input[name="weave"]').forEach(radio => {
     radio.addEventListener("change", () => {
         const wc = byId("weaveColor");
