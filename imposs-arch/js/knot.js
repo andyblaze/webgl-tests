@@ -3,7 +3,7 @@ export default class KnotCanvas {
         this.grid = grid;
         this.markers = markers;
         this.undoBtn = undoBtn;
-        this.reporter = null;
+        this.reporters = [];
         this.routePoints = [];
     }
     drawGrid() {
@@ -38,14 +38,18 @@ export default class KnotCanvas {
         };
         this.routePoints.push(routePoint);
         this.redraw();
-        this.reporter.update(this.markers.dots);
+        this.notify();
         console.log(this.routePoints);
+    }
+    notify() {
+        for ( const reporter of this.reporters )
+            reporter.update(this.markers.dots);
     }
     setColor(c) {
         this.markers.setColor(c);
     }
     addReporter(reporter) {
-        this.reporter = reporter;
+        this.reporters.push(reporter);
     }
     get markerCount() {
         return this.markers.dotCount;

@@ -1,6 +1,6 @@
 import { byId, qs, qsAll } from "./js/functions.js";
 import KnotCanvas from "./js/knot.js";
-import Reporter from "./js/reporter.js";
+import DotReporter from "./js/dot-reporter.js";
 import Grid from "./js/grid.js";
 import Markers from "./js/markers.js";
 
@@ -9,7 +9,7 @@ const ctx = canvas.getContext("2d");
 const undoButton = byId("undoButton");
 
 const knot = new KnotCanvas(new Grid(ctx), new Markers(ctx), undoButton);
-knot.addReporter(new Reporter(byId("dotReport")));
+knot.addReporter(new DotReporter(byId("dotReport")));
 knot.drawGrid();
 
 qsAll('input[name="weave"]').forEach(radio => {

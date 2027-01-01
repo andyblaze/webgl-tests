@@ -1,4 +1,4 @@
-export default class Reporter {
+export default class DotReporter {
     constructor(o) {
         this.output = o;
     }
