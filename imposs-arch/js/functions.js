@@ -1,11 +1,20 @@
-import { 
+/*import { 
     WebGLRenderer, SRGBColorSpace, ACESFilmicToneMapping,
     PerspectiveCamera, Scene, Color
-} from "three";
+} from "three";*/
+
+export function qsAll(sel) {
+    return document.querySelectorAll(sel);
+}
+
+export function qs(sel) {
+    return document.querySelector(sel);
+}
 
 export function byId(id) {
     return document.getElementById(id);
 }
+
 
 export function makeRenderer(canvas) {
     const rdr = new WebGLRenderer({
