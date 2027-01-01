@@ -5,9 +5,10 @@ export default class RouteReporter {
     update(data) {
         const route = data.route;
         let val = "const points = [\n";
-        for ( const r of route )
-            val += "\t" + "{ x: " + r.x + ", y: " + r.y + " }\n";
-        val += "];";
+        val += [...route.entries()].map(([key, dot], index) => {
+            return `\t{ x: ${dot.x}, y: {${dot.y}, type: ${dot.type} }`;
+        }).join(",\n");
+        val += "\n];";
         this.output.value = val;  
     }
 }
