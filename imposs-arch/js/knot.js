@@ -39,11 +39,11 @@ export default class KnotCanvas {
         this.routePoints.push(routePoint);
         this.redraw();
         this.notify();
-        console.log(this.routePoints);
+        //console.log(this.routePoints);
     }
     notify() {
         for ( const reporter of this.reporters )
-            reporter.update(this.markers.dots);
+            reporter.update({ dots: this.markers.dots, route: this.routePoints });
     }
     setColor(c) {
         this.markers.setColor(c);
