@@ -36,6 +36,7 @@ class ToolSettings {
         this.stateHistory.push({ mode: this.mode, weave: this.weave.current });
     }
     swap() {
+        if ( this.mode === 0 ) return;
         this.saveState();
         this.weave.current = 1 - this.weave.current;
     }
