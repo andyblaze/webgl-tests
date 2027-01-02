@@ -16,7 +16,10 @@ knot.drawGrid();
 
 class ToolSettings {
     constructor() {
-        this.mode = "point",
+        this.modes = ["point", "weave"];
+        this.weaves = ["over", "under"];
+        this.mode = 0;
+        this.pastStates = [];
 
         this.point = {
             color: "#ff0000"
@@ -25,27 +28,52 @@ class ToolSettings {
         this.weave = {
             overColor: "#0000ff",
             underColor: "#00aa00",
-            current: "over",
+            current: 0,
             autoSwap: true
         };
     }
+    saveState() {
+        this.pastStates.push({ mode: this.mode, weave: this.weave.current });
+    }
     swap() {
-        if ( this.weave.current === "over" )
-            this.weave.current = "under";
+        this.saveState();
+        if ( this.weave.current === 0 )
+            this.weave.current = 1;
         else
-            this.weave.current = "over";
+            this.weave.current = 0;
     }
     setMode(m) {
+        let newMode = -1;
+        if ( m === 0 || m === 1 )
+            newMode = m;
+        if ( typeof m === "string" )
+            newMode = this.modes.indexOf(m);
+        if ( newMode === -1 )
+            throw new Error("mode is wrong in setmode()");
+        this.saveState();
         this.mode = m;
     }
     getMode() {
-        return (this.mode === "point" ? { type: "point" } : { type: "weave", weave: this.weave.current })
+        return (this.mode === 0 ? { type: this.modeString } : { type: this.modeString, weave: this.weaveString })
+    }
+    undo() {
+        if ( this.pastStates.length > 0 ) {
+            const oldState = this.pastStates.pop();
+            this.mode = oldState.mode;
+            this.weave.current = oldState.weave;
+        }
+    }
+    get modeString() {
+        return this.modes[this.mode];
+    }
+    get weaveString() {
+        return this.weaves[this.weave.current];
     }
     get weaveColor() {
-        return (this.weave.current === "over" ? this.weave.overColor : this.weave.underColor);
+        return (this.weave.current === 0 ? this.weave.overColor : this.weave.underColor);
     }
     get color() {
-        return (this.mode === "point" ? this.point.color : this.weaveColor);
+        return (this.mode === 0 ? this.point.color : this.weaveColor);
     }
 }
 
