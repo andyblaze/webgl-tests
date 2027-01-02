@@ -39,16 +39,25 @@ class ToolSettings {
         this.saveState();
         this.weave.current = 1 - this.weave.current;
     }
+    validateState(s, lookup) {
+        const state = typeof s === "string"
+            ? lookup.indexOf(s)
+            : s;
+
+        if ( state !== 0 && state !== 1 )
+            throw new Error(`Invalid state in validateState(${s})`);
+
+        return state;
+    }
     setMode(m) {
-        const newMode = typeof m === "string"
-            ? this.modes.indexOf(m)
-            : m;
-
-        if (newMode !== 0 && newMode !== 1)
-            throw new Error("Invalid mode in setMode()");
-
+        const newState = this.validateState(m, this.modes);
         this.saveState();
-        this.mode = newMode;
+        this.mode = newState;
+    }
+    setWeave(w) {
+        const newState = this.validateState(w, this.weaves);
+        this.saveState();
+        this.weave.current = newState;
     }
     getMode() {
         const m = this.modeString;
