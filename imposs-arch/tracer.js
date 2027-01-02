@@ -19,7 +19,7 @@ class ToolSettings {
         this.modes = ["point", "weave"];
         this.weaves = ["over", "under"];
         this.mode = 0;
-        this.pastStates = [];
+        this.stateHistory = [];
 
         this.point = {
             color: "#ff0000"
@@ -33,32 +33,31 @@ class ToolSettings {
         };
     }
     saveState() {
-        this.pastStates.push({ mode: this.mode, weave: this.weave.current });
+        this.stateHistory.push({ mode: this.mode, weave: this.weave.current });
     }
     swap() {
         this.saveState();
-        if ( this.weave.current === 0 )
-            this.weave.current = 1;
-        else
-            this.weave.current = 0;
+        this.weave.current = 1 - this.weave.current;
     }
     setMode(m) {
-        let newMode = -1;
-        if ( m === 0 || m === 1 )
-            newMode = m;
-        if ( typeof m === "string" )
-            newMode = this.modes.indexOf(m);
-        if ( newMode === -1 )
-            throw new Error("mode is wrong in setmode()");
+        const newMode = typeof m === "string"
+            ? this.modes.indexOf(m)
+            : m;
+
+        if (newMode !== 0 && newMode !== 1)
+            throw new Error("Invalid mode in setMode()");
+
         this.saveState();
-        this.mode = m;
+        this.mode = newMode;
     }
     getMode() {
-        return (this.mode === 0 ? { type: this.modeString } : { type: this.modeString, weave: this.weaveString })
+        const m = this.modeString;
+        const w = this.weaveString;
+        return (this.mode === 0 ? { mode: m } : { mode: m, weave: w })
     }
     undo() {
-        if ( this.pastStates.length > 0 ) {
-            const oldState = this.pastStates.pop();
+        if ( this.stateHistory.length > 0 ) {
+            const oldState = this.stateHistory.pop();
             this.mode = oldState.mode;
             this.weave.current = oldState.weave;
         }
@@ -74,6 +73,12 @@ class ToolSettings {
     }
     get color() {
         return (this.mode === 0 ? this.point.color : this.weaveColor);
+    }
+    toString() {
+        const m = this.modeString;
+        const w = this.weaveString;
+        const c = this.color;        
+        return JSON.stringify({ mode: m, weave: w, color: c });
     }
 }
 
