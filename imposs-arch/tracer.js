@@ -87,10 +87,34 @@ class ToolSettings {
     toString() {
         const m = this.modeString;
         const w = this.weaveString;
-        const c = this.color;        
-        return JSON.stringify({ mode: m, weave: w, color: c });
+        const c = this.color;  
+        const result = { mode: m, color: c };
+        if ( this.mode === 1 )
+            result["weave"] = w;    
+        return JSON.stringify(result);
     }
 }
+
+const toolSettings = new ToolSettings();
+
+qsAll(".modeCtrl").forEach(radio => {
+    radio.addEventListener("change", () => {
+        toolSettings.setMode(radio.value);
+        byId("testArea").textContent = toolSettings.toString();
+    });
+});
+
+qsAll(".weaveCtrl").forEach(radio => {
+    radio.addEventListener("change", () => {
+        toolSettings.setWeave(radio.value);
+        byId("testArea").textContent = toolSettings.toString();
+    });
+});
+
+byId("swap").addEventListener("click", () => {
+    toolSettings.swap();
+    byId("testArea").textContent = toolSettings.toString();
+});
 
 qsAll('input[name="weave"]').forEach(radio => {
     radio.addEventListener("change", () => {

@@ -41,6 +41,29 @@
     </div>
   </div>
 
+  <div id="testo">
+    <label>
+      <input type="radio" name="testMode" value="point" class="modeCtrl" checked autocomplete="off">
+      <span style="color: #ff0000;">● Point</span>
+    </label>
+
+    <label>
+      <input type="radio" name="testMode" value="weave" class="modeCtrl" autocomplete="off">
+      <span style="color: #0000ff;">● Weave</span>
+    </label>   
+    <label>
+        <input type="radio" name="testWeave" value="over" class="weaveCtrl" checked autocomplete="off">
+        <span style="color: blue;">● Over</span>
+    </label>
+    <label>
+        <input type="radio" name="testWeave" value="under" class="weaveCtrl" autocomplete="off">
+        <span style="color: green;">● Under</span>
+    </label>  
+    <button id="swap">Swap</button> 
+  </div>
+
+  <pre id="testArea" style="width: 800px;height: 300px;background-color: #ffffff;font-size: 1.4rem;"></pre>
+
   <script src="tracer.js" type="module"></script>
 </body>
 </html>
